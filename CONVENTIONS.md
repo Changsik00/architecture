@@ -17,9 +17,11 @@ designs/<영역>/<설계-이름>/       ← 폴더 전체가 설치 가능한 Ag
   references/decision.md  ← 정하기   (선택지 비교 · 벗어나도 되는 경우 · 재검토 조건)
   references/checks.md    ← 지키기   (규칙별 검증 방법)
   explainer.md            ← 알기     (사람: 학습 · 강의)
-docs/research/   ← 조사 · 평가 기록 (정본 아님)
-index.md         ← 전체 카탈로그 (단일 정본)
-CHANGELOG.md     ← 변경 이력 (append-only)
+docs/research/     ← 조사 · 평가 기록 (정본 아님)
+docs/experiments/  ← 가정 검증 실험 (NNN-<이름>.md)
+index.md           ← 전체 카탈로그 (단일 정본)
+BACKLOG.md         ← 앞으로 할 일 (Now · Next · Later · 미결 질문)
+CHANGELOG.md       ← 변경 이력 (append-only)
 ```
 
 **영역** (디렉토리 이름 고정):
@@ -258,6 +260,11 @@ tags: [architecture, checks, <영역>]
 **설계를 바꿀 때**
 - 기본값이 바뀌면 `references/decision.md`를 고치지 말고 `superseded` 처리 후 새 결정을 쓴다.
 - 규칙이 바뀌면 기존 ID를 `폐기`로 표시하고 새 번호를 부여한다.
+
+**할 일 · 실험**
+- 할 일은 `BACKLOG.md`에만 둔다. 끝나면 지우고 `CHANGELOG.md`에 한 줄 — 완료 목록은 CHANGELOG가 정본.
+- 가정을 검증하는 작업은 `docs/experiments/NNN-<이름>.md` 하나에 가설 → 방법 → 성공 기준 → 결과 → 발견을 쓰고, **실행 전에 확인**을 받는다.
+- 일반 문서 작업은 main에 바로 커밋한다.
 
 **커밋**
 - 제목은 소문자 `docs(<영역 또는 범위>): <설명>` — 예: `docs(backend): transactional-outbox 설계 추가`

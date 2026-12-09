@@ -104,18 +104,13 @@ AX 환경에서 설계를 에이전트에게 통째로 맡기면 세 가지 문�
 
 ## 🗺️ 로드맵
 
-- [x] 저장소 생성
-- [x] 벤치마킹 (AX 도구 · 설계 레퍼런스) · 과거 프로젝트 평가 → [docs/research/](./docs/research/)
-- [x] README · 목표 확정
-- [x] 작성 규약 → [CONVENTIONS](./CONVENTIONS.md)
-- [x] 카탈로그 · 변경 이력 → [index](./index.md) · [CHANGELOG](./CHANGELOG.md)
-- [x] 첫 설계 묶음 목록과 우선순위 (8개, 과거 재작업 기준)
-- [x] 객관 평가 — 범위를 "우리만 만들 수 있는 층"으로 축소, 설계 폴더 = 설치 가능한 스킬
-- [x] 기본 스택 결정 — React · FastAPI
-- [ ] 시범 운영 — `api-error-model` 하나로 가정 검증 (같은 요구를 여러 에이전트에 스킬 없이 / 있이 → 결과 비교) ← **다음**
-- [ ] 첫 설계 묶음 작성 (시범 결과에 따라 형식 조정 후)
-- [ ] 킥오프 플레이북 v1 · `AGENTS.md` 생성 템플릿
-- [ ] Agent Skills 패키징(에이전트 공통) · Pages 연동
+큰 단계만 적는다. 세부 할 일은 [BACKLOG](./BACKLOG.md), 끝난 일과 결정은 [CHANGELOG](./CHANGELOG.md).
+
+- [x] **0. 기초** — README · 목표, 벤치마킹 · 과거 프로젝트 평가, 작성 규약, 카탈로그, 기본 스택(React · FastAPI)
+- [ ] **1. 시범 운영** — `api-error-model` 하나로 "알고 지시하기" 가정 검증 ← **지금**
+- [ ] **2. 첫 설계 묶음** — [index](./index.md)의 8개 작성
+- [ ] **3. 프로젝트 적용** — 킥오프 플레이북 · `AGENTS.md` 템플릿
+- [ ] **4. 배포 · 강의** — Agent Skills 패키징 · Pages 연동
 
 ---
 
