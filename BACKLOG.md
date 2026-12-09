@@ -16,17 +16,19 @@ tags: [architecture, backlog, meta]
 
 ## Now
 
-- [ ] 시범 운영 — `api-error-model` 하나로 가정 검증 → `docs/experiments/001-api-error-model-pilot.md`
-  - 가설: 스킬 + 규칙을 주면 서로 다른 에이전트가 같은 설계를 낸다
-  - 순서: 실험 설계 문서 확인 → 스킬 없이 실행 → 스킬 작성 → 스킬 넣고 실행 → 비교 리포트
+- [ ] `api-error-model` 작성 — **형식 시범**: 4파일 구조가 실제로 쓸 만한지 확인
+  - SKILL.md를 얇게(모델이 모르는 것만) 유지할 수 있나
+  - explainer가 학습 · 강의 자료로 충분한가
+  - checks가 실제 검증 방법이 되나
 
 ## Next
 
-- [ ] 시범 결과에 따라 CONVENTIONS 형식 조정
+- [ ] 형식 시범 결과로 CONVENTIONS 조정
 - [ ] 첫 설계 묶음 나머지 7개 작성 ([index](./index.md) 순서대로)
 
 ## Later
 
+- [ ] 실제 프로젝트에서 동작 검증 — "이 설계로 해줘"가 지켜지는지, 위반을 checks가 잡는지. 에이전트 간 비교(Claude · Codex · Gemini)도 이때
 - [ ] 킥오프 플레이북 v1 — 새 프로젝트 시작 시 설계 고르기 절차
 - [ ] `AGENTS.md` 생성 템플릿 — 고른 설계를 프로젝트 규칙으로 묶기
 - [ ] Agent Skills 패키징 (에이전트 공통 설치 방법 정리)
