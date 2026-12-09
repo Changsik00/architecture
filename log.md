@@ -1,0 +1,19 @@
+---
+type: index
+tags: [architecture, index, meta]
+---
+
+# 변경 이력 (log)
+
+**새 항목은 맨 위에 추가**하고, 기존 항목은 고치지 않는다.
+
+접두사: `[DESIGN]` 설계 추가 · 변경 · `[DECISION]` 기본값 결정 · 대체 · `[RESEARCH]` 조사 · 평가 · `[MAINT]` 구조 · 규약 · 정리
+
+---
+
+- **2026-12-09 [MAINT]** 카탈로그(index) · 변경 이력(log) 신설. 첫 설계 묶음 8개를 🔴로 등재하고 접두사 등록.
+- **2026-12-09 [MAINT]** 작성 규약(CONVENTIONS) 신설 — 설계 단위 4파일(explainer · decision · SKILL · checks), 원전 이름 우선, 규칙 ID(`PREFIX-NNN` + RFC 2119 강도), 스택 변형 콜아웃.
+- **2026-12-09 [DECISION]** harness-kit과는 연동 · 강제 관계를 두지 않고 개념만 참고한다.
+- **2026-12-09 [RESEARCH]** 벤치마킹(AX 도구 · 설계 레퍼런스)과 과거 프로젝트 평가(rag-ingestion · Thingking · harness-kit · design-vault) 기록.
+- **2026-12-09 [MAINT]** README 재정의 — "알고 지시하기" 컨셉, 설계 단위(알기 · 정하기 · 지시하기 · 지키기), 에이전트 중립.
+- **2026-12-09 [MAINT]** 저장소 생성.
