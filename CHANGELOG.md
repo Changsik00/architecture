@@ -3,7 +3,7 @@ type: index
 tags: [architecture, index, meta]
 ---
 
-# 변경 이력 (log)
+# 변경 이력 (CHANGELOG)
 
 **새 항목은 맨 위에 추가**하고, 기존 항목은 고치지 않는다.
 
@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-09 [MAINT]** 변경 이력 파일명을 `log.md` → `CHANGELOG.md`로 변경 (관례 이름).
 - **2026-12-09 [MAINT]** 카탈로그(index) · 변경 이력(log) 신설. 첫 설계 묶음 8개를 🔴로 등재하고 접두사 등록.
 - **2026-12-09 [MAINT]** 작성 규약(CONVENTIONS) 신설 — 설계 단위 4파일(explainer · decision · SKILL · checks), 원전 이름 우선, 규칙 ID(`PREFIX-NNN` + RFC 2119 강도), 스택 변형 콜아웃.
 - **2026-12-09 [DECISION]** harness-kit과는 연동 · 강제 관계를 두지 않고 개념만 참고한다.

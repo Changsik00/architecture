@@ -100,7 +100,7 @@ AX 환경에서 설계를 에이전트에게 통째로 맡기면 세 가지 문�
 - [x] 벤치마킹 (AX 도구 · 설계 레퍼런스) · 과거 프로젝트 평가 → [docs/research/](./docs/research/)
 - [x] README · 목표 확정
 - [x] 작성 규약 → [CONVENTIONS](./CONVENTIONS.md)
-- [x] 카탈로그 · 변경 이력 → [index](./index.md) · [log](./log.md)
+- [x] 카탈로그 · 변경 이력 → [index](./index.md) · [CHANGELOG](./CHANGELOG.md)
 - [x] 첫 설계 묶음 목록과 우선순위 (8개, 과거 재작업 기준)
 - [ ] 첫 설계 묶음 작성 ← **다음** (`clean-architecture`부터)
 - [ ] 킥오프 플레이북 v1 · `AGENTS.md` 생성 템플릿

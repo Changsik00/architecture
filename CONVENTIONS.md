@@ -19,7 +19,7 @@ designs/<영역>/<설계-이름>/
   checks.md      ← 지키기   (CI · 리뷰어: 규칙별 검증 방법)
 docs/research/   ← 조사 · 평가 기록 (정본 아님)
 index.md         ← 전체 카탈로그 (단일 정본)
-log.md           ← 변경 이력 (append-only)
+CHANGELOG.md     ← 변경 이력 (append-only)
 ```
 
 **영역** (디렉토리 이름 고정):
@@ -233,7 +233,7 @@ tags: [architecture, checks, <영역>]
 **설계를 추가할 때 (3종 갱신)**
 1. `designs/<영역>/<설계-이름>/`에 파일 작성
 2. `index.md`에 등재 (이름 · 접두사 · 난이도 · 성숙도)
-3. `log.md` 맨 위에 한 줄 기록
+3. `CHANGELOG.md` 맨 위에 한 줄 기록
 
 **설계를 바꿀 때**
 - 기본값이 바뀌면 `decision.md`를 고치지 말고 `superseded` 처리 후 새 결정을 쓴다.
