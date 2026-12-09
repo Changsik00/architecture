@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [DECISION]** 기본 스택 — 프론트엔드 React, 서버 FastAPI. DB는 미결정.
 - **2026-12-09 [DECISION]** 객관 평가 반영 — 에이전트용 층은 "모델이 모르는 것(우리 선택 · 규칙 · 흔한 실수)"만 짧게, 학습 문서는 내 공부용으로 충분히. 설계 폴더 = 설치 가능한 Agent Skill(`SKILL.md` + `references/decision.md` · `checks.md` + `explainer.md`). 작업 절차 스킬 · 배포 도구 · 에이전트용 패턴 교과서는 만들지 않음. 다음 단계는 `api-error-model` 시범 운영.
 - **2026-12-09 [MAINT]** 변경 이력 파일명을 `log.md` → `CHANGELOG.md`로 변경 (관례 이름).
 - **2026-12-09 [MAINT]** 카탈로그(index) · 변경 이력(log) 신설. 첫 설계 묶음 8개를 🔴로 등재하고 접두사 등록.
