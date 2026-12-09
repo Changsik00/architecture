@@ -16,7 +16,8 @@ tags: [architecture, backlog, meta]
 
 ## Now
 
-- [ ] `api-error-model` 작성 — **형식 시범**: 4파일 구조가 실제로 쓸 만한지 확인
+- [ ] `api-error-model` 검토 — **형식 시범**: 초안 작성 완료(🟡). 직접 읽고 `explainer.md`의 `내 질문`을 채운 뒤 `accepted`로
+  - 걸린 점: SKILL.md 골격 코드가 ~60줄 — 얇게 유지 vs 똑같이 적용, 어디까지 넣을지
   - SKILL.md를 얇게(모델이 모르는 것만) 유지할 수 있나
   - explainer가 학습 · 강의 자료로 충분한가
   - checks가 실제 검증 방법이 되나

@@ -19,7 +19,7 @@ tags: [architecture, index]
 | 순서 | 설계 | 영역 | 접두사 | 원전 | 근거가 된 재작업 | 성숙도 |
 |:---:|---|---|---|---|---|:---:|
 | 1 | `clean-architecture` | backend | `CLEAN` | Robert C. Martin, *Clean Architecture* | rag-ingestion 006 · 011 · 038 · 050 · 051 · 052 · 074 · 075 | 🔴 |
-| 2 | `api-error-model` | backend | `APIERR` | RFC 9457 Problem Details, Google AIP-193 | rag-ingestion 053 · 058 | 🔴 |
+| 2 | `api-error-model` | backend | `APIERR` | RFC 9457 Problem Details, Google AIP-193 | rag-ingestion 053 · 058 | 🟡 |
 | 3 | `idempotency-key` | backend | `IDEM` | IETF Idempotency-Key 헤더 초안, Stripe API | rag-ingestion 065 · 072 | 🔴 |
 | 4 | `unit-of-work` | data | `UOW` | Fowler, *PoEAA* | rag-ingestion 076 | 🔴 |
 | 5 | `transactional-outbox` | backend | `OUTBOX` | microservices.io | (결제 · 알림 부수효과 일반) | 🔴 |
@@ -40,7 +40,7 @@ _(아직 없음)_
 | 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
 |---|---|:---:|:---:|---|
 | `clean-architecture` | `CLEAN` | — | 🔴 | 의존성은 안쪽(도메인)으로만 향한다 |
-| `api-error-model` | `APIERR` | — | 🔴 | 모든 에러를 하나의 형식 · 코드 체계로 |
+| [`api-error-model`](designs/backend/api-error-model/SKILL.md) | `APIERR` | 🟢 | 🟡 | 모든 에러를 RFC 9457 Problem Details + 안정 코드로 |
 | `idempotency-key` | `IDEM` | — | 🔴 | 같은 요청을 여러 번 받아도 결과는 한 번 |
 | `transactional-outbox` | `OUTBOX` | — | 🔴 | DB 변경과 이벤트 발행을 원자적으로 |
 

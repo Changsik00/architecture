@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [DESIGN]** `api-error-model` 초안(🟡, decision `proposed`) — RFC 9457 Problem Details + `code`(AIP-193 규칙) + `errors[]` · `trace_id`. 규칙 APIERR-001~015. 골격 코드와 checks 테스트 7개를 FastAPI 0.166에서 실행해 통과 확인. `내 질문` 절이 채워지면 `accepted`로.
 - **2026-12-10 [DECISION]** 시범 운영을 "에이전트 비교"에서 "형식 시범"으로 변경 — 설계가 하나뿐이고 요구가 단순하면 에이전트가 모두 프레임워크 기본값을 써서 차이가 드러나지 않는다. 동작 검증 · 에이전트 비교는 첫 묶음 이후 실제 프로젝트에서.
 - **2026-12-10 [MAINT]** `BACKLOG.md` 신설(Now · Next · Later · 미결 질문). README 로드맵은 큰 단계만 남김. 가정 검증은 `docs/experiments/`에 실험 문서로 — harness-kit의 spec · walkthrough 개념만 가볍게 차용.
 - **2026-12-10 [DECISION]** 기본 스택 — 프론트엔드 React, 서버 FastAPI. DB는 미결정.
