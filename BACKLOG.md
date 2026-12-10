@@ -16,15 +16,15 @@ tags: [architecture, backlog, meta]
 
 ## Now
 
-- [ ] **수확** — 내 프로젝트(service-foundry · rag-ingestion · Thingking · harness-kit · design-vault) 문서에서 → `docs/research/harvest.md`
-  - (a) 내가 쓴 **기법 · 용어 · 스킬** 목록 — 각각 원전 · 업계 레퍼런스와 비교 (내 방식이 정답이라는 전제 없이)
-  - (b) 킥오프 때마다 **반복된 결정** 목록 — 프로젝트별로 무엇을 골랐고 어디서 갈렸나
+- [ ] **수확 검토** — [docs/research/harvest.md](./docs/research/harvest.md) 읽고 확인
+  - 킥오프 결정 순서 초안(16단계) · 첫 설계 후보 5개가 맞는지
+  - 빠진 기법 · 결정이 있는지
 
 ## Next
 
-- [ ] **킥오프 결정 시트 v1** (`kickoff/`) — (b)의 반복 결정마다 기본값 · 벗어나는 신호 · 근거(레퍼런스) · 내 프로젝트에선
-- [ ] **용어집 v1** (`glossary.md`) — (a)를 정리
-- [ ] **첫 설계 목록 확정** — index 재작성. 첫 설계 후보는 세 프로젝트가 모두 쓴 레이어 아키텍처
+- [ ] **킥오프 결정 시트 v1** (`kickoff/`) — harvest (b)의 반복 결정 18개마다 기본값 · 벗어나는 신호 · 근거(레퍼런스) · 내 프로젝트에선
+- [ ] **용어집 v1** (`glossary.md`) — harvest (a)를 정리, 자체 용어(🏷️)는 업계 용어와 연결
+- [ ] **첫 설계 목록 확정** — index 재작성. 후보: layered-architecture · error-handling-layering · multi-tenancy-pool-rls · test-strategy · llm-eval
 - [ ] **첫 설계 작성** — 네 파일 (explainer · decision · SKILL · checklist)
 - [ ] **문서 검증 시범** (`docs/experiments/001-…`) — 결정 시트 · 설계를 에이전트에 주고 설계안(ARCHITECTURE · ADR)을 받아 체크리스트로 대조. 실행 전 확인
 
@@ -36,6 +36,8 @@ tags: [architecture, backlog, meta]
 - [ ] 실제 프로젝트에 적용 · 에이전트 간 비교 (Claude · Codex · Gemini — 사용 가능해지면)
 
 ## 미결 질문
+
+- ❓ 식별자 타입 — uuid v7 + prefix public_id(SF) vs BIGINT + ULID public_id(DV). 같은 사람이 두 번 다르게 정함
 
 - ❓ rag-ingestion(`doit`)을 공개 문서에서 이름 그대로 인용해도 되나, 익명화해야 하나
 - ❓ 라이선스 · 공개 조건

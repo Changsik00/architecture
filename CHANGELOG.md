@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [RESEARCH]** 수확 — 내 프로젝트 5개(service-foundry · rag-ingestion · Thingking · design-vault · harness-kit) 문서에서 기법 · 용어 약 60개를 업계 레퍼런스와 비교하고, 킥오프 반복 결정 18개의 수렴 · 갈림을 정리 → `docs/research/harvest.md`.
 - **2026-12-10 [DECISION]** 목표 재정의 — ① 문서(md)로 지시하고 문서로 검증(코드 · 테스트 검증 아님) ② 내 프로젝트에서 쓴 기법 · 용어 · 스킬을 업계 레퍼런스와 비교하며 공부, 괜찮으면 Pages 공개 ③ 킥오프 결정 시트로 반복 결정 간소화. 다루는 높이는 아키텍처(구조 · 경계 · 의존 · 토폴로지 · 횡단 정책)까지, 코드는 참고 구현 링크. 과거 프로젝트는 정답이 아니라 비교 대상.
 - **2026-12-10 [DECISION]** 기본 스택 "React · FastAPI" 결정을 대체 — 아키텍처는 스택 중립, 참고 구현은 TS(service-foundry) · Python(rag-ingestion 등) 양쪽.
 - **2026-12-10 [MAINT]** CONVENTIONS 재작성 — 영역을 아키텍처 수준으로 재편(structure · repository · runtime · frontend · data · security · crosscutting · testing · ai · documentation), `checks.md` → `checklist.md`(문서 · 구조 대조), `kickoff/` · `glossary.md` 추가, explainer `우리가 겪은 일` → `내 프로젝트에선`(레퍼런스와 비교). `api-error-model` 초안은 코드 수준이라 삭제(git 이력에 보존), 첫 설계 묶음 8개는 재선정 대기.
