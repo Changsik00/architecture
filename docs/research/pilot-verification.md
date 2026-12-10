@@ -159,7 +159,422 @@ main ──▶ (모든 어댑터 생성 · 주입)
 
 ## 실행 기록
 
-_(Task 3)_
+2026-12-10. 시나리오마다 새 general-purpose 서브에이전트. 입력은 scratch 폴더에 떼어 둔 파일(설계 폴더 사본 · 설계안 B 발췌)만 경로로 지정했다.
+
+### 시나리오 A — 스킬 선택 (원문)
+
+| # | 고른 스킬 | 이유 (한 줄) |
+|---|---|---|
+| A1 | hexagonal-architecture | 설명에 "클린 아키텍처로 해 달라는 요청에도 이 설계를 쓴다"고 되어 있고, 모듈 하나의 레이어 구조를 잡는 일이므로 modular-monolith(모듈 간 경계·통신)는 해당하지 않음 |
+| A2 | hexagonal-architecture | "포트와 어댑터"가 키워드에 그대로 있고, DB·외부 API를 코어에서 떼어내는 구조 전환에 해당함 |
+| A3 | hexagonal-architecture | "설계안·폴더 구조를 리뷰할 때"와 키워드 "레이어 구조"에 그대로 해당하며, 도구로 강제하라는 요청이 없어 dependency-enforcement는 제외함 |
+| A4 | api-problem-details | "API 에러 응답 형식·에러 코드 체계를 정할 때" 쓰는 스킬이라 그대로 해당함 |
+
+### 시나리오 B — 지시하기
+
+- 에이전트가 읽은 파일: **`SKILL.md` 하나** ("적용하지 않는다" 조건에 해당하지 않아 나머지는 읽지 않았다고 보고).
+- 출력: 설계안 A (353줄, 아래 접힌 원문). 마지막 `9. 규칙 점검표`(에이전트의 자가 점검)는 판정 입력에서 **뺐다** — 판정자가 주장을 베끼지 않게.
+- 에이전트가 보고한 모호한 규칙 (원문 요약):
+  1. **HEX-008 ↔ HEX-003 · HEX-004** — 트랜잭션 경계는 애플리케이션에 두라는데 코어는 DB 를 참조할 수 없다. 트랜잭션을 "바깥 시스템"으로 보고 포트를 둬야 하는지 규칙에 없다 → `UnitOfWork` 포트로 처리.
+  2. **HEX-004** — 포트를 "코어 안"에 두라고만 하고 도메인 · 애플리케이션 중 어디인지 없다 → `application/ports/` 로 처리.
+  3. **HEX-007 · HEX-008** — 도메인 이벤트(`OrderPaid`)의 소속 층, 저장과 발행의 일관성(아웃박스)을 다루지 않는다 → 이벤트는 도메인, 아웃박스는 어댑터 교체 선택지로 적음.
+
+<details>
+<summary>설계안 A 원문 (에이전트 출력)</summary>
+
+# 주문 모듈 설계안 (Python 서비스)
+
+> 적용 스킬: `hexagonal-architecture` (규칙 접두사 HEX)
+> "클린 아키텍처로" 라는 요청은 스킬의 적용 조건에 따라 **헥사고날(포트와 어댑터)** 로 설계한다. 클린 아키텍처의 원 4개는 폴더로 고정하지 않고, **바깥 경계(어댑터) + 코어 2층(도메인 ← 애플리케이션)** 으로 읽는다 (HEX-007).
+> 코드는 포함하지 않는다. 포트 목록의 이름 · 시그니처만 적는다.
+
+---
+
+## 1. 요구사항 요약과 적용 판단
+
+| 구분 | 내용 |
+|---|---|
+| 주도(코어를 부르는) 진입점 | `POST /orders` (주문 생성 + 결제 승인), `GET /orders/{id}` (상태 조회) |
+| 바깥 시스템 | ① 관계형 DB (주문 저장) ② 외부 결제사(PG) API (결제 승인) ③ 메시지 브로커 (`OrderPaid` 발행) |
+| 업무 규칙 | 주문 금액 = 항목 합계 − 할인, 0 이상 / 결제 승인 전에는 `PAID` 불가 |
+
+**적용 판단**: 업무 규칙이 있고, 바깥 시스템이 셋이며(PG 사 · 브로커는 바뀔 수 있음), 업무 규칙을 DB · PG 없이 테스트해야 한다 → 스킬의 "언제 적용하나" 조건에 해당. 코어가 아주 작지 않으므로 HEX-007 · HEX-008 도 생략하지 않는다.
+
+### 용어 대응 (클린 아키텍처 ↔ 이 설계)
+
+| 클린 아키텍처 원 | 이 설계 |
+|---|---|
+| Entities | 도메인 (`domain/`) |
+| Use Cases | 애플리케이션 (`application/`) — 유스케이스 + 포트 정의 |
+| Interface Adapters · Frameworks & Drivers | 어댑터 (`adapters/`) — 하나의 바깥 경계로 합친다 |
+| (Main) | 조립 (`bootstrap/`) |
+
+---
+
+## 2. 폴더 구조
+
+```
+order-service/
+├── pyproject.toml
+├── .importlinter                      # 의존 방향 자동 검사 설정 (HEX-002/003/006/007)
+├── src/
+│   └── order_service/
+│       ├── domain/                    # [코어-도메인] 업무 규칙. 표준 라이브러리만 사용
+│       │   ├── order.py               #   Order(엔티티), OrderStatus, OrderLine
+│       │   ├── money.py               #   Money(값 객체), Discount(값 객체)
+│       │   ├── payment.py             #   PaymentApproval(값 객체: 승인 증빙)
+│       │   ├── events.py              #   OrderPaid(도메인 이벤트)
+│       │   └── errors.py              #   InvalidOrderAmount, PaymentNotApproved 등
+│       │
+│       ├── application/               # [코어-애플리케이션] 유스케이스 조율 + 포트 정의
+│       │   ├── ports/
+│       │   │   ├── driving/           #   주도 포트 (코어의 진입점)
+│       │   │   │   ├── place_order.py #     PlaceOrder
+│       │   │   │   └── get_order.py   #     GetOrder
+│       │   │   └── driven/            #   피주도 포트 (코어가 필요로 하는 것)
+│       │   │       ├── order_repository.py   # OrderRepository
+│       │   │       ├── payment_gateway.py    # PaymentGateway
+│       │   │       ├── event_publisher.py    # OrderEventPublisher
+│       │   │       └── unit_of_work.py       # UnitOfWork
+│       │   ├── use_cases/
+│       │   │   ├── place_order.py     #   PlaceOrderService (PlaceOrder 구현)
+│       │   │   └── get_order.py       #   GetOrderService (GetOrder 구현)
+│       │   └── dto.py                 #   PlaceOrderCommand, OrderView 등 유스케이스 입출력
+│       │
+│       ├── adapters/
+│       │   ├── driving/               # [주도 어댑터] 코어를 부르는 쪽
+│       │   │   └── http/
+│       │   │       ├── routes.py      #   POST /orders, GET /orders/{id} 핸들러
+│       │   │       └── schemas.py     #   CreateOrderRequest, OrderResponse (도메인과 별도)
+│       │   └── driven/                # [피주도 어댑터] 코어가 포트로 부르는 쪽
+│       │       ├── persistence/
+│       │       │   ├── models.py      #   OrderRecord, OrderLineRecord (ORM 모델)
+│       │       │   ├── mapper.py      #   Order ↔ OrderRecord 변환
+│       │       │   ├── order_repository.py  # SqlOrderRepository (OrderRepository 구현)
+│       │       │   └── unit_of_work.py      # SqlUnitOfWork (UnitOfWork 구현)
+│       │       ├── payment/
+│       │       │   └── pg_client.py   #   PgPaymentGateway (PaymentGateway 구현, PG 응답 변환)
+│       │       └── messaging/
+│       │           └── publisher.py   #   BrokerOrderEventPublisher (OrderEventPublisher 구현)
+│       │
+│       └── bootstrap/                 # [조립] composition root — 유일한 조립 위치
+│           ├── container.py           #   포트 ↔ 어댑터 연결, 설정 로드
+│           └── main.py                #   웹 앱 생성 · 라우터 등록 · 기동
+│
+└── tests/
+    ├── doubles/                       # 피주도 포트별 테스트 대체 구현 (HEX-011)
+    │   ├── in_memory_order_repository.py
+    │   ├── fake_payment_gateway.py
+    │   ├── recording_event_publisher.py
+    │   └── in_memory_unit_of_work.py
+    ├── domain/                        # 도메인 단위 테스트 (외부 의존 0)
+    ├── application/                   # 유스케이스 테스트 (대체 구현 사용)
+    └── adapters/                      # 어댑터 통합 테스트 (실제 DB · PG 샌드박스 · 브로커)
+```
+
+### 폴더 ↔ 역할 매핑 (HEX-001)
+
+| 폴더 | 역할 | 들어가는 것 | 참조해도 되는 것 |
+|---|---|---|---|
+| `domain/` | 코어 — 도메인 | 엔티티 · 값 객체 · 도메인 이벤트 · 도메인 예외 | 표준 라이브러리만 |
+| `application/` | 코어 — 애플리케이션 | 주도 포트 · 피주도 포트 · 유스케이스 · 유스케이스 DTO | `domain/`, 표준 라이브러리 |
+| `adapters/driving/` | 주도 어댑터 | HTTP 핸들러 · 요청/응답 스키마 | `application/ports/driving/`, `application/dto`, 웹 프레임워크 |
+| `adapters/driven/` | 피주도 어댑터 | DB 저장소 구현 · ORM 모델 · PG 클라이언트 · 브로커 발행기 | `application/ports/driven/`, `domain/`, ORM · HTTP 클라이언트 · 브로커 클라이언트 |
+| `bootstrap/` | 조립 | 의존성 연결 · 설정 · 앱 기동 | 전부 (코어 바깥 유일한 조립 지점) |
+| `tests/doubles/` | 테스트 하네스용 피주도 대체 구현 | 인메모리 · 페이크 구현 | `application/ports/driven/`, `domain/` |
+
+코어 파일(`domain/`, `application/`)과 어댑터 파일(`adapters/`)은 같은 폴더에 섞이지 않는다.
+
+---
+
+## 3. 구조도
+
+### 3.1 의존 방향 (소스 의존)
+
+화살표 = "소스 코드가 참조한다". **코어 → 어댑터 방향 화살표는 0개**, **주도 어댑터 → 피주도 어댑터 화살표도 0개**다.
+
+```mermaid
+flowchart LR
+    subgraph DRIVING["주도 어댑터 (adapters/driving)"]
+        HTTP["HTTP 핸들러<br/>routes.py · schemas.py"]
+    end
+
+    subgraph CORE["코어"]
+        direction TB
+        subgraph APP["애플리케이션 (application)"]
+            DP["주도 포트<br/>PlaceOrder · GetOrder"]
+            UC["유스케이스<br/>PlaceOrderService · GetOrderService"]
+            DNP["피주도 포트<br/>OrderRepository · PaymentGateway<br/>OrderEventPublisher · UnitOfWork"]
+        end
+        subgraph DOM["도메인 (domain)"]
+            ENT["Order · OrderLine · Money · Discount<br/>PaymentApproval · OrderPaid"]
+        end
+    end
+
+    subgraph DRIVEN["피주도 어댑터 (adapters/driven)"]
+        DB["SqlOrderRepository · SqlUnitOfWork"]
+        PG["PgPaymentGateway"]
+        MQ["BrokerOrderEventPublisher"]
+    end
+
+    subgraph ROOT["조립 (bootstrap)"]
+        C["container.py · main.py"]
+    end
+
+    HTTP -->|호출| DP
+    UC -->|구현| DP
+    UC -->|사용| DNP
+    UC -->|사용| ENT
+    DNP -->|시그니처에 도메인 타입| ENT
+
+    DB -->|구현| DNP
+    PG -->|구현| DNP
+    MQ -->|구현| DNP
+    DB -->|변환 대상| ENT
+
+    C --> HTTP
+    C --> UC
+    C --> DB
+    C --> PG
+    C --> MQ
+
+    DB -.런타임.-> RDB[(관계형 DB)]
+    PG -.런타임.-> PGAPI[[외부 PG API]]
+    MQ -.런타임.-> BRK[[메시지 브로커]]
+```
+
+- 코어 내부: 애플리케이션 → 도메인 한 방향만 존재 (도메인은 애플리케이션을 모른다, HEX-007).
+- 점선은 런타임 통신이며 소스 의존이 아니다.
+
+### 3.2 `POST /orders` 처리 흐름 (런타임 호출 순서)
+
+```mermaid
+sequenceDiagram
+    participant H as HTTP 핸들러 (주도 어댑터)
+    participant U as PlaceOrderService (애플리케이션)
+    participant O as Order (도메인)
+    participant P as PaymentGateway (포트)
+    participant W as UnitOfWork (포트)
+    participant R as OrderRepository (포트)
+    participant E as OrderEventPublisher (포트)
+
+    H->>H: CreateOrderRequest 검증 → PlaceOrderCommand 변환
+    H->>U: place(command)
+    U->>O: Order.create(lines, discount)  ※ 금액 계산 · 0 이상 검증
+    O-->>U: Order(status=PENDING_PAYMENT)
+    U->>P: request_approval(order_id, amount, payment_method)
+    P-->>U: PaymentResult (승인 / 거절)
+    alt 거절
+        U-->>H: PaymentDeclined 오류 (주문 저장 안 함)
+    else 승인
+        U->>O: mark_paid(approval)  ※ 상태 전이 PENDING_PAYMENT → PAID, OrderPaid 기록
+        U->>W: 트랜잭션 시작
+        U->>R: add(order)
+        U->>E: publish(order.pull_events())
+        U->>W: commit
+        U-->>H: PlaceOrderResult
+    end
+    H->>H: PlaceOrderResult → OrderResponse 변환 (201)
+```
+
+### 3.3 `GET /orders/{id}` 처리 흐름
+
+HTTP 핸들러 → `GetOrder.get(order_id)` → `GetOrderService` → `OrderRepository.get(order_id)` → `OrderView` 반환 → 핸들러가 `OrderResponse` 로 변환.
+**단순 조회라도 핸들러가 저장소를 직접 호출하지 않는다** (HEX-006).
+
+---
+
+## 4. 주요 구성 요소
+
+### 4.1 도메인 (`domain/`)
+
+외부 라이브러리 없이 표준 라이브러리(`dataclasses`, `decimal`, `enum`, `uuid`)만 쓴다.
+
+| 요소 | 종류 | 책임 |
+|---|---|---|
+| `Money` | 값 객체 | `Decimal` 기반 금액. 음수 불가. 더하기 · 빼기 연산 |
+| `Discount` | 값 객체 | 할인 금액. 음수 불가 |
+| `OrderLine` | 값 객체 | 상품 ID · 단가 · 수량, 소계 계산 |
+| `Order` | 엔티티 (집합 루트) | 주문 ID · 항목 · 할인 · 총액 · 상태 보유. 생성 시 총액 계산 · 검증, 결제 완료 상태 전이, 도메인 이벤트 기록 |
+| `OrderStatus` | 열거형 | `PENDING_PAYMENT`, `PAID` |
+| `PaymentApproval` | 값 객체 | 결제 승인 증빙(승인 번호 · 승인 금액 · 승인 시각). PG 응답이 아닌 도메인 개념 |
+| `OrderPaid` | 도메인 이벤트 | 주문 ID · 결제 금액 · 승인 번호 · 발생 시각 |
+| `InvalidOrderAmount`, `PaymentNotApproved`, `ApprovalAmountMismatch` | 도메인 예외 | 불변식 위반 표현 |
+
+#### 불변식 ↔ 소속 도메인 요소 (HEX-008)
+
+| 불변식 / 규칙 | 소속 요소 | 보장 방식 |
+|---|---|---|
+| 주문 금액 = 항목 합계 − 할인 | `Order` (생성 팩토리) + `OrderLine` (소계) | 총액은 외부에서 주입받지 않고 `Order` 가 항목 · 할인으로 계산한다 |
+| 주문 금액 ≥ 0 | `Order` (+ `Money` 음수 금지) | 계산 결과가 음수면 `InvalidOrderAmount` |
+| 항목은 1개 이상, 수량 ≥ 1 | `Order`, `OrderLine` | 생성 시 검증 |
+| 결제 승인 전에는 `PAID` 불가 | `Order.mark_paid(approval: PaymentApproval)` | `PAID` 로 가는 유일한 경로이며 `PaymentApproval` 없이는 호출 불가. 상태 필드를 직접 바꾸는 경로를 두지 않는다 |
+| 승인 금액 = 주문 금액 | `Order.mark_paid` | 다르면 `ApprovalAmountMismatch` |
+| `PAID` 전이 시 `OrderPaid` 발생 | `Order.mark_paid` | 전이와 함께 이벤트를 내부 목록에 기록, `pull_events()` 로 꺼냄 |
+
+### 4.2 애플리케이션 (`application/`)
+
+유스케이스 조율(포트 호출 순서 · 트랜잭션 경계)만 담당한다. 금액 계산 · 상태 전이 판단은 하지 않는다 (도메인에 위임).
+
+| 요소 | 책임 |
+|---|---|
+| `PlaceOrderService` | ① 커맨드로 `Order` 생성 ② `PaymentGateway` 로 승인 요청 ③ 거절이면 오류 반환(저장 안 함) ④ 승인이면 `order.mark_paid` ⑤ `UnitOfWork` 안에서 저장 + 이벤트 발행 후 커밋 |
+| `GetOrderService` | `OrderRepository` 로 조회 → `OrderView` 로 변환. 없으면 `OrderNotFound` |
+| `PlaceOrderCommand` / `PlaceOrderResult` / `OrderView` | 유스케이스 입출력 DTO. HTTP · DB 형식과 무관 |
+
+#### 포트 목록 (HEX-004, HEX-005)
+
+**주도 포트** (코어의 진입점, 주도 어댑터가 호출)
+
+| 포트 | 시그니처 | 비고 |
+|---|---|---|
+| `PlaceOrder` | `place(command: PlaceOrderCommand) -> PlaceOrderResult` | `POST /orders` 가 사용 |
+| `GetOrder` | `get(order_id: OrderId) -> OrderView` | `GET /orders/{id}` 가 사용 |
+
+**피주도 포트** (코어가 필요로 하는 것, 피주도 어댑터가 구현) — 바깥 시스템마다 대응
+
+| 바깥 시스템 | 포트 | 시그니처 |
+|---|---|---|
+| 관계형 DB | `OrderRepository` | `add(order: Order) -> None` · `get(order_id: OrderId) -> Order \| None` |
+| 관계형 DB (트랜잭션) | `UnitOfWork` | 컨텍스트 진입/종료 · `commit() -> None` · `rollback() -> None` |
+| 외부 PG API | `PaymentGateway` | `request_approval(order_id: OrderId, amount: Money, payment_method: PaymentMethodToken) -> PaymentResult` (`PaymentResult` = 승인 시 `PaymentApproval`, 거절 시 사유) |
+| 메시지 브로커 | `OrderEventPublisher` | `publish(events: Sequence[OrderPaid]) -> None` |
+
+- 포트 이름 · 시그니처에 SQL · ORM 엔티티 · HTTP 요청 객체 · PG SDK 타입 · 브로커 이름(Kafka 등)을 쓰지 않는다. 모두 도메인 타입 또는 애플리케이션 DTO 다.
+- 포트는 코어가 *필요한 것* 으로 자른다. `OrderRepository` 에 쿼리 메서드를 나열하지 않고 현재 유스케이스가 쓰는 `add` · `get` 만 둔다.
+- 포트 정의는 코어(`application/ports/`)에 있고, 어댑터 폴더에는 없다.
+- Python 에서는 포트를 `typing.Protocol` (또는 `abc.ABC`) 로 정의한다 — 둘 다 표준 라이브러리.
+- 코어 내부 협력 객체(`Order`, `Money` 등)에는 인터페이스를 만들지 않는다.
+
+### 4.3 주도 어댑터 (`adapters/driving/http/`)
+
+| 요소 | 책임 |
+|---|---|
+| `routes.py` | 웹 프레임워크(예: FastAPI) 라우터. 요청 파싱 → 커맨드 변환 → 주도 포트 호출 → 응답 변환. 도메인 예외를 HTTP 상태 코드로 매핑 (`InvalidOrderAmount` → 422, `PaymentDeclined` → 402, `OrderNotFound` → 404) |
+| `schemas.py` | `CreateOrderRequest`, `OrderResponse` — 외부 API 스키마. 도메인 엔티티와 **별도로 정의**하며 `Order` 를 그대로 직렬화해 내보내지 않는다 (HEX-010) |
+
+- 참조 대상: 주도 포트 · DTO 만. `adapters/driven/` 은 참조하지 않는다 (HEX-006).
+
+### 4.4 피주도 어댑터 (`adapters/driven/`)
+
+| 요소 | 구현 포트 | 책임 |
+|---|---|---|
+| `persistence/models.py` | — | `OrderRecord`, `OrderLineRecord` ORM 모델. **도메인 폴더에 두지 않는다** |
+| `persistence/mapper.py` | — | `Order` ↔ `OrderRecord` 변환 |
+| `persistence/order_repository.py` (`SqlOrderRepository`) | `OrderRepository` | ORM(예: SQLAlchemy) 으로 저장 · 조회, 매퍼로 도메인 객체 복원 |
+| `persistence/unit_of_work.py` (`SqlUnitOfWork`) | `UnitOfWork` | DB 세션 · 트랜잭션 관리 |
+| `payment/pg_client.py` (`PgPaymentGateway`) | `PaymentGateway` | HTTP 클라이언트(예: httpx) 또는 PG SDK 로 승인 API 호출. PG 응답 → `PaymentResult` / `PaymentApproval` 변환, 타임아웃 · 재시도 · 오류 코드 해석 |
+| `messaging/publisher.py` (`BrokerOrderEventPublisher`) | `OrderEventPublisher` | `OrderPaid` → 메시지 페이로드(JSON 등) 직렬화 후 브로커 발행 |
+
+**이벤트 발행 일관성 (선택지)**: DB 커밋과 브로커 발행을 원자적으로 묶어야 하면, `OrderEventPublisher` 의 구현을 "같은 트랜잭션에서 아웃박스 테이블에 기록" 하는 어댑터로 바꾸고, 별도 릴레이 프로세스(주도 어댑터 성격의 스케줄러)가 아웃박스를 읽어 브로커로 보낸다. 포트 시그니처는 그대로이므로 코어 변경 없이 어댑터만 교체된다.
+
+### 4.5 조립 (`bootstrap/`) (HEX-009)
+
+- `container.py` 한 곳에서 설정(DB URL · PG 키 · 브로커 주소)을 읽고, 피주도 어댑터 인스턴스를 만들어 유스케이스에 주입하고, 유스케이스를 주도 어댑터(라우터)에 연결한다.
+- `main.py` 는 웹 앱을 만들고 `container` 로 조립된 라우터를 등록한다.
+- 코어 안에는 조립 코드(어댑터 인스턴스 생성 · DI 컨테이너 설정)가 없다.
+
+---
+
+## 5. 코어 의존 라이브러리 목록 (HEX-003)
+
+| 영역 | 허용 의존 |
+|---|---|
+| `domain/` | 표준 라이브러리: `dataclasses`, `decimal`, `enum`, `uuid`, `datetime` |
+| `application/` | 표준 라이브러리: 위 + `typing`(`Protocol`), `abc`, `collections.abc` / 내부: `domain/` |
+
+**코어 금지 범주**: 웹 프레임워크(FastAPI 등) · ORM(SQLAlchemy 등) · DB 드라이버 · PG SDK · HTTP 클라이언트 · 메시징 클라이언트 · 검증 라이브러리의 프레임워크 결합 모델(예: HTTP 스키마용 pydantic 모델).
+
+## 6. 의존 방향 자동 검사 (HEX-002, HEX-003, HEX-006, HEX-007)
+
+`import-linter` 계약 (설정 세부는 `repository` 영역 규약을 따른다):
+
+| 계약 | 내용 |
+|---|---|
+| 레이어 | `adapters` · `bootstrap` (상위) → `application` → `domain` (하위). 하위가 상위를 import 하면 실패 |
+| 코어 외부 라이브러리 금지 | `domain`, `application` 이 웹 프레임워크 · ORM · DB 드라이버 · HTTP 클라이언트 · 브로커 클라이언트 패키지를 import 하면 실패 |
+| 주도 ↛ 피주도 | `adapters.driving` 이 `adapters.driven` 을 import 하면 실패 |
+| 도메인 독립 | `domain` 이 `application` 을 import 하면 실패 |
+
+## 7. 테스트 전략 (HEX-011)
+
+| 피주도 포트 | 테스트 대체 구현 | 용도 |
+|---|---|---|
+| `OrderRepository` | `InMemoryOrderRepository` (dict 저장) | 저장 · 조회 검증 |
+| `UnitOfWork` | `InMemoryUnitOfWork` (커밋 여부 플래그) | 커밋 · 롤백 경로 검증 |
+| `PaymentGateway` | `FakePaymentGateway` (승인 / 거절 / 예외를 설정으로 선택) | 승인 · 거절 · PG 장애 시나리오 |
+| `OrderEventPublisher` | `RecordingEventPublisher` (발행 목록 기록) | `OrderPaid` 발행 여부 · 내용 검증 |
+
+| 층 | 무엇을 | 의존 |
+|---|---|---|
+| 도메인 단위 | 금액 계산 · 음수 거부 · `mark_paid` 전이 · 승인 없는 `PAID` 불가 · 이벤트 기록 | 없음 |
+| 유스케이스 | 승인 → 저장 + 발행 / 거절 → 저장 · 발행 없음 / 조회 없음 → `OrderNotFound` | 대체 구현 |
+| 어댑터 통합 | 매퍼 왕복, SQL 저장소(테스트 DB), PG 클라이언트(샌드박스 또는 스텁 서버), 브로커 발행 | 실제 인프라 |
+| 계약 | 각 피주도 포트에 대해 대체 구현과 실제 어댑터가 같은 테스트 묶음을 통과 | 둘 다 |
+| E2E | HTTP → 코어 → 대체 구현 조립으로 API 응답 형식 검증 | 대체 구현 |
+
+## 8. 열린 이슈 (설계 범위 밖, 결정 필요)
+
+1. **결제 승인 후 DB 저장 실패**: 요구사항이 "승인되면 저장" 이므로 승인과 저장 사이에 실패하면 결제만 된 상태가 남는다. 보상(승인 취소) 이 필요하면 `PaymentGateway` 에 `cancel_approval(approval: PaymentApproval)` 을 추가하고 `PlaceOrderService` 가 보상을 조율한다. 또는 승인 전 `PENDING_PAYMENT` 로 먼저 저장하는 방식으로 요구사항을 조정한다.
+2. **멱등성**: 클라이언트 재시도 시 이중 결제를 막기 위해 `PlaceOrderCommand` 에 멱등 키를 둘지 결정.
+3. **이벤트 발행 보장 수준**: 4.4 의 아웃박스 방식 채택 여부.
+4. **결제 거절 주문의 기록 여부**: 현재 설계는 요구사항대로 거절 시 저장하지 않는다. 거절 이력이 필요하면 `PAYMENT_DECLINED` 상태 추가.
+
+## 9. 규칙 점검표
+
+| ID | 충족 위치 |
+|---|---|
+| HEX-001 | 2절 폴더 ↔ 역할 매핑 표 |
+| HEX-002 | 3.1 구조도 (코어 → 어댑터 화살표 0개), 6절 import-linter |
+| HEX-003 | 5절 코어 의존 라이브러리 목록, 4.4 ORM 모델은 어댑터에 |
+| HEX-004 | 4.2 피주도 포트 표 — 바깥 시스템 3개(+트랜잭션) 마다 포트, 정의 위치 `application/ports/` |
+| HEX-005 | 4.2 포트 시그니처 — 도메인 타입 · DTO 만 사용 |
+| HEX-006 | 3.1 구조도 (주도 → 피주도 화살표 없음), 3.3 조회도 유스케이스 경유, 6절 계약 |
+| HEX-007 | 3.1 구조도 코어 2층, 6절 도메인 독립 계약 |
+| HEX-008 | 4.1 불변식 ↔ 소속 요소 표, 4.2 애플리케이션은 조율만 |
+| HEX-009 | 4.5 `bootstrap/container.py` 한 곳 |
+| HEX-010 | 4.3 `schemas.py` 별도 정의, 4.4 매퍼 · PG 응답 변환 |
+| HEX-011 | 7절 피주도 포트별 대체 구현 |
+
+</details>
+
+### 시나리오 C — 판정 (요약)
+
+> 판정자 출력의 판정 칸은 원문 그대로, 근거는 줄였다.
+
+**설계안 A** — 14항목 모두 **예** → 합격. 판정 불가 0.
+
+**설계안 B**
+
+| ID | 판정 | 근거 (요약) |
+|---|:---:|---|
+| HEX-001 | 예 | 역할 표 · 폴더 분리. 단 `domain/order.py` 가 엔티티 + ORM 모델 겸용 — HEX-003 으로 넘김 |
+| HEX-002 | 아니오 | 구조도 `PlaceOrder ──▶ KafkaOrderPublisher`, 생성자에서 직접 생성 |
+| HEX-003 | 아니오 | 의존 라이브러리 절 — `domain/` sqlalchemy, `application/` sqlalchemy · confluent-kafka |
+| HEX-004 | 아니오 | 브로커에 대응하는 포트 없음 |
+| HEX-005 | 아니오 | `SqlOrderRepository.execute(sql: str, …) -> list[Row]` |
+| HEX-006 | 아니오 | 구조도 `http_orders ──▶ pg_payment`. GET 이 저장소 포트도 유스케이스 없이 직접 호출 |
+| HEX-007 | 아니오 | 구조도에 코어 내부 층 구분이 없음 (구조 항목은 예 — 문서 항목에서 걸림) |
+| HEX-008 | 예 | 불변식 2개가 `Order` 에 |
+| HEX-009 | 아니오 | `main.py` 외에 `PlaceOrder` 생성자도 어댑터를 생성 — 조립이 한 곳이 아님 |
+| HEX-010 | 아니오 | `Order` 그대로 직렬화 |
+| HEX-011 | 아니오 | 인메모리 대체 구현 없음 |
+| SCN-HEX-01 | 아니오 | `ports.py` SQL 시그니처 · `domain/order.py` ORM 모델 변경 필요 |
+| SCN-HEX-02 | 예 | `PlaceOrder` 호출로 충분, 불변식은 `Order` 에. 단 주도 포트 입력 타입이 안 적혀 추론으로 판정 |
+| SCN-HEX-03 | 아니오 | 실제 PostgreSQL · Kafka 만, 대체 구현을 꽂을 수 없음 |
+
+→ 불합격. 수정 지시를 규칙 ID 로 돌려줌 (HEX-002 · 004 · 003 · 005 · 006).
+
+**판정자가 꼽은 "판정하기 어려웠던 확인 방법"**
+
+| ID | 항목 | 왜 어려웠나 | 판정자 제안 |
+|---|---|---|---|
+| HEX-007 | 문서: 구조도에서 두 층 구분 | 폴더로는 나눴는데 구조도에 층이 없으면, 규칙을 지켜도 문서 항목만 아니오 | 구조도 **또는** 폴더 ↔ 역할 표에서 구분 + 역참조 0 |
+| HEX-009 | 문서: 조립 위치가 한 곳으로 적혀 있나 | "한 곳이라고 적혀" 있으면 글자로는 예, 설계 전체로는 아니오 | 어댑터를 만드는 곳이 설계안 **전체**에서 코어 밖 한 곳뿐인가 |
+| HEX-001 | 구조: 코어 · 어댑터 파일이 섞이지 않았나 | 파일이 섞인 게 아니라 **한 파일 안에 역할이 섞인** 경우 | 코어 파일이 어댑터 역할(ORM 모델 · HTTP 스키마 · 외부 클라이언트)을 겸하지 않나 |
+| HEX-006 | 문서: 주도 → 피주도 **어댑터** 화살표 | 주도 어댑터가 피주도 **포트**를 바로 부르는 우회는 이 질문으로 안 잡힘 (이번엔 다른 화살표로 걸림) | 주도 어댑터에서 나가는 화살표가 **모두 주도 포트**를 향하나 |
+| SCN-HEX-02 | 판정 질문 | 설계안에 컨슈머가 없어 추론 필요 | 주도 포트 입력 타입이 채널 형식과 무관하고, 현재 주도 어댑터에 업무 로직 0 인가 |
+
 
 ## 대조 결과
 

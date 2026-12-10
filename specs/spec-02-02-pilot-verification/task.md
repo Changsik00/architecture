@@ -31,11 +31,11 @@
 
 ## Task 3: 시나리오 A · B · C 실행 + 기록
 
-- [ ] 시나리오 A — 맥락 없는 서브에이전트, 스킬 선택
-- [ ] 시나리오 B — 맥락 없는 서브에이전트, 설계안 A 생성 (설계 폴더 4파일만)
-- [ ] 시나리오 C — 새 서브에이전트, 설계안 A · B 판정 (`SKILL.md` · `scenarios.md` 만)
-- [ ] 출력 원문을 검증 기록에 저장
-- [ ] Commit: `docs(spec-02-02): record blind verification runs`
+- [x] 시나리오 A — 맥락 없는 서브에이전트, 스킬 선택
+- [x] 시나리오 B — 맥락 없는 서브에이전트, 설계안 A 생성 (설계 폴더 4파일만)
+- [x] 시나리오 C — 새 서브에이전트, 설계안 A · B 판정 (`SKILL.md` · `scenarios.md` 만)
+- [x] 출력 원문을 검증 기록에 저장
+- [x] Commit: `docs(spec-02-02): record blind verification runs`
 
 ---
 
