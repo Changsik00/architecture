@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-01** — 규약 재정의 (conventions-reset) — 1 spec — 다음: (spec 없음)
+- **phase-01** — 규약 재정의 (conventions-reset) — 2 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
