@@ -27,13 +27,13 @@
 ## Task 2: 설계 단위 선택지 비교 문서
 
 ### 2-1. 조사 · 작성
-- [ ] 이전 프로젝트 문서 구조 확인: design-vault(`WIKI.md` · `CONVENTIONS.md`), service-foundry(`docs/CONVENTIONS.md` · `docs/index.md`)
-- [ ] 업계 레퍼런스 확인: Agent Skills 규격 · MADR · arc42 · Diátaxis (필요 시 추가)
-- [ ] `docs/research/design-unit-options.md` 작성 — 선택지 3개 이상 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
+- [x] 이전 프로젝트 문서 구조 확인: design-vault(`WIKI.md` · `CONVENTIONS.md`), service-foundry(`docs/CONVENTIONS.md` · `docs/index.md`)
+- [x] 업계 레퍼런스 확인: Agent Skills 규격 · MADR · arc42 · Diátaxis (필요 시 추가)
+- [x] `docs/research/design-unit-options.md` 작성 — 선택지 3개 이상 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
 
 ### 2-2. 검증
-- [ ] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
-- [ ] Commit: `docs(spec-01-01): compare design unit options`
+- [x] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
+- [x] Commit: `docs(spec-01-01): compare design unit options`
 
 ### 2-3. 🛑 사용자 결정 게이트
 - [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
