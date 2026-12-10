@@ -41,9 +41,9 @@
 
 ## Task 4: 정답표 대조 + 보정안
 
-- [ ] 대조: 시나리오 A 일치 수 · B 미탐/오탐 · A 의 MUST 판정 · 판정 불가 개수
-- [ ] 실패 원인 분류 (확인 방법 문구 / 규칙 자체 / 규약 절차 / 에이전트 실수) + 보정안
-- [ ] Commit: `docs(spec-02-02): compare runs with answer key and propose fixes`
+- [x] 대조: 시나리오 A 일치 수 · B 미탐/오탐 · A 의 MUST 판정 · 판정 불가 개수
+- [x] 실패 원인 분류 (확인 방법 문구 / 규칙 자체 / 규약 절차 / 에이전트 실수) + 보정안
+- [x] Commit: `docs(spec-02-02): compare runs with answer key and propose fixes`
 
 ### 🛑 보정 게이트
 - [ ] 실행을 멈추고 대조 결과 · 보정안 제시
