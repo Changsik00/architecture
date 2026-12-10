@@ -26,13 +26,13 @@
 ## Task 2: 원전 조사 + decision.md 초안
 
 ### 2-1. 조사 · 작성
-- [ ] 원전 확인: Cockburn *Hexagonal Architecture* · Palermo *Onion* · Martin *Clean Architecture* · 계층형 · Vertical Slice
-- [ ] 이전 프로젝트 참고: Thingking Clean 4계층 · service-foundry (`docs/research/past-projects.md`)
-- [ ] `designs/structure/hexagonal-architecture/references/decision.md` 초안 — status `proposed`, 대안 비교, 권장 기본값
+- [x] 원전 확인: Cockburn *Hexagonal Architecture* · Palermo *Onion* · Martin *Clean Architecture* · 계층형 · Vertical Slice
+- [x] 이전 프로젝트 참고: Thingking Clean 4계층 · service-foundry (`docs/research/past-projects.md`)
+- [x] `designs/structure/hexagonal-architecture/references/decision.md` 초안 — status `proposed`, 대안 비교, 권장 기본값
 
 ### 2-2. 검증
-- [ ] 대안마다 원전 링크 1개 이상
-- [ ] Commit: `docs(spec-02-01): draft hexagonal decision from primary sources`
+- [x] 대안마다 원전 링크 1개 이상
+- [x] Commit: `docs(spec-02-01): draft hexagonal decision from primary sources`
 
 ### 2-3. 🛑 게이트 A — 우리 선택
 - [ ] 실행을 멈추고 권장 기본값 · 대안 제시
