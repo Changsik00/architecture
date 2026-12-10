@@ -11,6 +11,11 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [MAINT]** harness-kit 설치 파일(`.harness-kit/` · `.claude/commands` · `settings.json` · `CLAUDE.md`) 추적 시작 — 다른 기기에서 clone 만으로 동작. 작업 · 커밋 방식은 harness-kit 규칙을 따르고 CONVENTIONS `운영` 절에 적용 방법만 둔다 (phase-01 phase-FF).
+- **2026-12-10 [DECISION]** 에이전트용 형식 — `SKILL.md` 는 우리 선택 · 규칙 · 흔한 실수만, **150줄 · 규칙 15개 이하**(넘으면 설계 분리), `description` = 무엇 + 언제 + 키워드. 프로젝트 `AGENTS.md` 는 **선언 목록형**(채택 설계 + 벗어난 규칙 ID · ADR, 규칙 복사 금지). 설치 방식은 Phase 10 으로 이관. 근거 → [agent-facing-format-options](./docs/research/agent-facing-format-options.md) (spec-01-03)
+- **2026-12-10 [DECISION]** md 검증 방식 — 대상을 ① 가이드 자체 ② 프로젝트 설계안으로 구분. 규칙 표 `확인 방법`(`문서:` · `구조:` · `자동화:`) + 선택 `references/scenarios.md`(변경 시나리오, ATAM 경량 4요소) + 가이드 점검표. Gherkin 은 범위 밖, 점검 질문은 킥오프로. 근거 → [md-verification-options](./docs/research/md-verification-options.md) (spec-01-02)
+- **2026-12-10 [DECISION]** 설계 단위 — 설계 하나 = 폴더 하나 **3파일**(`SKILL.md` 규칙 정본 · `references/decision.md` · `explainer.md`). `checklist.md` 폐지, 규칙과 확인 방법을 한 행에. 근거 → [design-unit-options](./docs/research/design-unit-options.md) (spec-01-01)
+- **2026-12-10 [MAINT]** 규약 재정의(phase-01) — `CONVENTIONS.md` 를 처음부터 다시 씀(대조표로 유지 · 변경 · 폐기 기록), `index.md` 재구성, 백로그를 `backlog/`(phase-01 + 대기 Phase 2~10)로. `docs/experiments/` · "main 에 바로 커밋" 폐기.
 - **2026-12-10 [MAINT]** `docs/research/harvest.md` 삭제 — 목표를 잘못 이해한 상태에서 만든 문서.
 - **2026-12-10 [MAINT]** README 재정리 · 보강 — 목표를 다시 정리(① md로 설계하고 md로 검증 ② 알고 지시하기 · 일괄 적용 ③ 이 저장소에 쓴 기법 · 용어 · 스킬을 공부하고 Pages 공개 ④ 프로젝트 시작 결정 간소화). 이전 프로젝트 GitHub 주소를 참고에 추가(design-vault · service-foundry · rag-ingestion · thinking-skills · harness-kit). `BACKLOG.md` 삭제.
 - **2026-12-10 [RESEARCH]** 수확 — 내 프로젝트 5개(service-foundry · rag-ingestion · Thingking · design-vault · harness-kit) 문서에서 기법 · 용어 약 60개를 업계 레퍼런스와 비교하고, 킥오프 반복 결정 18개의 수렴 · 갈림을 정리 → `docs/research/harvest.md`.

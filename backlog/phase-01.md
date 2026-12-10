@@ -94,7 +94,7 @@
 |---|---|:---:|
 | ✅ 작업 · 커밋 방식 정리 | CONVENTIONS `운영` 절을 harness-kit 규칙(브랜치 · 커밋 제목 · SDD)과 맞추고 충돌 문구 제거 | 1 |
 | ✅ 저장소 위생 | `.gitignore` · `CLAUDE.md` · `.claude/` 추적 여부 정리 (설치 부산물) — `9ec986e` | 1 |
-| CHANGELOG 기록 | 규약 재정의를 `[MAINT]`/`[DECISION]` 으로 기록 | 1 |
+| ✅ CHANGELOG 기록 | 규약 재정의를 `[MAINT]`/`[DECISION]` 으로 기록 | 1 |
 
 ## 📌 결정 기록 (Review)
 
@@ -109,6 +109,7 @@
 | md 검증 방식 (spec-01-02) | ⓐ 규칙 체크 / ⓑ 변경 시나리오 / ⓒ Gherkin / ⓓ 점검 질문 / ⓔ 자동화 | ⓐ+ⓑ+ⓔ + 가이드 점검표 | 정적(ⓐ) · 동적(ⓑ) 상호 보완, 둘 다 코드 없이 예/아니오. Gherkin 은 구체 시스템 필요, 점검 질문은 킥오프로 (사용자 선택, `docs/research/md-verification-options.md`) |
 | spec-01-03 범위 | 줄여서 spec / 원래 범위 / phase-FF | 줄여서 spec — 설치 방식은 Phase 10 | 골격 · 규칙 표는 이미 확정. 설치 방식은 설계가 쌓여야 근거가 생김. `AGENTS.md` 관계는 Phase 2 지시 장면의 전제라 지금 필요 (사용자 승인) |
 | 에이전트용 형식 (spec-01-03) | (가) G1 규격 상한 / G2 150줄 / G3 150줄+규칙 15 · (나) N1 선언 목록 / N2 규칙 인라인 / N3 스킬 단독 | G3 · N1 | 정본 한 곳(드리프트 방지) · 확실한 스킬 활성화 · 규칙 ID 단위 벗어남 기록. N1 표가 Phase 2 킥오프 시트의 산출물 (사용자 선택, `docs/research/agent-facing-format-options.md`) |
+| 세 결정의 ADR 이관 | ADR 로 옮김 / 비교 문서 + CHANGELOG 유지 | 유지 | 저장소 운영 결정용 ADR 자리가 규약에 없음(`decision.md` 는 설계용). 비교 문서가 결정 절을 갖고 CHANGELOG `[DECISION]` 이 링크 — 정본 한 곳 |
 | harness-kit 설치 파일 추적 (phase-FF) | 전부 추적 / 진입점만 / 추적 안 함 | 전부 추적 | 다른 기기에서 clone 만으로 훅 · 커맨드 동작. `harness.config.json` gitignore=false 로 `sdd update` 후에도 유지. 공개 전 비밀값 없음 확인 (사용자 선택) |
 | CHANGELOG 기록 시점 (phase-FF) | 항목마다 / phase 끝에 일괄 | phase 끝에 일괄 | spec-01-01~03 결정을 한 번에 기록하는 편이 이력이 깔끔함 |
 
