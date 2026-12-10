@@ -48,7 +48,7 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
-| `spec-02-01` | hexagonal-architecture | P? | Active | `specs/spec-02-01-hexagonal-architecture/` |
+| `spec-02-01` | hexagonal-architecture | P? | Merged | `specs/spec-02-01-hexagonal-architecture/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
