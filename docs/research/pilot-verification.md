@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-10
-status: 진행 중
+status: 결정됨
 tags: [architecture, research, verification]
 ---
 
@@ -628,4 +628,14 @@ HTTP 핸들러 → `GetOrder.get(order_id)` → `GetOrderService` → `OrderRepo
 
 ## 결정
 
-_(보정 게이트 후)_
+2026-12-10 사용자 결정 (spec-02-02 보정 게이트): **F1~F6 · C1 · C2 모두 반영.** 규칙의 뜻은 바뀌지 않아 규칙 · 시나리오 ID 는 그대로다.
+
+| # | 반영 위치 |
+|:---:|---|
+| F1~F4 | `SKILL.md` 규칙 표 `확인 방법` — HEX-007 · 009 · 006 · 001 |
+| F5 | `references/scenarios.md` SCN-HEX-02 판정 |
+| F6 | `SKILL.md` 규칙 앞 용어 단락 — 안내 2문장 |
+| C1 | `CONVENTIONS.md` ✅ 설계안 대조 절차 2단계 |
+| C2 | `CONVENTIONS.md` ✅ "설계를 처음 검증할 때 (블라인드)" |
+
+이월: 도메인 이벤트 · 아웃박스 → `transactional-outbox` (`explainer.md` 연결된 설계에 예정 링크).

@@ -46,18 +46,18 @@
 - [x] Commit: `docs(spec-02-02): compare runs with answer key and propose fixes`
 
 ### 🛑 보정 게이트
-- [ ] 실행을 멈추고 대조 결과 · 보정안 제시
-- [ ] 사용자 선택을 검증 기록 · `backlog/phase-02.md` 결정 기록에 반영 (Task 5 커밋에 포함)
+- [x] 실행을 멈추고 대조 결과 · 보정안 제시
+- [x] 사용자 선택을 검증 기록 · `backlog/phase-02.md` 결정 기록에 반영 (Task 5 커밋에 포함)
 
 ---
 
 ## Task 5: 보정 반영
 
-- [ ] `SKILL.md` 확인 방법 문구 보정 (뜻이 바뀌면 ID 폐기 + 새 번호)
-- [ ] `CONVENTIONS.md` 절차 보정 (해당 시)
-- [ ] `index.md` 조사 기록 등재
-- [ ] 가이드 점검표 9항목 재점검
-- [ ] Commit: `docs(spec-02-02): apply verification fixes to skill and conventions`
+- [x] `SKILL.md` 확인 방법 문구 보정 (뜻이 바뀌면 ID 폐기 + 새 번호)
+- [x] `CONVENTIONS.md` 절차 보정 (해당 시)
+- [x] `index.md` 조사 기록 등재
+- [x] 가이드 점검표 9항목 재점검
+- [x] Commit: `docs(spec-02-02): apply verification fixes to skill and conventions`
 
 ---
 
