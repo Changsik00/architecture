@@ -75,6 +75,7 @@ _(아직 없음 — `glossary.md`)_
 | [md-verification-options](./docs/research/md-verification-options.md) | md 검증 방식 비교 → 규칙 체크 + 변경 시나리오 + 자동화 표기 결정 |
 | [agent-facing-format-options](./docs/research/agent-facing-format-options.md) | 에이전트용 형식 비교 → SKILL.md 150줄 · 규칙 15개, AGENTS.md 선언 목록형 결정 |
 | [pilot-ambiguities-options](./docs/research/pilot-ambiguities-options.md) | 형식 시범 모호점 5건 → 규칙/강제 수단 분리 · 접두사 = 설계 이름 · `aliases` 정본 · status 단일화 · 제목 = 원전 표시 이름 |
+| [pilot-verification](./docs/research/pilot-verification.md) | 첫 블라인드 검증 — 선택 4/4 · 지시 합격 · 미탐 0 · 오탐 1 → 확인 방법 5건 · 판정 원칙 · 정답표 작성법 보정 |
 
 ---
 
