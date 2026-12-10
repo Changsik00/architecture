@@ -1,0 +1,150 @@
+# phase-02: 형식 시범 + 킥오프 골격 (format-pilot)
+
+> 본 phase 의 모든 SPEC 을 한 파일에 요점/방향성으로 나열합니다.
+> *구체적* 작업 내용은 `specs/spec-02-{seq}-{slug}/spec.md` 에서 다룹니다.
+>
+> 본 문서는 "이번 phase 에서 무엇을 어디까지 할 것인가" 를 한 번에 보기 위한 *업무 지도* 입니다.
+
+## 📋 메타
+
+| 항목 | 값 |
+|---|---|
+| **Phase ID** | `phase-02` |
+| **상태** | Planning |
+| **시작일** | 2026-12-10 |
+| **목표 종료일** | 미정 (spec 3개 기준) |
+| **소유자** | changsik |
+| **Base Branch** | `phase-02-format-pilot` |
+
+## 🎯 배경 및 목표
+
+### 현재 상황
+
+phase-01 에서 규약(설계 단위 3파일 · md 검증 · 에이전트용 형식)을 새로 정하고 ADR-001~003 으로 남겼다. 하지만 **이 규약으로 끝까지 써 본 설계는 아직 0개**다. 이전 규약이 무너진 이유도 같았다 — 틀만 있고 실제로 채워 본 적이 없었다.
+
+phase-ship 시나리오 1(맥락 없는 에이전트가 골격 생성)에서 규약만으로는 정할 수 없는 **모호점 5건**이 나왔다: 영역 겹침(`structure` / `repository`) · 규칙 접두사(`LAYER` / `HEX`) · `aliases` 위치 · `SKILL.md` `status` 와 `decision.md` 의 중복 · 제목 형식. 추측으로 정하지 않고 실제 설계 1개를 쓰면서 정하기로 이월했다.
+
+README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와 용어집도 아직 자리만 있다.
+
+### 목표 (Goal)
+
+1. `hexagonal-architecture` 1개가 새 규약대로 **완성(성숙도 ✅)** 되어, 이후 설계의 본보기가 된다.
+2. 시범 중 드러난 모호점 · 빈틈이 규약에 반영되어 **두 번째 설계부터는 규약만 보고 쓸 수 있다**.
+3. 킥오프 결정 시트 · 용어집 골격으로 "새 프로젝트에서 설계를 고르고 `AGENTS.md` 선언 표를 만드는" 흐름이 한 번 돈다.
+
+### 성공 기준 (Success Criteria) — 정량 우선
+
+1. `designs/structure/hexagonal-architecture/` 가 **가이드 점검표 8항목 모두 예**, `SKILL.md` 150줄 · 규칙 15개 이하, `decision.md` status `accepted`.
+2. phase-01 이월 모호점 5건이 **모두 `CONVENTIONS.md` 에 결정으로 반영** (미정 0건), 각 결정의 이유가 phase 결정 기록에 있음.
+3. 맥락 없는 에이전트가 이 설계의 `SKILL.md` 만으로 설계안을 판정할 때 **판정 불가 0건** (시나리오 2).
+4. 킥오프 결정 시트 · `glossary.md` 에 빈 절 0개, 시트로 만든 `AGENTS.md` 선언 표 예시가 규칙을 **복사한 행 0개**.
+
+## 🧩 작업 단위 (SPEC + phase-FF)
+
+> 본 절은 phase 의 *작업 지도* 입니다. phase 설계 시 각 작업을 크기에 맞게 미리 배치합니다 — 실질적/불확실 → **SPEC**(아래 표), 작고 가역적인 1–2 commit → **phase-FF**(맨 아래 목록, spec 산출물 없음, → ADR-004).
+> SPEC 은 *요점 + 방향성 + 참조* 까지만 적습니다. 자세한 spec/task 는 `specs/spec-02-{seq}-{slug}/` 에서 작성합니다.
+> sdd 가 `<!-- sdd:specs:start --> ~ <!-- sdd:specs:end -->` 사이를 자동 갱신하므로 마커는 그대로 두세요.
+
+<!-- sdd:specs:start -->
+| ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
+|---|---|:---:|---|---|
+<!-- sdd:specs:end -->
+
+> 상태 허용값: `Backlog` / `In Progress` / `Merged`
+> sdd가 ship 시 자동으로 `Merged`로 갱신합니다. `In Progress`는 active spec에 자동 마킹됩니다.
+
+### spec-02-01 — 헥사고날 아키텍처 시범 작성 (`hexagonal-architecture`)
+
+- **요점**: `designs/structure/hexagonal-architecture/` 를 3파일(+ `references/scenarios.md`)로 완성하고, 쓰는 동안 모호점 5건을 결정해 `CONVENTIONS.md` 에 반영한다.
+- **방향성**: 원전 조사 먼저(Cockburn 원문 · Onion · Clean 과의 관계) → 비교 문서 `docs/research/` → `decision.md` → `SKILL.md` 규칙 표 → `explainer.md`. 과거 프로젝트(Thingking Clean 4계층 · service-foundry)는 참고 사례로만, 답으로 쓰지 않는다. 모호점은 막히는 지점에서 선택지를 비교해 결정.
+- **참조**:
+  - `docs/decisions/ADR-001-design-unit.md` · `ADR-002-md-verification.md` · `ADR-003-agent-facing-format.md`
+  - `backlog/phase-01.md` 📊 검증 결과 (모호점 5건)
+- **연관 문서**: `designs/structure/hexagonal-architecture/**` · `CONVENTIONS.md` · `index.md`
+
+### spec-02-02 — 시범 검증 · 규약 보정 (`pilot-verification`)
+
+- **요점**: 완성된 설계를 ① 가이드 점검표로, ② 대조 절차로(에이전트가 낸 설계안 · 일부러 위반한 설계안) 검증하고, 실패 지점을 규약 또는 설계에 반영한다.
+- **방향성**: 맥락 없는 서브에이전트 2개 — 하나는 "이 설계로 주문 모듈 설계안을 짜줘"(지시하기), 하나는 그 설계안을 규칙 표로 판정(지키기). 판정 불가 · 모호한 확인 방법을 고친다. `description` 이 키워드로 잘 잡히는지도 확인.
+- **참조**: `CONVENTIONS.md` ✅ 검증 절 (대조 절차 · 가이드 점검표)
+- **연관 문서**: `designs/structure/hexagonal-architecture/**` · `CONVENTIONS.md`
+
+### spec-02-03 — 킥오프 결정 시트 · 용어집 골격 (`kickoff-skeleton`)
+
+- **요점**: `kickoff.md`(새 프로젝트에서 설계를 고르는 순서 + 점검 질문 → `AGENTS.md` 선언 표) 와 `glossary.md` 골격을 만들고, 가상 프로젝트 1개로 한 번 채워 본다.
+- **방향성**: ADR-003 의 선언 목록형 `AGENTS.md` 를 출력물로 두고 거꾸로 설계. Well-Architected 식 점검 질문은 여기로(ADR-002 에서 이관). 설계가 1개뿐이므로 나머지 영역은 "아직 없음" 행으로 두고 형식만 확정.
+- **참조**: `docs/decisions/ADR-003-agent-facing-format.md` · `docs/research/md-verification-options.md` (점검 질문 이관)
+- **연관 문서**: `kickoff.md` · `glossary.md` · `index.md`
+
+### phase-FF 예정 항목 (spec 미생성)
+
+> 작고 가역적인 1–2 commit 항목. spec 산출물 없이 phase base 브랜치에 직접 커밋(phase-FF, → ADR-004). phase 승인이 항목 실행을 위임하므로 항목별 재승인 불필요. 착수 시 §11.3 재검증으로 크기를 재확인하고, 커질 경우 SPEC 으로 승격합니다. (draft — 진행 중 조정 가능)
+
+| 항목 | 요점 | 예상 commit |
+|---|---|:---:|
+| queue 정리 | `sdd phase done` 이 남긴 `backlog/queue.md` 완료 섹션 갱신 커밋 | 1 |
+| CHANGELOG | phase 결과(첫 설계 · 규약 보정 · 킥오프) 기록 | 1 |
+
+## 📌 결정 기록 (Review)
+
+> Phase PR review 중 발생한 결정·합의·발견을 누적합니다. Spec walkthrough 의 결정 기록과 동일 패턴이며 Phase 레벨 living decision log 역할 (→ agent.md §6.3.2).
+> review 핑퐁으로 success criterion / 통합 테스트 시나리오 / spec 구성이 바뀌면 본 문서 해당 섹션을 직접 갱신하고, *왜* 그렇게 결정했는지의 이유를 본 표에 추가로 남깁니다.
+
+| 이슈 | 선택지 | 결정 | 이유 |
+|---|---|---|---|
+| 기록 방식 | SDD-P / 일괄 | SDD-P, base-branch 모드 | phase-01 과 같은 흐름 유지 (사용자 선택 "Phase 2 시작") |
+
+## 🧪 통합 테스트 시나리오 (간결)
+
+> 코드 없는 저장소 — 통합 테스트 = 문서 대조 검증 (`CONVENTIONS.md` ✅ 검증 절).
+
+### 시나리오 1: 지시하기 — 설계 이름만으로 설계안 생성
+- **Given**: 맥락 없는 에이전트가 `designs/structure/hexagonal-architecture/` 만 읽을 수 있다
+- **When**: "hexagonal-architecture 로 주문 모듈 설계안을 짜줘" 라고 지시한다
+- **Then**: 설계안이 규칙 표의 `MUST` · `MUST NOT` 을 모두 충족한다 (대조 절차 판정표로 확인)
+- **연관 SPEC**: spec-02-01, spec-02-02
+
+### 시나리오 2: 지키기 — 위반 설계안 탐지
+- **Given**: 의존 방향 · 포트 위치 등을 일부러 어긴 설계안
+- **When**: 맥락 없는 에이전트가 `SKILL.md` 규칙 표로 판정한다
+- **Then**: 어긴 지점마다 해당 규칙 ID 를 지목하고, 판정 불가 행이 0개다
+- **연관 SPEC**: spec-02-02
+
+### 시나리오 3: 킥오프 → `AGENTS.md`
+- **Given**: 가상 프로젝트 1개 (스택 · 팀 규모 · 요구 몇 줄)
+- **When**: 킥오프 결정 시트를 위에서부터 채운다
+- **Then**: 채택 설계 + 일탈(규칙 ID + ADR) 만 담긴 `AGENTS.md` 선언 표가 나오고, 규칙 본문을 복사한 행이 0개다
+- **연관 SPEC**: spec-02-03
+
+### 통합 테스트 실행
+```text
+코드 없음 — phase-ship 시 맥락 없는 서브에이전트로 시나리오 1~3 을 수행하고 판정표를 📊 검증 결과에 기록
+```
+
+## 🔗 의존성
+
+- **선행 phase**: phase-01 (규약 재정의)
+- **외부 시스템**: 없음
+- **연관 ADR**:
+  - `docs/decisions/ADR-001-design-unit.md`
+  - `docs/decisions/ADR-002-md-verification.md`
+  - `docs/decisions/ADR-003-agent-facing-format.md`
+
+## 📝 위험 요소 및 완화
+
+| 위험 | 영향 | 완화책 |
+|---|---|---|
+| 시범이 여러 설계로 번짐 (Onion · Clean 까지 각각 작성) | phase 가 늘어짐 | 이번엔 1개만. 관계는 `explainer.md` 비교 절과 `aliases` 로 처리 |
+| 과거 프로젝트 방식을 답으로 옮겨 적음 | 업계 기준과 어긋난 기본값 | 원전 조사 먼저, 과거 사례는 비교 문서의 한 행으로만 |
+| 시범 결과로 ADR 이 뒤집힘 | phase-01 결정 재작업 | 뒤집을 땐 새 ADR 로 대체(supersede), 기존 ADR 은 수정하지 않음 |
+
+## 🏁 Phase Done 조건
+
+- [ ] 모든 SPEC 이 merge (`phase-02-format-pilot` → main)
+- [ ] 통합 테스트 전 시나리오 PASS
+- [ ] 성공 기준 정량 측정 결과 (본 문서 하단 "검증 결과" 섹션에 기록)
+- [ ] 사용자 최종 승인
+
+## 📊 검증 결과 (phase 완료 시 작성)
+
+<!-- 문서 대조 결과, 성공 기준 측정값 기록 -->
