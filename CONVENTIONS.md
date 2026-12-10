@@ -23,7 +23,7 @@ tags: [architecture, meta, conventions]
 
 - 폴더는 [Agent Skills 규격](https://agentskills.io/specification)을 따르므로, 그대로 프로젝트에 설치 · 복사할 수 있다.
 - **규칙과 확인 방법은 같은 행에 둔다.** 규칙을 고치면 확인 방법도 같은 자리에서 고쳐진다 — 별도 체크리스트 파일을 두지 않는다.
-- 다른 파일은 규칙을 **ID로만 가리킨다** (`LAYER-002`). 규칙 문장을 복사하지 않는다.
+- 다른 파일은 규칙을 **ID로만 가리킨다** (`EX-002`). 규칙 문장을 복사하지 않는다.
 - 선택 파일: 구조가 *왜* 그런지 상황으로 보여 줄 가치가 있으면 `references/scenarios.md`(변경 시나리오)를 추가한다. 형식은 [검증](#-검증-md로-확인하기) 절을 따른다.
 
 ---
@@ -49,8 +49,8 @@ backlog/ · specs/                 ← 작업 계획 · 진행 기록 (harness-k
 
 | 디렉토리 | 영역 |
 |---|---|
-| `structure` | 레이어 · 모듈 경계 · 서비스 분리 |
-| `repository` | 저장소 · 패키지 구조 · 의존 방향 강제 |
+| `structure` | 레이어 · 모듈 경계 · 서비스 분리 · 의존 방향 **규칙** |
+| `repository` | 저장소 · 패키지 구조 · 의존 규칙의 **강제 수단** (아키텍처 테스트 · import 린트) |
 | `runtime` | 런타임 토폴로지 · 동기 / 비동기 · 큐 · 이벤트 |
 | `frontend` | 렌더링 · 프론트엔드 레이어 · 상태 경계 · 디자인 시스템 |
 | `data` | 저장소 선택 · 식별자 · 트랜잭션 경계 · 멀티테넌시 |
@@ -60,6 +60,7 @@ backlog/ · specs/                 ← 작업 계획 · 진행 기록 (harness-k
 | `ai` | AI 시스템 구조 · 평가 |
 | `documentation` | 설계 문서화 · 에이전트용 규약 |
 
+- **규칙과 강제 수단을 가른다.** 의존 방향 같은 규칙은 그 구조를 정하는 설계(`structure`)에, 그 규칙을 스택별 도구로 막는 방법은 `repository` 설계에 둔다. 규칙 표의 `자동화:` 칸이 강제 수단을 가리킨다 — 규칙은 스택 중립, 도구는 스택별.
 - **카탈로그는 `index.md` 하나.** 디렉토리마다 README를 두지 않는다 (중복 · 드리프트 방지).
 - **한 사실은 한 곳에.** 다른 문서는 본문을 복제하지 않고 링크로 가리킨다.
 - 할 일 · 로드맵은 설계 문서에 섞지 않는다 → `backlog/`.
@@ -95,7 +96,8 @@ backlog/ · specs/                 ← 작업 계획 · 진행 기록 (harness-k
    예: `hexagonal-architecture`, `modular-monolith`, `transactional-outbox`, `feature-sliced-design`
 2. 원전 이름이 없거나 우리 조합이면 **무엇을 정하는지 드러나는 이름**을 붙인다. 예: `test-shape-by-system`
 3. 형식은 Agent Skills 규격을 따른다: **소문자 · 숫자 · 하이픈만, 64자 이하, 폴더 이름 = `SKILL.md` 의 `name`**.
-4. 한글 이름 · 동의어는 frontmatter `aliases` 에 둔다 (검색용).
+4. **한글 이름 · 동의어의 정본은 `explainer.md` frontmatter `aliases`** 다 (검색 · 위키 링크용). `SKILL.md` `description` 의 키워드에도 같은 이름을 넣는다 — 에이전트가 그 이름으로도 꺼낼 수 있게. `SKILL.md` `metadata` 에는 두지 않는다 (Agent Skills 규격상 `metadata` 값은 문자열만).
+5. **문서 제목(`# `)은 원전 표시 이름**을 쓴다 — 예: `# Hexagonal Architecture`. `explainer.md` 만 한글 이름을 병기한다 (`# Hexagonal Architecture (헥사고날 아키텍처)`). 원전 이름이 없는 우리 조합은 kebab-case 를 띄어 쓴 이름 (`Test Shape by System`).
 
 ---
 
@@ -105,11 +107,12 @@ backlog/ · specs/                 ← 작업 계획 · 진행 기록 (harness-k
 
 ```
 <접두사>-<3자리 번호>  <강도>      <규칙 한 문장>
-LAYER-001             MUST       의존성은 바깥 계층에서 안쪽(도메인) 계층으로만 향한다.
-LAYER-002             MUST NOT   도메인 계층은 웹 프레임워크 · ORM · 외부 SDK에 의존하지 않는다.
+EX-001                MUST       의존성은 바깥 계층에서 안쪽(도메인) 계층으로만 향한다.
+EX-002                MUST NOT   도메인 계층은 웹 프레임워크 · ORM · 외부 SDK에 의존하지 않는다.
 ```
 
-- **접두사**: 설계마다 하나, 대문자 2~10자. `index.md` 접두사 등록부에 등록해 중복을 막는다.
+- **접두사**: 설계마다 하나, 대문자 2~10자, **설계 이름에서 딴다** (`hexagonal-architecture` → `HEX`). 개념 이름(`LAYER` 등)은 쓰지 않는다 — 같은 개념의 설계가 둘 이상 생기면 접두사의 주인이 갈린다. `index.md` 접두사 등록부에 등록해 중복을 막는다.
+- **`EX` 는 이 문서의 예시 전용 접두사**다 (등록부에 예약). 예시의 규칙은 실제 설계의 규칙이 아니다.
 - **강도**: [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY`.
   - `MUST` / `MUST NOT`: 벗어나려면 프로젝트에 결정 기록(ADR)이 필요하다.
   - `SHOULD` / `SHOULD NOT`: 이유가 있으면 벗어나도 되지만 이유를 남긴다.
@@ -132,10 +135,9 @@ description: <무엇을 정하나>. <언제 꺼내나>. 키워드: <원전 이�
 metadata:
   area: <영역>
   rule-prefix: <접두사>
-  status: <decision.md 의 status>
 ---
 
-# <설계 이름>
+# <표시 이름>
 
 > **우리 선택**: <기본값 한 줄 — decision.md 의 결정과 같은 문장>
 
@@ -150,7 +152,7 @@ metadata:
 ```markdown
 | ID | 강도 | 규칙 | 확인 방법 |
 |---|---|---|---|
-| LAYER-001 | MUST | 의존성은 바깥 계층에서 안쪽 계층으로만 향한다 | 설계 문서: 계층 다이어그램의 화살표가 모두 안쪽을 향하나 · 구조: 도메인 폴더가 바깥 계층을 참조하지 않나 |
+| EX-001 | MUST | 의존성은 바깥 계층에서 안쪽 계층으로만 향한다 | 문서: 계층 다이어그램의 화살표가 모두 안쪽을 향하나 · 구조: 도메인 폴더가 바깥 계층을 참조하지 않나 |
 ```
 
 - `확인 방법` 은 **예 / 아니오로 답할 수 있게** 쓴다. 칸의 작성 형식(`문서:` · `구조:` · `자동화:`)은 [검증](#-검증-md로-확인하기) 절을 따른다.
@@ -170,7 +172,7 @@ superseded_by: <설계-이름 또는 없음>
 tags: [architecture, decision, <영역>]
 ---
 
-# <설계 이름> — 우리 기본값
+# <표시 이름> — 우리 기본값
 
 ## 배경              ← 이 결정이 필요한 상황 (2~5줄)
 ## 결정              ← 기본값 한두 줄. 모호하지 않게
@@ -197,7 +199,7 @@ aliases: [한글 이름, 동의어]
 tags: [architecture, explainer, <영역>, <개념 태그>]
 ---
 
-# <설계 이름 (한글 이름)>
+# <표시 이름> (<한글 이름>)
 
 > **대상**: <독자 한 줄> · **원전**: [<출처>](<URL>)
 
@@ -283,7 +285,7 @@ design: <설계-이름>
 tags: [architecture, scenarios, <영역>]
 ---
 
-# <설계 이름> — 변경 시나리오
+# <표시 이름> — 변경 시나리오
 
 ### SCN-<접두사>-01: <한 줄 상황>
 - **자극**: <무엇이 바뀌나 — 새 요구 · 외부 변화 · 장애>
@@ -308,22 +310,22 @@ tags: [architecture, scenarios, <영역>]
 ```markdown
 | ID | 강도 | 판정 | 근거 (설계안의 어디) |
 |---|---|:---:|---|
-| LAYER-001 | MUST | 예 | 구조도 §2 — 화살표 3개 모두 domain 방향 |
+| EX-001 | MUST | 예 | 구조도 §2 — 화살표 3개 모두 domain 방향 |
 ```
 
 ### 예시 — 가상 설계안 대조
 
-가상의 규칙 표(`hexagonal-architecture` 를 가정)와 에이전트가 낸 설계안 하나를 대조한다. 실제 설계는 Phase 2 에서 쓴다.
+가상의 규칙 표(예시 전용 접두사 `EX`, 포트 · 어댑터 구조를 가정)와 에이전트가 낸 설계안 하나를 대조한다. 실제 헥사고날 규칙은 [`hexagonal-architecture`](./designs/structure/hexagonal-architecture/SKILL.md) 에 있다.
 
 **규칙 표 (가정)**
 
 | ID | 강도 | 규칙 | 확인 방법 |
 |---|---|---|---|
-| LAYER-001 | MUST | 의존은 바깥 계층에서 안쪽(도메인) 계층으로만 향한다 | 문서: 계층 다이어그램의 의존 화살표가 모두 안쪽을 향하나 · 자동화: import-linter · dependency-cruiser |
-| LAYER-002 | MUST NOT | 도메인 계층은 웹 프레임워크 · ORM 에 의존하지 않는다 | 구조: domain/ 아래에 프레임워크 · ORM 을 참조하는 모듈이 없나 |
-| LAYER-003 | SHOULD | 외부 시스템은 도메인이 정의한 포트 뒤에 둔다 | 문서: 외부 시스템마다 대응하는 포트가 도메인 쪽에 명시돼 있나 |
+| EX-001 | MUST | 의존은 바깥 계층에서 안쪽(도메인) 계층으로만 향한다 | 문서: 계층 다이어그램의 의존 화살표가 모두 안쪽을 향하나 · 자동화: import-linter · dependency-cruiser |
+| EX-002 | MUST NOT | 도메인 계층은 웹 프레임워크 · ORM 에 의존하지 않는다 | 구조: domain/ 아래에 프레임워크 · ORM 을 참조하는 모듈이 없나 |
+| EX-003 | SHOULD | 외부 시스템은 도메인이 정의한 포트 뒤에 둔다 | 문서: 외부 시스템마다 대응하는 포트가 도메인 쪽에 명시돼 있나 |
 
-**변경 시나리오 (가정)**: `SCN-LAYER-01` — 자극: 결제 대행사 하나 추가 · 기대 반응: 어댑터 1개 + 조립 1곳 · 판정: domain/ · usecase/ 파일이 바뀌나? (아니오여야 통과) · 관련 규칙: LAYER-001, LAYER-003
+**변경 시나리오 (가정)**: `SCN-EX-01` — 자극: 결제 대행사 하나 추가 · 기대 반응: 어댑터 1개 + 조립 1곳 · 판정: domain/ · usecase/ 파일이 바뀌나? (아니오여야 통과) · 관련 규칙: EX-001, EX-003
 
 **에이전트가 낸 설계안 (요약)**
 
@@ -341,12 +343,12 @@ src/
 
 | ID | 강도 | 판정 | 근거 (설계안의 어디) |
 |---|---|:---:|---|
-| LAYER-001 | MUST | 예 | 구조도 — 모든 화살표가 domain 방향 |
-| LAYER-002 | MUST NOT | 아니오 | `domain/order_repo.py` 가 ORM(SQLAlchemy Session)을 직접 참조 |
-| LAYER-003 | SHOULD | 아니오 | 결제는 `PaymentPort` 가 있으나 저장소는 포트 없이 ORM 직결 |
-| SCN-LAYER-01 | — | 예 | 결제사 추가 = `adapters/` 에 파일 1개 + 조립 1곳, domain/ · usecase/ 변경 없음 |
+| EX-001 | MUST | 예 | 구조도 — 모든 화살표가 domain 방향 |
+| EX-002 | MUST NOT | 아니오 | `domain/order_repo.py` 가 ORM(SQLAlchemy Session)을 직접 참조 |
+| EX-003 | SHOULD | 아니오 | 결제는 `PaymentPort` 가 있으나 저장소는 포트 없이 ORM 직결 |
+| SCN-EX-01 | — | 예 | 결제사 추가 = `adapters/` 에 파일 1개 + 조립 1곳, domain/ · usecase/ 변경 없음 |
 
-→ **불합격** (MUST NOT 규칙 LAYER-002 위반). 수정 지시: "`OrderRepository` 포트를 `domain/` 에 두고 SQLAlchemy 구현은 `adapters/` 로 옮겨라 — LAYER-002, LAYER-003."
+→ **불합격** (MUST NOT 규칙 EX-002 위반). 수정 지시: "`OrderRepository` 포트를 `domain/` 에 두고 SQLAlchemy 구현은 `adapters/` 로 옮겨라 — EX-002, EX-003."
 
 > 지시를 규칙 ID 로 돌려주는 것이 핵심이다. 에이전트는 어떤 규칙을 왜 어겼는지 같은 문서에서 찾을 수 있다.
 
@@ -360,6 +362,7 @@ src/
 - [ ] 확인 방법에 판단형 문장("적절한가" 등)이 없는가
 - [ ] `explainer.md` · `decision.md` 가 규칙 문장을 복사하지 않고 ID 로만 가리키는가
 - [ ] `decision.md` 의 결정(기본값)과 `SKILL.md` 규칙이 같은 선택을 말하는가
+- [ ] `explainer.md` `aliases` 의 이름이 모두 `SKILL.md` `description` 키워드에 있는가
 - [ ] `scenarios.md` 가 있다면, 시나리오의 `관련 규칙` ID 가 모두 `SKILL.md` 에 있는가
 - [ ] 폐기된 규칙 · 시나리오 번호를 재사용하지 않았는가
 

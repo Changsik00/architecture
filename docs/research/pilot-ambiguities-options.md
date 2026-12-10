@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-10
-status: 검토 중
+status: 결정됨
 tags: [architecture, research, conventions]
 ---
 
@@ -91,4 +91,16 @@ tags: [architecture, research, conventions]
 
 ## 결정
 
-_게이트 B 대기_
+2026-12-10 사용자 결정 (spec-02-01 게이트 B): **권장안 5건 모두 채택.**
+
+| # | 결정 | 반영 위치 (`CONVENTIONS.md`) |
+|:---:|---|---|
+| ① | 규칙 = `structure`, 강제 수단 = `repository` | 🗂️ 영역 표 설명 + "규칙과 강제 수단을 가른다" |
+| ② | 설계 이름에서 딴 접두사 (`HEX`) | 🔖 규칙 ID — 접두사 |
+| ③ | `explainer.md` `aliases` 정본 + `description` 키워드 포함 | 🏷️ 설계 이름 4 + ✅ 가이드 점검표 항목 추가 |
+| ④ | `SKILL.md` `metadata.status` 제거 | 📑 `SKILL.md` 템플릿 |
+| ⑤ | 제목 = 원전 표시 이름, `explainer.md` 만 한글 병기 | 🏷️ 설계 이름 5 + 템플릿 제목 4곳 |
+
+**적용 중 조정 (②)**: 규약의 가상 예시를 `HEX` 로 바꾸면 실제 `hexagonal-architecture` 의 `HEX-NNN` 과 번호 · 뜻이 겹친다(규칙 ID = 고정 핸들 위반). 예시는 **예시 전용 접두사 `EX`** 로 바꾸고 등록부에 예약했다.
+
+ADR-001~003 의 내용을 바꾸는 결정은 없어 새 ADR 은 만들지 않는다 (규약 세부 보정).

@@ -7,7 +7,7 @@ superseded_by: 없음
 tags: [architecture, decision, structure]
 ---
 
-# 헥사고날 아키텍처 — 우리 기본값
+# Hexagonal Architecture — 우리 기본값
 
 ## 배경
 

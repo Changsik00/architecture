@@ -51,21 +51,21 @@
 - [x] Commit: `docs(spec-02-01): compare pilot ambiguities and record our choice`
 
 ### 3-3. 🛑 게이트 B — 모호점 5건
-- [ ] 실행을 멈추고 선택지 제시
-- [ ] 사용자 선택을 비교 문서 결정 절 · `backlog/phase-02.md` 결정 기록에 반영 (Task 4 커밋에 포함)
+- [x] 실행을 멈추고 선택지 제시
+- [x] 사용자 선택을 비교 문서 결정 절 · `backlog/phase-02.md` 결정 기록에 반영 (Task 4 커밋에 포함)
 
 ---
 
 ## Task 4: CONVENTIONS.md 에 모호점 결정 반영
 
 ### 4-1. 작성
-- [ ] 영역 표 · `SKILL.md` frontmatter 템플릿 · 규칙 ID 절 · 제목 형식 등 결정 반영
-- [ ] ADR-001~003 내용을 바꾸는 결정이 있으면 `ADR-004` (supersede) 작성
-- [ ] `index.md` 조사 기록 등재
+- [x] 영역 표 · `SKILL.md` frontmatter 템플릿 · 규칙 ID 절 · 제목 형식 등 결정 반영
+- [x] ADR-001~003 내용을 바꾸는 결정이 있으면 `ADR-004` (supersede) 작성
+- [x] `index.md` 조사 기록 등재
 
 ### 4-2. 검증
-- [ ] 모호점 5건 → CONVENTIONS 반영 위치 대조, 미정 0건
-- [ ] Commit: `docs(spec-02-01): resolve pilot ambiguities in conventions`
+- [x] 모호점 5건 → CONVENTIONS 반영 위치 대조, 미정 0건
+- [x] Commit: `docs(spec-02-01): resolve pilot ambiguities in conventions`
 
 ---
 
