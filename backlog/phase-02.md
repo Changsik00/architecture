@@ -34,7 +34,7 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 
 ### 성공 기준 (Success Criteria) — 정량 우선
 
-1. `designs/structure/hexagonal-architecture/` 가 **가이드 점검표 8항목 모두 예**, `SKILL.md` 150줄 · 규칙 15개 이하, `decision.md` status `accepted`.
+1. `designs/structure/hexagonal-architecture/` 가 **가이드 점검표 모든 항목 예** (spec-02-01 게이트 B 로 9항목), `SKILL.md` 150줄 · 규칙 15개 이하, `decision.md` status `accepted`.
 2. phase-01 이월 모호점 5건이 **모두 `CONVENTIONS.md` 에 결정으로 반영** (미정 0건), 각 결정의 이유가 phase 결정 기록에 있음.
 3. 맥락 없는 에이전트가 이 설계의 `SKILL.md` 만으로 설계안을 판정할 때 **판정 불가 0건** (시나리오 2).
 4. 킥오프 결정 시트 · `glossary.md` 에 빈 절 0개, 시트로 만든 `AGENTS.md` 선언 표 예시가 규칙을 **복사한 행 0개**.
@@ -48,6 +48,7 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
+| `spec-02-01` | hexagonal-architecture | P? | Merged | `specs/spec-02-01-hexagonal-architecture/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
@@ -93,6 +94,9 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 | 이슈 | 선택지 | 결정 | 이유 |
 |---|---|---|---|
 | 기록 방식 | SDD-P / 일괄 | SDD-P, base-branch 모드 | phase-01 과 같은 흐름 유지 (사용자 선택 "Phase 2 시작") |
+| 헥사고날 우리 기본값 (spec-02-01 게이트 A) | A 순수 헥사고날 / B 헥사고날 + 코어 2층 / C 클린 4원 고정 | B | 바깥 경계는 원전(Cockburn)대로 `MUST`, 코어 안 도메인 ← 애플리케이션 2층은 `SHOULD`. Onion · Clean 과 어휘가 통하고 작은 서비스는 이유를 남기고 생략 가능. C 는 원전보다 엄격(Martin: "4개라는 규칙은 없다")하고 이전 프로젝트 재작업 사례 (사용자 선택) |
+| 형식 시범 모호점 5건 (spec-02-01 게이트 B) | 비교 문서 선택지별 | 권장안 5건 모두 — ① 규칙 structure · 강제 수단 repository ② 접두사 = 설계 이름(`HEX`) ③ `aliases` 정본 = `explainer.md` ④ `SKILL.md` status 제거 ⑤ 제목 = 원전 표시 이름 | 스택 중립 · 규칙 ID 1:1 · Agent Skills `metadata` 문자열 제약 · 한 사실은 한 곳에 · 원전 이름 우선 (사용자 선택). 예시는 `EX` 접두사로 분리 |
+| 클린 아키텍처와의 관계 (spec-02-01 PR 리뷰) | 이름 유지 + 클린 키워드 / `clean-architecture` 로 개명 / 별도 설계 | **이름 유지 + 클린 · 어니언 키워드** | 내용(포트 · 어댑터 용어의 MUST)과 이름을 맞추고, 실무에서 부르는 이름(클린)으로도 활성화되게. 개명은 에이전트가 4원 고정 모델로 읽을 위험. `aliases` 에는 넣지 않음 — 동의어가 아니라 같은 계열 (사용자 선택) |
 
 ## 🧪 통합 테스트 시나리오 (간결)
 

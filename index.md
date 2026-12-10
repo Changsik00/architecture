@@ -29,12 +29,12 @@ _(아직 없음 — `glossary.md`)_
 ```markdown
 | 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
 |---|---|:---:|:---:|---|
-| [[hexagonal-architecture]] | LAYER | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
+| [[hexagonal-architecture]] | HEX | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
 ```
 
 | 영역 | 설계 |
 |---|---|
-| `structure` | _(아직 없음)_ |
+| `structure` | 1 — [아래 표](#structure) |
 | `repository` | _(아직 없음)_ |
 | `runtime` | _(아직 없음)_ |
 | `frontend` | _(아직 없음)_ |
@@ -44,6 +44,12 @@ _(아직 없음 — `glossary.md`)_
 | `testing` | _(아직 없음)_ |
 | `ai` | _(아직 없음)_ |
 | `documentation` | _(아직 없음)_ |
+
+### structure
+
+| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -68,6 +74,7 @@ _(아직 없음 — `glossary.md`)_
 | [design-unit-options](./docs/research/design-unit-options.md) | 설계 단위 선택지 비교 → D 3파일 결정 |
 | [md-verification-options](./docs/research/md-verification-options.md) | md 검증 방식 비교 → 규칙 체크 + 변경 시나리오 + 자동화 표기 결정 |
 | [agent-facing-format-options](./docs/research/agent-facing-format-options.md) | 에이전트용 형식 비교 → SKILL.md 150줄 · 규칙 15개, AGENTS.md 선언 목록형 결정 |
+| [pilot-ambiguities-options](./docs/research/pilot-ambiguities-options.md) | 형식 시범 모호점 5건 → 규칙/강제 수단 분리 · 접두사 = 설계 이름 · `aliases` 정본 · status 단일화 · 제목 = 원전 표시 이름 |
 
 ---
 
@@ -77,4 +84,6 @@ _(아직 없음 — `glossary.md`)_
 
 | 접두사 | 설계 | 상태 |
 |---|---|---|
+| `HEX` | [[hexagonal-architecture]] | 사용 중 — HEX-001~011 |
+| `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |
