@@ -16,28 +16,26 @@ tags: [architecture, backlog, meta]
 
 ## Now
 
-- [ ] `api-error-model` 검토 — **형식 시범**: 초안 작성 완료(🟡). 직접 읽고 `explainer.md`의 `내 질문`을 채운 뒤 `accepted`로
-  - 걸린 점: SKILL.md 골격 코드가 ~60줄 — 얇게 유지 vs 똑같이 적용, 어디까지 넣을지
-  - SKILL.md를 얇게(모델이 모르는 것만) 유지할 수 있나
-  - explainer가 학습 · 강의 자료로 충분한가
-  - checks가 실제 검증 방법이 되나
+- [ ] **수확** — 내 프로젝트(service-foundry · rag-ingestion · Thingking · harness-kit · design-vault) 문서에서 → `docs/research/harvest.md`
+  - (a) 내가 쓴 **기법 · 용어 · 스킬** 목록 — 각각 원전 · 업계 레퍼런스와 비교 (내 방식이 정답이라는 전제 없이)
+  - (b) 킥오프 때마다 **반복된 결정** 목록 — 프로젝트별로 무엇을 골랐고 어디서 갈렸나
 
 ## Next
 
-- [ ] 형식 시범 결과로 CONVENTIONS 조정
-- [ ] 첫 설계 묶음 나머지 7개 작성 ([index](./index.md) 순서대로)
+- [ ] **킥오프 결정 시트 v1** (`kickoff/`) — (b)의 반복 결정마다 기본값 · 벗어나는 신호 · 근거(레퍼런스) · 내 프로젝트에선
+- [ ] **용어집 v1** (`glossary.md`) — (a)를 정리
+- [ ] **첫 설계 목록 확정** — index 재작성. 첫 설계 후보는 세 프로젝트가 모두 쓴 레이어 아키텍처
+- [ ] **첫 설계 작성** — 네 파일 (explainer · decision · SKILL · checklist)
+- [ ] **문서 검증 시범** (`docs/experiments/001-…`) — 결정 시트 · 설계를 에이전트에 주고 설계안(ARCHITECTURE · ADR)을 받아 체크리스트로 대조. 실행 전 확인
 
 ## Later
 
-- [ ] 실제 프로젝트에서 동작 검증 — "이 설계로 해줘"가 지켜지는지, 위반을 checks가 잡는지. 에이전트 간 비교(Claude · Codex · Gemini)도 이때
-- [ ] 킥오프 플레이북 v1 — 새 프로젝트 시작 시 설계 고르기 절차
-- [ ] `AGENTS.md` 생성 템플릿 — 고른 설계를 프로젝트 규칙으로 묶기
+- [ ] Pages 공개 — 공개 전 내부 정보 익명화 검토 · 라이선스 결정
+- [ ] `AGENTS.md` 템플릿 — 킥오프 결정 시트 결과를 프로젝트 규약으로
 - [ ] Agent Skills 패키징 (에이전트 공통 설치 방법 정리)
-- [ ] Pages 연동 — `explainer.md`를 강의 자료로
-- [ ] 프론트엔드 · 관측성 · 배포 영역 설계 후보 고르기 (첫 묶음은 백엔드 · 테스트 · AI 위주)
+- [ ] 실제 프로젝트에 적용 · 에이전트 간 비교 (Claude · Codex · Gemini — 사용 가능해지면)
 
 ## 미결 질문
 
-- ❓ DB 기본값 — 설계 진행 중 정한다
-- ❓ 프론트엔드 메타 프레임워크 · 상태 관리 — 각 설계의 decision에서 정한다
-- ❓ 라이선스 · 배포 조건
+- ❓ rag-ingestion(`doit`)을 공개 문서에서 이름 그대로 인용해도 되나, 익명화해야 하나
+- ❓ 라이선스 · 공개 조건
