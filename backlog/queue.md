@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-02** — format-pilot — 0/0 spec — (다음: 첫 spec 생성 대기)
+- **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — 1 spec — 다음: spec-02-01-hexagonal-architecture
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
