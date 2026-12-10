@@ -49,7 +49,7 @@
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
-| `spec-01-01` | design-unit | P? | Active | `specs/spec-01-01-design-unit/` |
+| `spec-01-01` | design-unit | P? | Merged | `specs/spec-01-01-design-unit/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
