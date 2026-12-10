@@ -72,13 +72,13 @@
 ## Task 5: SKILL.md + references/scenarios.md
 
 ### 5-1. 작성
-- [ ] `SKILL.md` — frontmatter · 우리 선택 · 언제 적용하나 · 규칙 표 · 하지 말 것 · 참고
-- [ ] `references/scenarios.md` — 변경 시나리오 2개 이상
+- [x] `SKILL.md` — frontmatter · 우리 선택 · 언제 적용하나 · 규칙 표 · 하지 말 것 · 참고
+- [x] `references/scenarios.md` — 변경 시나리오 2개 이상
 
 ### 5-2. 검증
-- [ ] 분량 150줄 이하 · 규칙 15개 이하 · MUST 확인 방법 누락 0 · `name` 일치
-- [ ] 우리 선택 문장 = `decision.md` 결정 문장
-- [ ] Commit: `docs(spec-02-01): write hexagonal skill rules and change scenarios`
+- [x] 분량 150줄 이하 · 규칙 15개 이하 · MUST 확인 방법 누락 0 · `name` 일치
+- [x] 우리 선택 문장 = `decision.md` 결정 문장
+- [x] Commit: `docs(spec-02-01): write hexagonal skill rules and change scenarios`
 
 ---
 
