@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-10
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, conventions, agents]
 ---
 
@@ -136,9 +136,9 @@ Claude Code 는 `AGENTS.md` 를 직접 읽지 않으므로(위 확인), 프로�
 
 ## 결정
 
-> 사용자 선택 후 기록한다.
-
-- **선택 (가)**: _(대기)_
-- **선택 (나)**: _(대기)_
-- **결정일**: _(대기)_
-- **이유**: _(대기)_
+- **선택 (가)**: **G3** — `SKILL.md` 150줄 이하 + 규칙 15개 이하, 넘으면 설계를 나눈다. 담을 것 · 뺄 것 · `description` 기준은 위 표대로
+- **선택 (나)**: **N1 선언 목록형** — 프로젝트 `AGENTS.md` 에 채택 설계 + 벗어난 것(규칙 ID · ADR)만. Claude Code 는 `CLAUDE.md` 에 `@AGENTS.md`
+- **결정일**: 2026-12-10 (사용자 선택, spec-01-03)
+- **이유**: 정본을 스킬 한 곳에 두어 드리프트를 막고(Thingking ↔ rag-ingestion 실패 사례), 에이전트가 설계를 확실히 꺼내며, 벗어남을 규칙 ID 단위로 남길 수 있다. 분량은 여러 스킬 동시 활성화를 고려해 규격 상한보다 작게
+- **반영**: [CONVENTIONS.md](../../CONVENTIONS.md) `🤖 에이전트용 형식` 절 · `SKILL.md` 템플릿
+- **넘긴 것**: 스킬 폴더를 프로젝트에 넣는 방식 → Phase 10

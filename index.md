@@ -57,6 +57,7 @@ _(아직 없음 — `glossary.md`)_
 | [past-projects](./docs/research/past-projects.md) | 이전 프로젝트 평가 — 무엇을 가져오나 |
 | [design-unit-options](./docs/research/design-unit-options.md) | 설계 단위 선택지 비교 → D 3파일 결정 |
 | [md-verification-options](./docs/research/md-verification-options.md) | md 검증 방식 비교 → 규칙 체크 + 변경 시나리오 + 자동화 표기 결정 |
+| [agent-facing-format-options](./docs/research/agent-facing-format-options.md) | 에이전트용 형식 비교 → SKILL.md 150줄 · 규칙 15개, AGENTS.md 선언 목록형 결정 |
 
 ---
 

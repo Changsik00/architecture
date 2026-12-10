@@ -35,26 +35,26 @@
 - [x] Commit: `docs(spec-01-03): compare agent-facing format options`
 
 ### 2-3. 🛑 사용자 결정 게이트
-- [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
-- [ ] 사용자 선택을 비교 문서 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
+- [x] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
+- [x] 사용자 선택을 비교 문서 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
 
 ---
 
 ## Task 3: CONVENTIONS.md 에이전트용 형식 절 작성 + 예시
 
 ### 3-1. 작성
-- [ ] `🤖 에이전트용 형식` 절: `SKILL.md` 내용 규칙 · `AGENTS.md` 관계 · 프로젝트 `AGENTS.md` 예시 1개
-- [ ] `SKILL.md` 템플릿 머리 메모 교체
-- [ ] 대조표 `에이전트용 형식` 행 갱신
-- [ ] `index.md` 조사 기록 등재
-- [ ] 결정 반영: 비교 문서 결정 절, `backlog/phase-01.md` 결정 기록
+- [x] `🤖 에이전트용 형식` 절: `SKILL.md` 내용 규칙 · `AGENTS.md` 관계 · 프로젝트 `AGENTS.md` 예시 1개
+- [x] `SKILL.md` 템플릿 머리 메모 교체
+- [x] 대조표 `에이전트용 형식` 행 갱신
+- [x] `index.md` 조사 기록 등재
+- [x] 결정 반영: 비교 문서 결정 절, `backlog/phase-01.md` 결정 기록
 
 ### 3-2. 검증
-- [ ] `grep -n "spec-01-03 에서 정의" CONVENTIONS.md` → 0건
-- [ ] `grep -n "| 보류 |" CONVENTIONS.md` → 0건
-- [ ] `grep -n "agent-facing-format-options" index.md` → 1건
-- [ ] 예시 ↔ 결정 방식 불일치 0건, spec-01-01/02 결과와 모순 0건
-- [ ] Commit: `docs(spec-01-03): define agent-facing format in conventions`
+- [x] `grep -n "spec-01-03 에서 정의" CONVENTIONS.md` → 0건
+- [x] `grep -n "| 보류 |" CONVENTIONS.md` → 0건
+- [x] `grep -n "agent-facing-format-options" index.md` → 1건
+- [x] 예시 ↔ 결정 방식 불일치 0건, spec-01-01/02 결과와 모순 0건
+- [x] Commit: `docs(spec-01-03): define agent-facing format in conventions`
 
 ---
 
