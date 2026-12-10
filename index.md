@@ -7,7 +7,7 @@ tags: [architecture, index]
 
 이 저장소의 **단일 카탈로그**. 어떤 설계가 있고, 어디까지 굳었는지 여기서 본다.
 
-> 소개 → [README](./README.md) · 작성 규약 → [CONVENTIONS](./CONVENTIONS.md) · 할 일 → [BACKLOG](./BACKLOG.md) · 변경 이력 → [CHANGELOG](./CHANGELOG.md) · 조사 기록 → [docs/research/](./docs/research/)
+> 소개 → [README](./README.md) · 작성 규약 → [CONVENTIONS](./CONVENTIONS.md) · 변경 이력 → [CHANGELOG](./CHANGELOG.md) · 조사 기록 → [docs/research/](./docs/research/)
 > 성숙도: ✅ 확정 · 🟡 부분 · 🔴 미설계 · ⛔ 보류 · ❓ 미결정 · 난이도: 🟢 초 · 🟡 중 · 🔴 고
 
 ---

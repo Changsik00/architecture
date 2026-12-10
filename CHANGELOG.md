@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [MAINT]** README 재정리 · 보강 — 목표를 다시 정리(① md로 설계하고 md로 검증 ② 알고 지시하기 · 일괄 적용 ③ 이 저장소에 쓴 기법 · 용어 · 스킬을 공부하고 Pages 공개 ④ 프로젝트 시작 결정 간소화). 이전 프로젝트 GitHub 주소를 참고에 추가(design-vault · service-foundry · rag-ingestion · thinking-skills · harness-kit). `BACKLOG.md` 삭제.
 - **2026-12-10 [RESEARCH]** 수확 — 내 프로젝트 5개(service-foundry · rag-ingestion · Thingking · design-vault · harness-kit) 문서에서 기법 · 용어 약 60개를 업계 레퍼런스와 비교하고, 킥오프 반복 결정 18개의 수렴 · 갈림을 정리 → `docs/research/harvest.md`.
 - **2026-12-10 [DECISION]** 목표 재정의 — ① 문서(md)로 지시하고 문서로 검증(코드 · 테스트 검증 아님) ② 내 프로젝트에서 쓴 기법 · 용어 · 스킬을 업계 레퍼런스와 비교하며 공부, 괜찮으면 Pages 공개 ③ 킥오프 결정 시트로 반복 결정 간소화. 다루는 높이는 아키텍처(구조 · 경계 · 의존 · 토폴로지 · 횡단 정책)까지, 코드는 참고 구현 링크. 과거 프로젝트는 정답이 아니라 비교 대상.
 - **2026-12-10 [DECISION]** 기본 스택 "React · FastAPI" 결정을 대체 — 아키텍처는 스택 중립, 참고 구현은 TS(service-foundry) · Python(rag-ingestion 등) 양쪽.
