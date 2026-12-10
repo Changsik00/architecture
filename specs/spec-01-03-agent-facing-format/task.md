@@ -26,13 +26,13 @@
 ## Task 2: 에이전트용 형식 선택지 비교 문서
 
 ### 2-1. 조사 · 작성
-- [ ] 업계 레퍼런스 확인: Agent Skills 규격 · AGENTS.md · 스킬 작성 가이드 · Spec Kit constitution · ruler/rulesync · Thoughtworks Radar(공유 지침)
-- [ ] 이전 프로젝트 참고: Thingking ↔ rag-ingestion 규칙 복사 · 드리프트 (`docs/research/past-projects.md` §2)
-- [ ] `docs/research/agent-facing-format-options.md` 작성 — (가) 내용 규칙 · (나) 관계 선택지 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
+- [x] 업계 레퍼런스 확인: Agent Skills 규격 · AGENTS.md · 스킬 작성 가이드 · Spec Kit constitution · ruler/rulesync · Thoughtworks Radar(공유 지침)
+- [x] 이전 프로젝트 참고: Thingking ↔ rag-ingestion 규칙 복사 · 드리프트 (`docs/research/past-projects.md` §2)
+- [x] `docs/research/agent-facing-format-options.md` 작성 — (가) 내용 규칙 · (나) 관계 선택지 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
 
 ### 2-2. 검증
-- [ ] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
-- [ ] Commit: `docs(spec-01-03): compare agent-facing format options`
+- [x] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
+- [x] Commit: `docs(spec-01-03): compare agent-facing format options`
 
 ### 2-3. 🛑 사용자 결정 게이트
 - [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
