@@ -96,12 +96,12 @@
 ## Task 7: 등재 · 승인 · 자가 점검
 
 ### 7-1. 작성
-- [ ] `decision.md` status `accepted` (게이트 A 결정 기준)
-- [ ] `index.md` 영역 표 등재 · 접두사 등록 · 성숙도
+- [x] `decision.md` status `accepted` (게이트 A 결정 기준)
+- [x] `index.md` 영역 표 등재 · 접두사 등록 · 성숙도
 
 ### 7-2. 검증
-- [ ] 가이드 점검표 8항목 자가 점검 → walkthrough 기록용 메모
-- [ ] Commit: `docs(spec-02-01): register hexagonal architecture in index`
+- [x] 가이드 점검표 8항목 자가 점검 → walkthrough 기록용 메모
+- [x] Commit: `docs(spec-02-01): register hexagonal architecture in index`
 
 ---
 

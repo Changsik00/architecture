@@ -1,7 +1,7 @@
 ---
 type: decision
 design: hexagonal-architecture
-status: proposed
+status: accepted
 decided: 2026-12-10
 superseded_by: 없음
 tags: [architecture, decision, structure]
