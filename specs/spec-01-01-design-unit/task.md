@@ -60,14 +60,14 @@
 ## Task 4: index.md 재구성 + README 표 정합
 
 ### 4-1. 작성
-- [ ] `index.md` 를 새 디렉토리 · 단위 구조로 재구성, 폐기 전제 제거, `APIERR` 재사용 금지 기록 유지
-- [ ] `README.md` `📁 구성` · `🧩 무엇을 담나` 표 중 모순되는 줄만 수정 (없으면 생략)
+- [x] `index.md` 를 새 디렉토리 · 단위 구조로 재구성, 폐기 전제 제거, `APIERR` 재사용 금지 기록 유지
+- [x] `README.md` `📁 구성` · `🧩 무엇을 담나` 표 중 모순되는 줄만 수정 (없으면 생략)
 
 ### 4-2. 검증
-- [ ] `grep -nE "수확|harvest|재선정 대기" index.md` → 0건
-- [ ] `index.md` · `README.md` 로컬 링크 대상 파일 모두 존재
-- [ ] 디렉토리 · 파일 이름이 CONVENTIONS 와 일치 (불일치 0건)
-- [ ] Commit: `docs(spec-01-01): restructure index to new conventions`
+- [x] `grep -nE "수확|harvest|재선정 대기" index.md` → 0건
+- [x] `index.md` · `README.md` 로컬 링크 대상 파일 모두 존재
+- [x] 디렉토리 · 파일 이름이 CONVENTIONS 와 일치 (불일치 0건)
+- [x] Commit: `docs(spec-01-01): restructure index to new conventions`
 
 ---
 
