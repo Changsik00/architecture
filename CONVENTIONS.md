@@ -40,6 +40,7 @@ kickoff/                          ← 킥오프 결정 시트 (결정 순서대�
 glossary.md                       ← 용어집 (단일 정본)
 index.md                          ← 카탈로그 (단일 정본)
 CHANGELOG.md                      ← 변경 · 결정 이력 (append-only)
+docs/decisions/                   ← 저장소 운영 결정 ADR (ADR-NNN, harness-kit 템플릿) — 설계의 결정은 각 설계의 decision.md
 docs/research/                    ← 조사 · 비교 기록 (정본 아님)
 backlog/ · specs/                 ← 작업 계획 · 진행 기록 (harness-kit)
 ```

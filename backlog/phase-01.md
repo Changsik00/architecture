@@ -110,6 +110,8 @@
 | spec-01-03 범위 | 줄여서 spec / 원래 범위 / phase-FF | 줄여서 spec — 설치 방식은 Phase 10 | 골격 · 규칙 표는 이미 확정. 설치 방식은 설계가 쌓여야 근거가 생김. `AGENTS.md` 관계는 Phase 2 지시 장면의 전제라 지금 필요 (사용자 승인) |
 | 에이전트용 형식 (spec-01-03) | (가) G1 규격 상한 / G2 150줄 / G3 150줄+규칙 15 · (나) N1 선언 목록 / N2 규칙 인라인 / N3 스킬 단독 | G3 · N1 | 정본 한 곳(드리프트 방지) · 확실한 스킬 활성화 · 규칙 ID 단위 벗어남 기록. N1 표가 Phase 2 킥오프 시트의 산출물 (사용자 선택, `docs/research/agent-facing-format-options.md`) |
 | 세 결정의 ADR 이관 | ADR 로 옮김 / 비교 문서 + CHANGELOG 유지 | 유지 | 저장소 운영 결정용 ADR 자리가 규약에 없음(`decision.md` 는 설계용). 비교 문서가 결정 절을 갖고 CHANGELOG `[DECISION]` 이 링크 — 정본 한 곳 |
+| 세 결정의 ADR 이관 — **재결정** (phase-ship) | 유지 / ADR 추가 | ADR-001~003 추가 | phase-ship 시나리오 2 에서 constitution §6.3 과 충돌 발견 → 위 행의 '유지' 결정을 대체 (사용자 Go 조건) |
+| 규약 모호점 5건 (phase-ship 시나리오 1) | 지금 수정 / Phase 2 이월 | Phase 2 이월 | 영역 겹침 · 접두사 · aliases 위치 · status 중복 · 제목 형식 — 실제 설계 1개로 정하는 편이 추측보다 정확 (사용자 선택) |
 | harness-kit 설치 파일 추적 (phase-FF) | 전부 추적 / 진입점만 / 추적 안 함 | 전부 추적 | 다른 기기에서 clone 만으로 훅 · 커맨드 동작. `harness.config.json` gitignore=false 로 `sdd update` 후에도 유지. 공개 전 비밀값 없음 확인 (사용자 선택) |
 | CHANGELOG 기록 시점 (phase-FF) | 항목마다 / phase 끝에 일괄 | phase 끝에 일괄 | spec-01-01~03 결정을 한 번에 기록하는 편이 이력이 깔끔함 |
 
@@ -163,4 +165,17 @@
 
 ## 📊 검증 결과 (phase 완료 시 작성)
 
-<!-- 문서 대조 결과, 성공 기준 측정값 기록 -->
+**2026-12-10 `/hk-phase-ship`**
+
+| 성공 기준 | 결과 | 증거 |
+|---|:---:|---|
+| 1. 템플릿 빈 절 0개 | ✅ | 자리 표시 0건, 템플릿 절 모두 `←` 설명 |
+| 2. 예/아니오 예시 1개 이상 | ✅ | 판정 행 6개 (CONVENTIONS 가상 설계안 대조) |
+| 3. harness-kit 충돌 0건 | ✅ (보정 후) | 최초 1건(결정 기록 위치) → ADR-001~003 추가로 해소. 커밋 범위 `phase-NN` 은 constitution 미규정(훅 통과) |
+| 4. index 폐기 전제 0건 | ✅ | grep 0건 |
+
+| 시나리오 | 결과 | 증거 |
+|---|:---:|---|
+| 1. 규약만으로 골격 생성 | ✅ | 맥락 없는 서브에이전트가 `designs/structure/hexagonal-architecture/` 3파일 + `scenarios.md` 생성, 절 순서 일치, 규약 밖 파일 0. 모호점 5건 → Phase 2 이월 |
+| 2. 규약 ↔ harness-kit 충돌 | ✅ (보정 후) | 기준 3 과 동일 |
+| 3. 예시 예/아니오 판정 | ✅ | 4항목 판정, 판정 불가 0 |

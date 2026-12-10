@@ -36,7 +36,7 @@
 
 | 순서 | 주제 | 담을 것 (설계 이름은 원전 이름 우선) | 이전 프로젝트 근거 |
 |:---:|---|---|---|
-| 2 | 형식 시범 + 킥오프 골격 | 새 규약으로 `hexagonal-architecture` 1개 완주 → 규약 보정, 킥오프 결정 시트 · `glossary.md` 골격 | — |
+| 2 | 형식 시범 + 킥오프 골격 | 새 규약으로 `hexagonal-architecture` 1개 완주 → 규약 보정, 킥오프 결정 시트(= ADR-003 선언 표를 채우는 순서, 점검 질문 포함) · `glossary.md` 골격. **phase-01 이월 모호점 5건**: 영역 겹침(structure/repository) · 접두사(`LAYER`/`HEX`) · `aliases` 위치 · `SKILL.md` `status` 중복 · 제목 형식. 가이드 점검표 실사용 보정 | — |
 | 3 | 구조 · 저장소 | 레이어 · 의존 방향 강제 · `modular-monolith` · monorepo 패키지 구조 | Thingking Clean 4계층 · rag-ingestion 재작업 ~12 spec · service-foundry ADR 0002/0003/0015 |
 | 4 | 횡단 정책 | 에러 처리 계층(`APIERR` 접두사 재사용 금지) · 경계 입력 검증 · 계약 위치 | rag-ingestion 053~058 · service-foundry ADR 0008/0009/0010/0011/0020/0027 |
 | 5 | 데이터 · 런타임 | 식별자 · `unit-of-work` · `idempotency-key` · `transactional-outbox` · 멀티테넌시 · 큐 · 비동기 작업 | design-vault decisions · service-foundry ADR 0022/0024/0028 · rag-ingestion dedup |

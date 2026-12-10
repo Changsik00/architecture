@@ -49,6 +49,16 @@ _(아직 없음 — `glossary.md`)_
 
 ---
 
+## 🧭 저장소 결정 (ADR)
+
+| ADR | 결정 |
+|---|---|
+| [ADR-001](./docs/decisions/ADR-001-design-unit.md) | 설계 하나 = 폴더 하나, 3파일 |
+| [ADR-002](./docs/decisions/ADR-002-md-verification.md) | md 검증 — 규칙 체크 + 변경 시나리오 + 자동화 표기 |
+| [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) | 에이전트용 형식 — SKILL.md 예산 · AGENTS.md 선언 목록형 |
+
+---
+
 ## 🔬 조사 기록
 
 | 문서 | 내용 |

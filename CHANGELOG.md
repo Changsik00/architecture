@@ -11,6 +11,7 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-10 [DECISION]** 규약 세 결정을 ADR 로 기록 — [ADR-001](./docs/decisions/ADR-001-design-unit.md) 설계 단위 · [ADR-002](./docs/decisions/ADR-002-md-verification.md) md 검증 · [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) 에이전트용 형식. harness-kit constitution §6.3(오래 유지될 결정 → `docs/decisions/`) 정합. 비교 문서는 근거로 유지.
 - **2026-12-10 [MAINT]** harness-kit 설치 파일(`.harness-kit/` · `.claude/commands` · `settings.json` · `CLAUDE.md`) 추적 시작 — 다른 기기에서 clone 만으로 동작. 작업 · 커밋 방식은 harness-kit 규칙을 따르고 CONVENTIONS `운영` 절에 적용 방법만 둔다 (phase-01 phase-FF).
 - **2026-12-10 [DECISION]** 에이전트용 형식 — `SKILL.md` 는 우리 선택 · 규칙 · 흔한 실수만, **150줄 · 규칙 15개 이하**(넘으면 설계 분리), `description` = 무엇 + 언제 + 키워드. 프로젝트 `AGENTS.md` 는 **선언 목록형**(채택 설계 + 벗어난 규칙 ID · ADR, 규칙 복사 금지). 설치 방식은 Phase 10 으로 이관. 근거 → [agent-facing-format-options](./docs/research/agent-facing-format-options.md) (spec-01-03)
 - **2026-12-10 [DECISION]** md 검증 방식 — 대상을 ① 가이드 자체 ② 프로젝트 설계안으로 구분. 규칙 표 `확인 방법`(`문서:` · `구조:` · `자동화:`) + 선택 `references/scenarios.md`(변경 시나리오, ATAM 경량 4요소) + 가이드 점검표. Gherkin 은 범위 밖, 점검 질문은 킥오프로. 근거 → [md-verification-options](./docs/research/md-verification-options.md) (spec-01-02)
