@@ -123,6 +123,7 @@ AX 환경에서 개발할 때 바로 꺼내 쓸 수 있도록, 개발 전반(프
 | [index](./index.md) | 설계 카탈로그 |
 | [CHANGELOG](./CHANGELOG.md) | 변경 · 결정 이력 |
 | [docs/research/](./docs/research/) | 조사 · 평가 기록 |
+| [backlog/](./backlog/queue.md) | 작업 계획 (Phase · 대기 목록) |
 
 ---
 

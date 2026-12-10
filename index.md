@@ -7,62 +7,67 @@ tags: [architecture, index]
 
 이 저장소의 **단일 카탈로그**. 어떤 설계가 있고, 어디까지 굳었는지 여기서 본다.
 
-> 소개 → [README](./README.md) · 작성 규약 → [CONVENTIONS](./CONVENTIONS.md) · 변경 이력 → [CHANGELOG](./CHANGELOG.md) · 조사 기록 → [docs/research/](./docs/research/)
+> 소개 → [README](./README.md) · 작성 규약 → [CONVENTIONS](./CONVENTIONS.md) · 변경 이력 → [CHANGELOG](./CHANGELOG.md) · 조사 기록 → [docs/research/](./docs/research/) · 작업 계획 → [backlog/queue.md](./backlog/queue.md)
 > 성숙도: ✅ 확정 · 🟡 부분 · 🔴 미설계 · ⛔ 보류 · ❓ 미결정 · 난이도: 🟢 초 · 🟡 중 · 🔴 고
 
 ---
 
 ## 🚀 킥오프 결정 시트
 
-_(수확 후 작성 — `kickoff/`)_
+_(아직 없음 — `kickoff/`. 골격은 형식 시범 phase 에서 만든다)_
 
 ## 📖 용어집
 
-_(수확 후 작성 — `glossary.md`)_
+_(아직 없음 — `glossary.md`)_
 
 ---
 
 ## 🗂️ 설계 — 영역별
 
-표 형식: `설계 · 접두사 · 난이도 · 성숙도 · 한 줄`. 첫 설계 목록은 **수확(내 프로젝트 기법 · 반복 결정 + 업계 레퍼런스 비교) 후 다시 정한다.**
+설계 하나 = `designs/<영역>/<설계-이름>/` 폴더 (`SKILL.md` · `references/decision.md` · `explainer.md`). 표 형식:
 
-### structure
-_(아직 없음)_
+```markdown
+| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | LAYER | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
+```
 
-### repository
-_(아직 없음)_
+| 영역 | 설계 |
+|---|---|
+| `structure` | _(아직 없음)_ |
+| `repository` | _(아직 없음)_ |
+| `runtime` | _(아직 없음)_ |
+| `frontend` | _(아직 없음)_ |
+| `data` | _(아직 없음)_ |
+| `security` | _(아직 없음)_ |
+| `crosscutting` | _(아직 없음)_ |
+| `testing` | _(아직 없음)_ |
+| `ai` | _(아직 없음)_ |
+| `documentation` | _(아직 없음)_ |
 
-### runtime
-_(아직 없음)_
-
-### frontend
-_(아직 없음)_
-
-### data
-_(아직 없음)_
-
-### security
-_(아직 없음)_
-
-### crosscutting
-_(아직 없음)_
-
-### testing
-_(아직 없음)_
-
-### ai
-_(아직 없음)_
-
-### documentation
-_(아직 없음)_
+> 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
 ---
 
-## 📝 이전 후보 (재선정 대기)
+## 🧭 저장소 결정 (ADR)
 
-목표 재정의(2026-12-10) 전에 코드 재작업 기준으로 뽑았던 후보. 수확 결과와 함께 다시 검토한다.
+| ADR | 결정 |
+|---|---|
+| [ADR-001](./docs/decisions/ADR-001-design-unit.md) | 설계 하나 = 폴더 하나, 3파일 |
+| [ADR-002](./docs/decisions/ADR-002-md-verification.md) | md 검증 — 규칙 체크 + 변경 시나리오 + 자동화 표기 |
+| [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) | 에이전트용 형식 — SKILL.md 예산 · AGENTS.md 선언 목록형 |
 
-`clean-architecture` · `api-error-model` · `idempotency-key` · `unit-of-work` · `transactional-outbox` · `test-shape-by-system` · `integration-test-real-db` · `llm-eval-golden-dataset`
+---
+
+## 🔬 조사 기록
+
+| 문서 | 내용 |
+|---|---|
+| [benchmark](./docs/research/benchmark.md) | 비슷한 시도들(AX 도구 · 설계 레퍼런스) 벤치마킹 |
+| [past-projects](./docs/research/past-projects.md) | 이전 프로젝트 평가 — 무엇을 가져오나 |
+| [design-unit-options](./docs/research/design-unit-options.md) | 설계 단위 선택지 비교 → D 3파일 결정 |
+| [md-verification-options](./docs/research/md-verification-options.md) | md 검증 방식 비교 → 규칙 체크 + 변경 시나리오 + 자동화 표기 결정 |
+| [agent-facing-format-options](./docs/research/agent-facing-format-options.md) | 에이전트용 형식 비교 → SKILL.md 150줄 · 규칙 15개, AGENTS.md 선언 목록형 결정 |
 
 ---
 
@@ -70,4 +75,6 @@ _(아직 없음)_
 
 규칙 ID 접두사 중복을 막기 위한 목록. 한 번 등록한 접두사는 설계가 폐기돼도 재사용하지 않는다.
 
-`APIERR` (규칙 APIERR-001~015는 2026-12-10 초안에서 사용 후 폐기 — 재사용 금지)
+| 접두사 | 설계 | 상태 |
+|---|---|---|
+| `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

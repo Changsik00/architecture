@@ -1,0 +1,7 @@
+# harness-kit (runtime / backup only — .harness-kit/ 와 .claude/commands · settings 는 추적)
+!.harness-kit/
+.harness-backup-*/
+.claude/state/
+.harness-kit/cache.json
+.env.telegram
+.env.discord
