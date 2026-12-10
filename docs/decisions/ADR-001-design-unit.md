@@ -13,7 +13,7 @@ status: accepted
 
 ## 🎯 Decision
 
-설계 하나는 `designs/<영역>/<설계-이름>/` 폴더(Agent Skill 규격)이며 3파일로 이룬다 — `SKILL.md`(규칙 정본: ID · 강도 · 규칙 · **확인 방법**) · 설계 폴더의 references/decision.md(결정 · 대체 이력) · `explainer.md`(학습). `checklist.md` 는 두지 않고 확인 방법을 규칙 표의 열로 둔다.
+설계 하나는 `designs/<영역>/<설계-이름>` 폴더(Agent Skill 규격)이며 3파일로 이룬다 — `SKILL.md`(규칙 정본: ID · 강도 · 규칙 · **확인 방법**) · 설계 폴더의 references/decision.md(결정 · 대체 이력) · `explainer.md`(학습). `checklist.md` 는 두지 않고 확인 방법을 규칙 표의 열로 둔다.
 
 ## 📊 Consequences
 
