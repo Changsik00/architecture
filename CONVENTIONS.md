@@ -306,7 +306,16 @@ tags: [architecture, explainer, <영역>, <개념 태그>]
 - 규칙이 바뀌면 기존 ID를 `폐기` 로 표시하고 새 번호를 부여한다.
 
 **작업 · 커밋 방식**
-- 브랜치 · 커밋 · 작업 단위는 harness-kit 규칙(`.harness-kit/agent/constitution.md`)을 따른다. 이 저장소 쪽 세부 정리는 phase-01 phase-FF 항목에서 한다.
+
+브랜치 · 커밋 · 작업 단위의 정본은 harness-kit 규칙(`.harness-kit/agent/constitution.md`)이다. 여기서는 그 규칙을 **이 저장소에 적용하는 방법**만 적는다 (규칙 자체를 복사하지 않는다).
+
+| 상황 | 이 저장소에서는 |
+|---|---|
+| 작업 크기 | 설계 하나 작성 · 규약 결정 = phase 안의 **spec**. 오타 · 링크 · 표 정리처럼 1~2 커밋 = **phase-FF** (phase 없이 단발이면 FF) |
+| 브랜치 | `main` 에 직접 커밋하지 않는다 — harness-kit 훅이 막는다 |
+| 커밋 제목 | `<type>(<범위>): <설명>` 소문자. 범위는 spec 이면 `spec-NN-NN`, phase-FF 면 `phase-NN`. 이 저장소는 대부분 `docs` · `chore` |
+| "테스트" | 코드가 없으므로 **문서 대조 검증**으로 대신한다 — spec 검증 계획의 grep · 링크 확인 · 체크리스트. 형식은 [검증](#-검증-md로-확인하기) 절 |
+| 기록 위치 | 설계 · 규약의 **결과**는 `CHANGELOG.md`, 결정 **과정**은 spec `walkthrough.md` · phase 결정 기록 |
 
 ---
 
@@ -321,7 +330,7 @@ tags: [architecture, explainer, <영역>, <개념 태그>]
 | `SKILL.md` 절 | 언제 · 규칙 · 적용 절차 · 하지 말 것 · 완료 확인 · 참고 | 언제 · 규칙 · 하지 말 것 · 참고 (적용 절차 · 분량은 spec-01-03) | 변경 |
 | 두 독자 · 두 밀도 표 | 디렉토리 절에 포함 | 설계 단위 절 표로 통합, 에이전트 분량 규칙은 spec-01-03 | 변경 |
 | `docs/experiments/` | 가정 검증 실험 문서 | 없음 — 작업 기록은 `backlog/` · `specs/` (harness-kit) | 폐기 |
-| "일반 문서 작업은 main 에 바로 커밋" | 운영 절 | 없음 — harness-kit 규칙을 따름 (main 보호와 충돌) | 폐기 |
+| "일반 문서 작업은 main 에 바로 커밋" | 운영 절 | 없음 — harness-kit 규칙을 따름 (main 보호와 충돌). 적용 방법은 `운영` 절 `작업 · 커밋 방식` 표 | 폐기 |
 | 킥오프 시트 열 | 근거 · 내 프로젝트에선 포함 7열 | 5열 — 근거는 `decision.md` 로 링크 | 변경 |
 | 용어집 열 | 내가 쓴 곳 포함 5열 | 4열 — 내 프로젝트 비교는 explainer 로 | 변경 |
 | 디렉토리별 README 금지 · index 단일 정본 | 있음 | 유지 + "한 사실은 한 곳" 명시 | 유지 |

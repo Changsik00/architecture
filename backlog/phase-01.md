@@ -89,8 +89,8 @@
 
 | 항목 | 요점 | 예상 commit |
 |---|---|:---:|
-| 작업 · 커밋 방식 정리 | CONVENTIONS `운영` 절을 harness-kit 규칙(브랜치 · 커밋 제목 · SDD)과 맞추고 충돌 문구 제거 | 1 |
-| 저장소 위생 | `.gitignore` · `CLAUDE.md` · `.claude/` 추적 여부 정리 (설치 부산물) | 1 |
+| ✅ 작업 · 커밋 방식 정리 | CONVENTIONS `운영` 절을 harness-kit 규칙(브랜치 · 커밋 제목 · SDD)과 맞추고 충돌 문구 제거 | 1 |
+| ✅ 저장소 위생 | `.gitignore` · `CLAUDE.md` · `.claude/` 추적 여부 정리 (설치 부산물) — `9ec986e` | 1 |
 | CHANGELOG 기록 | 규약 재정의를 `[MAINT]`/`[DECISION]` 으로 기록 | 1 |
 
 ## 📌 결정 기록 (Review)
@@ -103,6 +103,8 @@
 | "AGENT 규칙"의 의미 | harness-kit `agent.md` / 배포용 `AGENTS.md` · `SKILL.md` | 배포용 형식 | 사용자 선택 (2026-12-10). harness-kit 파일은 `sdd update` 로 덮어써짐 |
 | 백로그 기록 방식 | FF(Icebox만) / SDD-P | SDD-P | 규약은 이후 모든 설계의 틀이라 PR 리뷰를 거친다 (사용자 선택) |
 | 설계 단위 (spec-01-01) | A 4파일 / B 층 분리 / C 단일 문서 / D 3파일 | D 3파일 | 배포성 + 규칙 정본 한 곳. `checklist.md` 폐지, 규칙 표에 `확인 방법` 열 (사용자 선택, `docs/research/design-unit-options.md`) |
+| harness-kit 설치 파일 추적 (phase-FF) | 전부 추적 / 진입점만 / 추적 안 함 | 전부 추적 | 다른 기기에서 clone 만으로 훅 · 커맨드 동작. `harness.config.json` gitignore=false 로 `sdd update` 후에도 유지. 공개 전 비밀값 없음 확인 (사용자 선택) |
+| CHANGELOG 기록 시점 (phase-FF) | 항목마다 / phase 끝에 일괄 | phase 끝에 일괄 | spec-01-01~03 결정을 한 번에 기록하는 편이 이력이 깔끔함 |
 
 ## 🧪 통합 테스트 시나리오 (간결)
 
