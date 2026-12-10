@@ -56,6 +56,7 @@ _(아직 없음 — `glossary.md`)_
 | [benchmark](./docs/research/benchmark.md) | 비슷한 시도들(AX 도구 · 설계 레퍼런스) 벤치마킹 |
 | [past-projects](./docs/research/past-projects.md) | 이전 프로젝트 평가 — 무엇을 가져오나 |
 | [design-unit-options](./docs/research/design-unit-options.md) | 설계 단위 선택지 비교 → D 3파일 결정 |
+| [md-verification-options](./docs/research/md-verification-options.md) | md 검증 방식 비교 → 규칙 체크 + 변경 시나리오 + 자동화 표기 결정 |
 
 ---
 

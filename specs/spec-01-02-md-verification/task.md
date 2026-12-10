@@ -35,25 +35,25 @@
 - [x] Commit: `docs(spec-01-02): compare md verification options`
 
 ### 2-3. 🛑 사용자 결정 게이트
-- [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
-- [ ] 사용자 선택을 비교 문서 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
+- [x] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
+- [x] 사용자 선택을 비교 문서 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
 
 ---
 
 ## Task 3: CONVENTIONS.md 검증 절 작성 + 예시
 
 ### 3-1. 작성
-- [ ] `✅ 검증` 절: `확인 방법` 칸 형식 · (선택 시) 긴 검증 선택 파일 템플릿 · 설계안 대조 절차 · 결과 기록 형식
-- [ ] 예시 1개: 가상 설계안을 규칙 몇 개로 대조해 예/아니오 판정
-- [ ] spec-01-01 결과와 모순되는 부분 보정 + 대조표 갱신
-- [ ] `index.md` 조사 기록 표에 비교 문서 추가
-- [ ] 결정 반영: 비교 문서 결정 절, `backlog/phase-01.md` 결정 기록
+- [x] `✅ 검증` 절: `확인 방법` 칸 형식 · (선택 시) 긴 검증 선택 파일 템플릿 · 설계안 대조 절차 · 결과 기록 형식
+- [x] 예시 1개: 가상 설계안을 규칙 몇 개로 대조해 예/아니오 판정
+- [x] spec-01-01 결과와 모순되는 부분 보정 + 대조표 갱신
+- [x] `index.md` 조사 기록 표에 비교 문서 추가
+- [x] 결정 반영: 비교 문서 결정 절, `backlog/phase-01.md` 결정 기록
 
 ### 3-2. 검증
-- [ ] `grep -n "spec-01-02 에서 정의" CONVENTIONS.md` → 0건
-- [ ] 예시 판정 열 존재, 판정 불가 0건
-- [ ] `grep -n "md-verification-options" index.md` → 1건
-- [ ] Commit: `docs(spec-01-02): define md verification in conventions`
+- [x] `grep -n "spec-01-02 에서 정의" CONVENTIONS.md` → 0건
+- [x] 예시 판정 열 존재, 판정 불가 0건
+- [x] `grep -n "md-verification-options" index.md` → 1건
+- [x] Commit: `docs(spec-01-02): define md verification in conventions`
 
 ---
 
