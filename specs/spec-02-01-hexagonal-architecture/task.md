@@ -35,20 +35,20 @@
 - [x] Commit: `docs(spec-02-01): draft hexagonal decision from primary sources`
 
 ### 2-3. 🛑 게이트 A — 우리 선택
-- [ ] 실행을 멈추고 권장 기본값 · 대안 제시
-- [ ] 사용자 선택을 `decision.md` · `backlog/phase-02.md` 결정 기록에 반영 (Task 3 커밋에 포함)
+- [x] 실행을 멈추고 권장 기본값 · 대안 제시
+- [x] 사용자 선택을 `decision.md` · `backlog/phase-02.md` 결정 기록에 반영 (Task 3 커밋에 포함)
 
 ---
 
 ## Task 3: 모호점 5건 비교 문서
 
 ### 3-1. 작성
-- [ ] `docs/research/pilot-ambiguities-options.md` — ① 영역 겹침 ② 접두사 ③ `aliases` 위치 ④ `status` 중복 ⑤ 제목 형식, 각각 선택지 · 권장안 · 이유
-- [ ] 게이트 A 결과 반영 (`decision.md` · 결정 기록)
+- [x] `docs/research/pilot-ambiguities-options.md` — ① 영역 겹침 ② 접두사 ③ `aliases` 위치 ④ `status` 중복 ⑤ 제목 형식, 각각 선택지 · 권장안 · 이유
+- [x] 게이트 A 결과 반영 (`decision.md` · 결정 기록)
 
 ### 3-2. 검증
-- [ ] 5건 모두 선택지 2개 이상 + 권장안
-- [ ] Commit: `docs(spec-02-01): compare pilot ambiguities and record our choice`
+- [x] 5건 모두 선택지 2개 이상 + 권장안
+- [x] Commit: `docs(spec-02-01): compare pilot ambiguities and record our choice`
 
 ### 3-3. 🛑 게이트 B — 모호점 5건
 - [ ] 실행을 멈추고 선택지 제시
