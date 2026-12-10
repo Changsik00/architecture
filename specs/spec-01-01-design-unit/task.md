@@ -36,24 +36,24 @@
 - [x] Commit: `docs(spec-01-01): compare design unit options`
 
 ### 2-3. 🛑 사용자 결정 게이트
-- [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
-- [ ] 사용자 선택을 `docs/research/design-unit-options.md` 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
+- [x] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
+- [x] 사용자 선택을 `docs/research/design-unit-options.md` 결정 절과 `backlog/phase-01.md` 결정 기록에 반영 (Task 3 커밋에 포함)
 
 ---
 
 ## Task 3: CONVENTIONS.md 구조 절 재작성
 
 ### 3-1. 작성
-- [ ] 선택된 설계 단위 기준으로 디렉토리 · 설계 단위 · 템플릿 · 이름 · 규칙 ID · 상태 표기 · 다루는 높이 · 스택 표기 · 문서 작성 절 재작성
-- [ ] 검증 형식 절 → `spec-01-02 에서 정의` 자리 표시
-- [ ] 에이전트용 형식 절 → `spec-01-03 에서 정의` 자리 표시
-- [ ] 유지 · 변경 · 폐기 대조표 추가
-- [ ] 결정 반영: `docs/research/design-unit-options.md` 결정 절, `backlog/phase-01.md` 결정 기록
+- [x] 선택된 설계 단위 기준으로 디렉토리 · 설계 단위 · 템플릿 · 이름 · 규칙 ID · 상태 표기 · 다루는 높이 · 스택 표기 · 문서 작성 절 재작성
+- [x] 검증 형식 절 → `spec-01-02 에서 정의` 자리 표시
+- [x] 에이전트용 형식 절 → `spec-01-03 에서 정의` 자리 표시
+- [x] 유지 · 변경 · 폐기 대조표 추가
+- [x] 결정 반영: `docs/research/design-unit-options.md` 결정 절, `backlog/phase-01.md` 결정 기록
 
 ### 3-2. 검증
-- [ ] `grep -n "spec-01-02" CONVENTIONS.md` · `grep -n "spec-01-03" CONVENTIONS.md` → 각 1건 이상
-- [ ] 템플릿 절마다 설명 있음 (빈 절 0개, 자리 표시 제외)
-- [ ] Commit: `docs(spec-01-01): rewrite conventions structure for chosen design unit`
+- [x] `grep -n "spec-01-02" CONVENTIONS.md` · `grep -n "spec-01-03" CONVENTIONS.md` → 각 1건 이상
+- [x] 템플릿 절마다 설명 있음 (빈 절 0개, 자리 표시 제외)
+- [x] Commit: `docs(spec-01-01): rewrite conventions structure for chosen design unit`
 
 ---
 

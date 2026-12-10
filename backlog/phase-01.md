@@ -102,6 +102,7 @@
 | 기존 CONVENTIONS 처리 | 보수 / 재정의 | 재정의 | 사용자: "기존 룰이 엉망이라 다시 시도하는 것" (2026-12-10) |
 | "AGENT 규칙"의 의미 | harness-kit `agent.md` / 배포용 `AGENTS.md` · `SKILL.md` | 배포용 형식 | 사용자 선택 (2026-12-10). harness-kit 파일은 `sdd update` 로 덮어써짐 |
 | 백로그 기록 방식 | FF(Icebox만) / SDD-P | SDD-P | 규약은 이후 모든 설계의 틀이라 PR 리뷰를 거친다 (사용자 선택) |
+| 설계 단위 (spec-01-01) | A 4파일 / B 층 분리 / C 단일 문서 / D 3파일 | D 3파일 | 배포성 + 규칙 정본 한 곳. `checklist.md` 폐지, 규칙 표에 `확인 방법` 열 (사용자 선택, `docs/research/design-unit-options.md`) |
 
 ## 🧪 통합 테스트 시나리오 (간결)
 

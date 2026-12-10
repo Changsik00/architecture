@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-10
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, conventions]
 ---
 
@@ -131,8 +131,8 @@ designs/<영역>/<설계>/
 
 ## 결정
 
-> 사용자 선택 후 기록한다.
-
-- **선택**: _(대기)_
-- **결정일**: _(대기)_
-- **이유**: _(대기)_
+- **선택**: **D — 설계 폴더 3파일** (`SKILL.md` 규칙 + 확인 방법 · `references/decision.md` · `explainer.md`)
+- **결정일**: 2026-12-10 (사용자 선택, spec-01-01)
+- **이유**: Agent Skill 폴더 배포성(R2)과 규칙 정본 한 곳(R3)을 동시에 만족하는 유일한 안. 학습 문서 분리(R1)와 결정 대체 이력(R5)도 유지한다.
+- **반영**: [CONVENTIONS.md](../../CONVENTIONS.md) `설계 단위` 절
+- **열린 것**: 긴 검증(시나리오) 선택 파일 형식 → spec-01-02, `SKILL.md` 분량 · 담을 것 → spec-01-03
