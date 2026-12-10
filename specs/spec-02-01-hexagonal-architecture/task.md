@@ -85,11 +85,11 @@
 ## Task 6: explainer.md
 
 ### 6-1. 작성
-- [ ] 패턴 언어 형식 (문제 · 힘 · 해법 · 결과 · 관련 패턴 — Onion · Clean · 계층형 비교 포함)
+- [x] 패턴 언어 형식 (문제 · 힘 · 해법 · 결과 · 관련 패턴 — Onion · Clean · 계층형 비교 포함)
 
 ### 6-2. 검증
-- [ ] CONVENTIONS explainer 템플릿 절 순서와 일치
-- [ ] Commit: `docs(spec-02-01): write hexagonal explainer`
+- [x] CONVENTIONS explainer 템플릿 절 순서와 일치
+- [x] Commit: `docs(spec-02-01): write hexagonal explainer`
 
 ---
 
