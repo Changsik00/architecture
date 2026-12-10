@@ -63,9 +63,9 @@
 
 ## Task 6: 재검증
 
-- [ ] 보정 항목만 새 서브에이전트로 재판정 → 기록
-- [ ] 미탐 0 · 오탐 0 · 판정 불가 0 확인
-- [ ] Commit: `docs(spec-02-02): re-verify fixed rules`
+- [x] 보정 항목만 새 서브에이전트로 재판정 → 기록
+- [x] 미탐 0 · 오탐 0 · 판정 불가 0 확인
+- [x] Commit: `docs(spec-02-02): re-verify fixed rules`
 
 ---
 

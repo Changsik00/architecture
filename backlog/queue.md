@@ -44,7 +44,7 @@
 | 7 | 테스트 · 관측성 | `test-shape-by-system` · 실제 DB 통합 테스트 · 로그 · 트레이스 · 메트릭 · request-id | Thingking Mock 교훈 · design-vault BDD/e2e · service-foundry otel |
 | 8 | 프론트엔드 | 레이어(FSD 등) · 상태 경계 · HTTP 클라이언트 경계 · 디자인 토큰 | service-foundry `docs/frontend/` · DESIGN/TOKEN |
 | 9 | AI | RAG 파이프라인 구조 · 에이전트 상태 머신 · `llm-eval-golden-dataset` | rag-ingestion ADR 020(LangGraph) · rag_pipeline · Thingking |
-| 10 | 배포 · 공개 | `AGENTS.md` 생성 · Skills 설치 · **설치 · 복사 · 링크 방식(spec-01-03 에서 이관)** · Pages 공개 · 라이선스 | design-vault lecture |
+| 10 | 배포 · 공개 | `AGENTS.md` 생성 · Skills 설치 · **설치 · 복사 · 링크 방식(spec-01-03 에서 이관)** · **설계안 대조 절차를 프로젝트에 전달하는 방법(spec-02-02 에서 이관)** · Pages 공개 · 라이선스 | design-vault lecture |
 
 ## ✅ 완료
 
