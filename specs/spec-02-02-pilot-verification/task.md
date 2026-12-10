@@ -22,10 +22,10 @@
 
 ## Task 2: 위반 설계안 B + 정답표 (에이전트 실행 전)
 
-- [ ] `docs/research/pilot-verification.md` 골격 + 위반 설계안 B (MUST 위반 4+ · SHOULD 위반 1+ · 시나리오 실패 1+, 지킨 규칙 섞기)
-- [ ] 정답표: 규칙 11개 + 시나리오 3개의 기대 판정 · 근거
-- [ ] 시나리오 A 입력: 스킬 목록(이 설계 + 가상 5개) · 지시 4개 · 기대 선택
-- [ ] Commit: `docs(spec-02-02): add violating proposal and answer key`
+- [x] `docs/research/pilot-verification.md` 골격 + 위반 설계안 B (MUST 위반 4+ · SHOULD 위반 1+ · 시나리오 실패 1+, 지킨 규칙 섞기)
+- [x] 정답표: 규칙 11개 + 시나리오 3개의 기대 판정 · 근거
+- [x] 시나리오 A 입력: 스킬 목록(이 설계 + 가상 5개) · 지시 4개 · 기대 선택
+- [x] Commit: `docs(spec-02-02): add violating proposal and answer key`
 
 ---
 
