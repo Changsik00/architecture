@@ -26,13 +26,13 @@
 ## Task 2: 검증 방식 선택지 비교 문서
 
 ### 2-1. 조사 · 작성
-- [ ] 이전 프로젝트 검증 문서 확인: design-vault `core/bdd-scenarios.md` · `core/e2e-journeys.md` · `core/requirements.md`
-- [ ] 업계 레퍼런스 확인: SEI ATAM quality attribute scenario · Well-Architected review · fitness function · Zalando 규칙 · Gherkin
-- [ ] `docs/research/md-verification-options.md` 작성 — 검증 대상 구분 · 선택지 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
+- [x] 이전 프로젝트 검증 문서 확인: design-vault `core/bdd-scenarios.md` · `core/e2e-journeys.md` · `core/requirements.md`
+- [x] 업계 레퍼런스 확인: SEI ATAM quality attribute scenario · Well-Architected review · fitness function · Zalando 규칙 · Gherkin
+- [x] `docs/research/md-verification-options.md` 작성 — 검증 대상 구분 · 선택지 · 비교 축 5개 · 선택지별 레퍼런스 링크 · 권장안
 
 ### 2-2. 검증
-- [ ] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
-- [ ] Commit: `docs(spec-01-02): compare md verification options`
+- [x] 선택지마다 업계 레퍼런스 링크 1개 이상 확인
+- [x] Commit: `docs(spec-01-02): compare md verification options`
 
 ### 2-3. 🛑 사용자 결정 게이트
 - [ ] 실행을 멈추고 선택지 제시 (Choice Presentation Protocol)
