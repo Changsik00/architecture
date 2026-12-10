@@ -61,15 +61,15 @@
 
 ### 🚦 Pre-Push Quality Gate
 
-- [ ] spec.md 검증 계획 전체 재실행 → 모두 PASS
+- [x] spec.md 검증 계획 전체 재실행 → 모두 PASS
 
 ### 📝 산출물 작성
 
-- [ ] **walkthrough.md 작성**
-- [ ] **pr_description.md 작성**
-- [ ] Commit: `docs(spec-01-02): ship walkthrough and pr description`
+- [x] **walkthrough.md 작성**
+- [x] **pr_description.md 작성**
+- [x] Commit: `docs(spec-01-02): ship walkthrough and pr description`
 
 ### 🚀 Push & PR
 
-- [ ] `git push -u origin spec-01-02-md-verification`
-- [ ] PR 생성 (`/hk-ship` → base: `phase-01-conventions-reset`)
+- [x] `git push -u origin spec-01-02-md-verification`
+- [x] PR 생성 (`/hk-ship` → base: `phase-01-conventions-reset`)
