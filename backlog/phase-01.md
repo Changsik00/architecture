@@ -51,6 +51,7 @@
 |---|---|:---:|---|---|
 | `spec-01-01` | design-unit | P? | Merged | `specs/spec-01-01-design-unit/` |
 | `spec-01-02` | md-verification | P? | Merged | `specs/spec-01-02-md-verification/` |
+| `spec-01-03` | agent-facing-format | P? | Active | `specs/spec-01-03-agent-facing-format/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
@@ -77,7 +78,8 @@
 
 ### spec-01-03 — 에이전트용 규칙 형식 (`agent-facing-format`)
 
-- **요점**: `SKILL.md` · `AGENTS.md` 에 담을 것 / 담지 않을 것, 분량, 규칙 ID 표기, 프로젝트에 적용하는 방식(설치 · 링크)을 정한다.
+- **요점**: `SKILL.md` 에 담을 것 / 담지 않을 것 · 분량, 그리고 프로젝트 `AGENTS.md` 와 설계 스킬의 관계(프로젝트가 쓰는 설계를 어디에 어떻게 선언하나)를 정한다.
+- **범위 조정 (2026-12-10)**: 골격 · 규칙 표 · 수정 지시 흐름은 spec-01-01/02 에서 확정. 설치 · 복사 · 링크 방식은 실제 설계가 쌓인 뒤 근거를 갖고 정하도록 Phase 10 으로 이관 (사용자 승인).
 - **방향성**: Agent Skills 공개 스펙 · AGENTS.md 표준 · ruler/rulesync(정본 1개 → 도구별 파일)를 기준으로, "모델이 모르는 것(우리 선택 · 규칙 · 흔한 실수)만 짧게" 원칙(2026-12-09 결정)을 유지할지 재검토한다. Thingking ↔ rag-ingestion 사이 규칙 복사 · 드리프트 사례를 근거로 쓴다.
 - **참조**:
   - `docs/research/benchmark.md` §A
@@ -105,6 +107,7 @@
 | 백로그 기록 방식 | FF(Icebox만) / SDD-P | SDD-P | 규약은 이후 모든 설계의 틀이라 PR 리뷰를 거친다 (사용자 선택) |
 | 설계 단위 (spec-01-01) | A 4파일 / B 층 분리 / C 단일 문서 / D 3파일 | D 3파일 | 배포성 + 규칙 정본 한 곳. `checklist.md` 폐지, 규칙 표에 `확인 방법` 열 (사용자 선택, `docs/research/design-unit-options.md`) |
 | md 검증 방식 (spec-01-02) | ⓐ 규칙 체크 / ⓑ 변경 시나리오 / ⓒ Gherkin / ⓓ 점검 질문 / ⓔ 자동화 | ⓐ+ⓑ+ⓔ + 가이드 점검표 | 정적(ⓐ) · 동적(ⓑ) 상호 보완, 둘 다 코드 없이 예/아니오. Gherkin 은 구체 시스템 필요, 점검 질문은 킥오프로 (사용자 선택, `docs/research/md-verification-options.md`) |
+| spec-01-03 범위 | 줄여서 spec / 원래 범위 / phase-FF | 줄여서 spec — 설치 방식은 Phase 10 | 골격 · 규칙 표는 이미 확정. 설치 방식은 설계가 쌓여야 근거가 생김. `AGENTS.md` 관계는 Phase 2 지시 장면의 전제라 지금 필요 (사용자 승인) |
 | harness-kit 설치 파일 추적 (phase-FF) | 전부 추적 / 진입점만 / 추적 안 함 | 전부 추적 | 다른 기기에서 clone 만으로 훅 · 커맨드 동작. `harness.config.json` gitignore=false 로 `sdd update` 후에도 유지. 공개 전 비밀값 없음 확인 (사용자 선택) |
 | CHANGELOG 기록 시점 (phase-FF) | 항목마다 / phase 끝에 일괄 | phase 끝에 일괄 | spec-01-01~03 결정을 한 번에 기록하는 편이 이력이 깔끔함 |
 
