@@ -51,7 +51,7 @@
 |---|---|:---:|---|---|
 | `spec-01-01` | design-unit | P? | Merged | `specs/spec-01-01-design-unit/` |
 | `spec-01-02` | md-verification | P? | Merged | `specs/spec-01-02-md-verification/` |
-| `spec-01-03` | agent-facing-format | P? | Active | `specs/spec-01-03-agent-facing-format/` |
+| `spec-01-03` | agent-facing-format | P? | Merged | `specs/spec-01-03-agent-facing-format/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`

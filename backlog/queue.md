@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-01** — 규약 재정의 (conventions-reset) — 3 spec — 다음: spec-01-03-agent-facing-format
+- **phase-01** — 규약 재정의 (conventions-reset) — 3 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
