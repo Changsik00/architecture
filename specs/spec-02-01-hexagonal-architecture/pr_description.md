@@ -10,6 +10,7 @@ phase-01 에서 새 규약(설계 단위 · md 검증 · 에이전트용 형식)
 - [x] `designs/structure/hexagonal-architecture/` — `SKILL.md`(규칙 11개, 60줄) · `references/decision.md`(accepted) · `references/scenarios.md`(시나리오 3개) · `explainer.md`
 - [x] 우리 기본값: **헥사고날 + 코어 2층** — 바깥 경계 `MUST`, 코어 안 도메인 ← 애플리케이션 `SHOULD`
 - [x] 규약 보정 5건 — 규칙/강제 수단 영역 분리 · 접두사 = 설계 이름 · `aliases` 정본 = `explainer.md` · `SKILL.md` status 제거 · 제목 = 원전 표시 이름
+- [x] 클린 · 어니언 아키텍처 요청에도 활성화되도록 `description` 키워드 · `언제 적용하나` 보강 (리뷰 반영 — 이름은 유지)
 - [x] 규약 예시 접두사를 예시 전용 `EX` 로 분리, 가이드 점검표 1항목 추가(`aliases` ⊂ `description`)
 
 ### Phase 컨텍스트
