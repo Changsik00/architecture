@@ -34,7 +34,7 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 
 ### 성공 기준 (Success Criteria) — 정량 우선
 
-1. `designs/structure/hexagonal-architecture/` 가 **가이드 점검표 8항목 모두 예**, `SKILL.md` 150줄 · 규칙 15개 이하, `decision.md` status `accepted`.
+1. `designs/structure/hexagonal-architecture/` 가 **가이드 점검표 모든 항목 예** (spec-02-01 게이트 B 로 9항목), `SKILL.md` 150줄 · 규칙 15개 이하, `decision.md` status `accepted`.
 2. phase-01 이월 모호점 5건이 **모두 `CONVENTIONS.md` 에 결정으로 반영** (미정 0건), 각 결정의 이유가 phase 결정 기록에 있음.
 3. 맥락 없는 에이전트가 이 설계의 `SKILL.md` 만으로 설계안을 판정할 때 **판정 불가 0건** (시나리오 2).
 4. 킥오프 결정 시트 · `glossary.md` 에 빈 절 0개, 시트로 만든 `AGENTS.md` 선언 표 예시가 규칙을 **복사한 행 0개**.
