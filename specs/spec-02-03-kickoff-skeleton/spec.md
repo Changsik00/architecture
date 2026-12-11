@@ -167,6 +167,6 @@ git log --oneline --reverse -- docs/research/kickoff-dry-run.md
 
 ## ✅ Definition of Done
 
-- [ ] 검증 계획 · 수동 시나리오 모두 PASS
-- [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
-- [ ] `spec-02-03-kickoff-skeleton` 브랜치 push 완료
+- [x] 검증 계획 · 수동 시나리오 모두 PASS
+- [x] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
+- [x] `spec-02-03-kickoff-skeleton` 브랜치 push 완료
