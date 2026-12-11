@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-05** — 데이터 · 런타임 (data-runtime) — 0/0 spec — (다음: 첫 spec 생성 대기)
+- **phase-05** — 데이터 · 런타임 (data-runtime) — 1 spec — 다음: spec-05-01-data-persistence
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기

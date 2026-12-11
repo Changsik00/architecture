@@ -45,6 +45,7 @@ phase-03 에서 넘어온 문제도 여기에 모여 있다 — 모듈을 부르
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
+| `spec-05-01` | data-persistence | P? | Active | `specs/spec-05-01-data-persistence/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
