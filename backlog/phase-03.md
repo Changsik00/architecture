@@ -72,7 +72,7 @@ phase-02 에서 설계 하나(`hexagonal-architecture`)를 끝까지 써 보고 
 
 | 항목 | 요점 | 예상 commit |
 |---|---|:---:|
-| 헥사고날 보정 3건 | HEX-008 확인 방법 · SCN-HEX-01 판정 방향 · 백그라운드 프로세스 분류 (phase-02 이월) | 1 |
+| 헥사고날 보정 4건 | HEX-008 확인 방법 · SCN-HEX-01 판정 방향 · 백그라운드 프로세스 분류 (phase-02 이월) · SCN-HEX-02 입력 타입이 안 적혀 있을 때의 판정 (spec-03-01 검증) | 1 |
 | CHANGELOG | phase 결과 기록 | 1 |
 
 ## 📌 결정 기록 (Review)

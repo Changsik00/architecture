@@ -81,6 +81,7 @@ tags: [architecture, index]
 | [pilot-verification](./docs/research/pilot-verification.md) | 첫 블라인드 검증 — 선택 4/4 · 지시 합격 · 미탐 0 · 오탐 1 → 확인 방법 5건 · 판정 원칙 · 정답표 작성법 보정 |
 | [kickoff-dry-run](./docs/research/kickoff-dry-run.md) | 킥오프 시트를 가상 프로젝트로 채워 보기 — 12행을 모두 내려가던 시트를 백엔드 · 프론트 묶음으로 재구성 |
 | [service-boundary-options](./docs/research/service-boundary-options.md) | 서비스를 하나로 둘까 나눌까 → 모듈러 모놀리스 결정 |
+| [modular-monolith-verification](./docs/research/modular-monolith-verification.md) | 모듈러 모놀리스 블라인드 검증 — 놓친 위반 0, 헥사고날과 부딪치는 규칙 0 |
 
 ---
 
