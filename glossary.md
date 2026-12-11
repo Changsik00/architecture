@@ -14,6 +14,7 @@ tags: [architecture, glossary]
 | 강도 | 규칙을 얼마나 꼭 지켜야 하는지 — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY` | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (1997) | [규약](./CONVENTIONS.md) |
 | 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 그리고 내보내는 이벤트 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 기준선 (Baseline) | 검사를 켜는 날 이미 어기고 있던 곳의 목록 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md) 의 baseline | [[architecture-tests]] |
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 마이크로서비스 (Microservices) | 업무마다 따로 배포하고 데이터도 따로 갖는 서비스 여러 개로 나눈 구조 | [Fowler 2015](https://martinfowler.com/bliki/MicroservicePremium.html) | [[modular-monolith]] (대안) |
 | 모노레포 (Monorepo) | 관계가 정해진 여러 앱과 패키지를 담은 저장소 하나 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] |
@@ -25,6 +26,7 @@ tags: [architecture, glossary]
 | 변경 시나리오 | 요구나 환경이 바뀌는 상황을 던져, 설계가 의도한 만큼만 바뀌는지 보는 검증 | [ATAM](https://en.wikipedia.org/wiki/Architecture_tradeoff_analysis_method) 을 줄인 것 | [규약](./CONVENTIONS.md) |
 | 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| 아키텍처 테스트 (Architecture Test) | 구조 규칙을 어긴 코드를 테스트처럼 자동으로 찾아내는 검사 | [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) | [[architecture-tests]] |
 | 애플리케이션 층 | 코어에서 유스케이스를 조율하고 포트를 가진 층. 도메인을 부르지만 바깥 기술은 모른다 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] |
 | 앱 (Application) | 따로 빌드되어 실행되는 것 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Application Package | [[monorepo]] |
 | 어니언 아키텍처 (Onion Architecture) | 도메인 모델을 중심에 두고 바깥 층이 안쪽 층에만 의존하는 구조. 헥사고날과 같은 계열 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] (같은 계열) |
@@ -47,5 +49,5 @@ tags: [architecture, glossary]
 | Agent Skills | 에이전트가 필요할 때 꺼내 읽는 지식 폴더의 공개 형식. `SKILL.md` 가 입구다 | [agentskills.io](https://agentskills.io/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
 | API 계약 | 앱끼리 주고받는 요청과 응답의 모양 | `우리 용어` | [[monorepo]] |
 | Diátaxis | 문서를 쓰임새에 따라 나눠 섞지 않는 문서 작성 방식. 설계 하나를 파일 3개로 나눈 근거다 | [diataxis.fr](https://diataxis.fr/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
-| Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
+| Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [[architecture-tests]] · [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
 | Unit of Work | 업무 트랜잭션 하나에서 바뀐 것을 모아 한 번에 저장하거나 되돌리는 패턴 | [Fowler 2003](https://martinfowler.com/eaaCatalog/unitOfWork.html) | [[hexagonal-architecture]] |

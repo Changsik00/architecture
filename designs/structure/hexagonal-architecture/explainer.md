@@ -91,7 +91,7 @@ flowchart LR
 
 **새로 생기는 결정**
 - 최상위를 기능 모듈로 나눌지 (→ `modular-monolith`)
-- 의존 방향을 무엇으로 계속 강제할지 (→ `repository` 영역)
+- 의존 방향을 무엇으로 계속 강제할지 (→ `architecture-tests`)
 - 경계를 넘는 데이터의 형식과 에러 표현
 
 ## 대안과 비교
@@ -140,5 +140,5 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 ## 연결된 설계
 
 - [[modular-monolith]] — 최상위를 업무 모듈로 나눌 때
-- 의존 방향 강제 수단 — `repository` 영역 (예정)
+- [[architecture-tests]] — 의존 방향을 도구로 막을 때
 - [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)

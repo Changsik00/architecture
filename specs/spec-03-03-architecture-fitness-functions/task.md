@@ -36,16 +36,16 @@
 - [x] 비교 문서에 결정 반영, `references/decision.md`
 - [x] `SKILL.md` · `references/scenarios.md`
 - [x] `index.md` 표 · 접두사 등록
-- [x] Commit: `docs(spec-03-03): add fitness function decision and rules`
+- [x] Commit: `docs(spec-03-03): add architecture tests decision and rules`
 
 ---
 
 ## Task 4: 설계 작성 — 알기 · 연결
 
-- [ ] `explainer.md`, `glossary.md`
-- [ ] `kickoff/sheet.md` 2번, `kickoff/example.md`, 세 설계의 `자동화:` 칸
-- [ ] 가이드 점검표 10항목
-- [ ] Commit: `docs(spec-03-03): add fitness function explainer and kickoff default`
+- [x] `explainer.md`, `glossary.md`
+- [x] `kickoff/sheet.md` 2번, `kickoff/example.md`, 세 설계의 `자동화:` 칸
+- [x] 가이드 점검표 10항목
+- [x] Commit: `docs(spec-03-03): add architecture tests explainer and kickoff default`
 
 ---
 
