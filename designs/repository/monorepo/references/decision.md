@@ -24,7 +24,7 @@ tags: [architecture, decision, repository]
 | **A. 제품마다 저장소 하나** | 여러 앱에 걸친 변경을 한 커밋으로 끝낸다 ([Luu](https://danluu.com/monorepo/)). 에이전트가 양쪽을 한 번에 본다 | 접근 권한을 앱마다 나누기 어렵다 ([Plaza 2023](https://www.thoughtworks.com/insights/blog/agile-engineering-practices/monorepo-vs-multirepo)) | **기본값** |
 | **B. 앱마다 저장소 하나** | 권한과 배포를 앱마다 나눈다 | API 를 바꿀 때 PR 둘, 배포 순서를 맞춘다 | 팀 · 공개 범위가 다를 때 |
 | **C. 모든 제품을 한 저장소에** | 제품끼리도 코드를 쉽게 나눠 쓴다 | 무관한 일정이 서로를 막고, 도구에 투자해야 한다 | 도구를 맡을 사람이 있는 큰 조직 |
-| **내가 썼던 방식** — 분류별로 미리 나눈 패키지 약 60개 (service-foundry) | 필요한 것만 골라 쓴다 | 패키지마다 설정과 문서를 돌본다 | 여러 프로젝트가 가져다 쓸 틀 |
+| **내가 썼던 방식** — 분류별로 미리 나눈 패키지 50여 개 (service-foundry) | 필요한 것만 골라 쓴다 | 패키지마다 설정과 문서를 돌본다 | 여러 프로젝트가 가져다 쓸 틀 |
 
 세부 선택 (비교 → [repository-structure-options](../../../../docs/research/repository-structure-options.md)):
 

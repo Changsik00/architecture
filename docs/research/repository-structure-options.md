@@ -27,7 +27,7 @@ tags: [architecture, research, repository, monorepo]
 
 **읽지 못해 쓰지 않은 것**: Potvin & Levenberg(Google, CACM), Matt Klein, Adam Jacob(Medium) — 접근이 거부됐다. 모노레포에 **반대하는 대표 글**(Klein)을 직접 읽지 못했으므로, 반대 근거는 Plaza 와 의견 모음에 기댄다.
 
-**내가 겪은 것**: service-foundry 는 `packages/<분류>/<패키지>` 로 약 60개를 나눴다(여러 프로젝트가 함께 쓸 틀이라 이유가 있었다). 프론트 앱을 둘 두었다가 유지 비용 때문에 하나로 합쳤고(ADR-0025), 그때 앱 이름을 `web-next` 에서 `web` 으로 바꿨다 — "앱 이름은 역할, 프레임워크는 구현 디테일".
+**내가 겪은 것**: service-foundry 는 `packages/<분류>/<패키지>` 로 50여 개를 나눴다(여러 프로젝트가 함께 쓸 틀이라 이유가 있었다). 프론트 앱을 둘 두었다가 유지 비용 때문에 하나로 합쳤고(ADR-0025), 그때 앱 이름을 `web-next` 에서 `web` 으로 바꿨다 — "앱 이름은 역할, 프레임워크는 구현 디테일".
 
 ## 2. 저장소를 하나로 둘까
 

@@ -16,6 +16,7 @@ tags: [architecture, glossary]
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 마이크로서비스 (Microservices) | 업무마다 따로 배포하고 데이터도 따로 갖는 서비스 여러 개로 나눈 구조 | [Fowler 2015](https://martinfowler.com/bliki/MicroservicePremium.html) | [[modular-monolith]] (대안) |
+| 모노레포 (Monorepo) | 관계가 정해진 여러 앱과 패키지를 담은 저장소 하나 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] |
 | 모놀리스 (Monolith) | 전체를 하나로 배포하는 서비스. 안이 나뉘어 있는지와는 상관없다 | [Fowler 2015](https://martinfowler.com/bliki/MonolithFirst.html) | [[modular-monolith]] |
 | 모듈 (Module) | 업무 하나를 맡은 최상위 폴더 | [Grzybek 2019](https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer) | [[modular-monolith]] |
 | 모듈러 모놀리스 (Modular Monolith) | 배포는 하나로 두고 안을 업무별 모듈로 나눈 구조 | [Grzybek 2019](https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer) | [[modular-monolith]] |
@@ -25,6 +26,7 @@ tags: [architecture, glossary]
 | 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
 | 애플리케이션 층 | 코어에서 유스케이스를 조율하고 포트를 가진 층. 도메인을 부르지만 바깥 기술은 모른다 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] |
+| 앱 (Application) | 따로 빌드되어 실행되는 것 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Application Package | [[monorepo]] |
 | 어니언 아키텍처 (Onion Architecture) | 도메인 모델을 중심에 두고 바깥 층이 안쪽 층에만 의존하는 구조. 헥사고날과 같은 계열 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] (같은 계열) |
 | 어댑터 (Adapter) | 포트를 특정 바깥 기술의 신호로 바꾸는 구현 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 의존성 역전 (Dependency Inversion) | 상위 정책이 하위 구현에 의존하지 않고, 둘 다 추상(포트)에 의존하게 하는 것 | Robert C. Martin 1996 | [[hexagonal-architecture]] |
@@ -34,13 +36,16 @@ tags: [architecture, glossary]
 | 코어 (Core) | 바깥 기술을 모르는 안쪽 — 도메인 + 애플리케이션 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) 의 "안쪽" | [[hexagonal-architecture]] |
 | 클린 아키텍처 (Clean Architecture) | 소스 의존은 안쪽으로만 향한다는 규칙으로 헥사고날 · 어니언을 묶은 구조. 원 4개는 예시일 뿐이다 | [Martin 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | [[hexagonal-architecture]] (같은 계열) |
 | 킥오프 시트 | 새 프로젝트에서 반복되는 결정을 순서대로 정해 `AGENTS.md` 를 만드는 문서 | 우리 용어 | [시트](./kickoff/sheet.md) |
+| 패키지 (Package) | 앱들이 함께 쓰는 코드. 혼자 실행되지 않는다 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Library Package | [[monorepo]] |
 | 패턴 언어 (Pattern Language) | 해법을 상황 → 문제 → 고려할 힘 → 해법 → 결과 순서로 쓰고 서로 잇는 글쓰기 형식 | Christopher Alexander 1977 · [microservices.io](https://microservices.io/patterns/) | [규약](./CONVENTIONS.md) |
 | 포트 (Port) | 코어가 정의하는, 목적이 있는 대화 하나의 인터페이스 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 폴리레포 (Polyrepo) | 앱마다 저장소를 따로 두는 방식. 멀티레포라고도 한다 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] (대안) |
 | 헥사고날 아키텍처 (Hexagonal Architecture) | 코어를 포트 뒤에 두고 어댑터에서 코어 쪽으로만 의존하게 하는 구조. 포트와 어댑터(Ports and Adapters)라고도 한다 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 확인 방법 | 규칙을 지켰는지 예 / 아니오로 답하는 질문. 규칙과 같은 행에 둔다 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| `AGENTS.md` | 에이전트가 프로젝트에서 항상 읽는 지침 파일의 공개 형식 | [agents.md](https://agents.md/) | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
 | ADR (Architecture Decision Record) | 결정 하나와 그 배경 · 결과를 남기는 짧은 문서 | [Nygard 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | [ADR 목록](./index.md) |
 | Agent Skills | 에이전트가 필요할 때 꺼내 읽는 지식 폴더의 공개 형식. `SKILL.md` 가 입구다 | [agentskills.io](https://agentskills.io/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
-| `AGENTS.md` | 에이전트가 프로젝트에서 항상 읽는 지침 파일의 공개 형식 | [agents.md](https://agents.md/) | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| API 계약 | 앱끼리 주고받는 요청과 응답의 모양 | `우리 용어` | [[monorepo]] |
 | Diátaxis | 문서를 쓰임새에 따라 나눠 섞지 않는 문서 작성 방식. 설계 하나를 파일 3개로 나눈 근거다 | [diataxis.fr](https://diataxis.fr/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
 | Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
 | Unit of Work | 업무 트랜잭션 하나에서 바뀐 것을 모아 한 번에 저장하거나 되돌리는 패턴 | [Fowler 2003](https://martinfowler.com/eaaCatalog/unitOfWork.html) | [[hexagonal-architecture]] |
