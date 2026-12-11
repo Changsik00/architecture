@@ -100,6 +100,7 @@ tags: [architecture, index]
 | [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
 | [data-persistence-options](./docs/research/data-persistence-options.md) | 무엇을 어디에 저장할까 → 관계형 DB 하나 · UUIDv7 결정 |
+| [data-persistence-verification](./docs/research/data-persistence-verification.md) | 데이터 저장 블라인드 검증 — 놓친 위반 0, 다섯 설계가 부딪치는 규칙 0 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
 ---
