@@ -22,9 +22,9 @@
 
 ## Task 2: 선택지 비교
 
-- [ ] 원전 조사
-- [ ] `docs/research/repository-structure-options.md` — 선택지 비교 + 정해야 할 것 6개의 권장안
-- [ ] Commit: `docs(spec-03-02): compare repository structure options`
+- [x] 원전 조사
+- [x] `docs/research/repository-structure-options.md` — 선택지 비교 + 정해야 할 것 6개의 권장안
+- [x] Commit: `docs(spec-03-02): compare repository structure options`
 
 ### 🛑 결정 게이트
 - [ ] 실행을 멈추고 권장안 제시 → 사용자 선택
