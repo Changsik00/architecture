@@ -20,6 +20,6 @@
 - [x] Commit: `docs(spec-x-kickoff-usage): fix wording found by trial`
 
 ## Task 5: Ship (필수)
-- [ ] walkthrough.md · pr_description.md 작성
-- [ ] Commit: `docs(spec-x-kickoff-usage): ship walkthrough and pr description`
-- [ ] push · PR 생성 (base `main`)
+- [x] walkthrough.md · pr_description.md 작성
+- [x] Commit: `docs(spec-x-kickoff-usage): ship walkthrough and pr description`
+- [x] push · PR 생성 (base `main`)

@@ -75,6 +75,6 @@ README 에 쓰는 순서를 적고, 킥오프 시트에 "설계 넣기" 단계�
 
 ## ✅ Definition of Done
 
-- [ ] 시험 통과
-- [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
-- [ ] `spec-x-kickoff-usage` 브랜치 push 완료
+- [x] 시험 통과
+- [x] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
+- [x] `spec-x-kickoff-usage` 브랜치 push 완료
