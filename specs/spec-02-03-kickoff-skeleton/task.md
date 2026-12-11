@@ -38,9 +38,9 @@
 
 ## Task 4: 용어집
 
-- [ ] `glossary.md`
-- [ ] `explainer.md` `용어 정리` 정의 맞춤, `CONVENTIONS.md` 예시 문구 · 점검표 10번째 항목
-- [ ] Commit: `docs(spec-02-03): add glossary`
+- [x] `glossary.md`
+- [x] `explainer.md` `용어 정리` 정의 맞춤, `CONVENTIONS.md` 예시 문구 · 점검표 10번째 항목
+- [x] Commit: `docs(spec-02-03): add glossary`
 
 ---
 

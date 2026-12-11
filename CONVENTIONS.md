@@ -241,10 +241,11 @@ tags: [architecture, explainer, <영역>, <개념 태그>]
 ```markdown
 | 용어 | 뜻 (한 줄) | 원전 | 설계 |
 |---|---|---|---|
-| Ports and Adapters | 도메인이 정의한 인터페이스(포트) 뒤에 외부 기술(어댑터)을 둔다 | Cockburn 2005 | [[hexagonal-architecture]] |
+| 포트 (Port) | 코어가 정의하는, 목적이 있는 대화 하나의 인터페이스 | Cockburn 2005 | [[hexagonal-architecture]] |
 ```
 
-- 가나다 · 알파벳 순. explainer 의 `용어 정리` 와 정의를 맞춘다 (정본은 glossary).
+- 가나다 → 알파벳 순. explainer 의 `용어 정리` 는 정의를 **글자까지 같게** 옮긴다 (정본은 glossary).
+- 실제로 쓴 용어만 넣는다. 원전이 없으면 `우리 용어` 라고 적는다.
 
 ---
 
@@ -378,6 +379,7 @@ src/
 - [ ] `explainer.md` `aliases` 의 이름이 모두 `SKILL.md` `description` 키워드에 있는가
 - [ ] `scenarios.md` 가 있다면, 시나리오의 `관련 규칙` ID 가 모두 `SKILL.md` 에 있는가
 - [ ] 폐기된 규칙 · 시나리오 번호를 재사용하지 않았는가
+- [ ] `explainer.md` `용어 정리` 의 용어가 모두 `glossary.md` 에 같은 정의로 있는가
 
 ---
 
