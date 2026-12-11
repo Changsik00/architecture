@@ -14,22 +14,24 @@ tags: [architecture, index]
 
 ## 🚀 킥오프 결정 시트
 
-_(아직 없음 — `kickoff/`. 골격은 형식 시범 phase 에서 만든다)_
+새 프로젝트를 시작할 때 → [결정 시트](./kickoff/sheet.md) · [채운 예](./kickoff/example.md)
+
+백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 1개(레이어 구조)다.
 
 ## 📖 용어집
 
-_(아직 없음 — `glossary.md`)_
+[glossary](./glossary.md) — 이 저장소에서 쓰는 용어의 정본
 
 ---
 
 ## 🗂️ 설계 — 영역별
 
-설계 하나 = `designs/<영역>/<설계-이름>/` 폴더 (`SKILL.md` · `references/decision.md` · `explainer.md`). 표 형식:
+설계 하나 = `designs/<영역>/<설계-이름>/` 폴더 (`SKILL.md` · `references/decision.md` · `explainer.md`). **대상**은 공통 · 백엔드 · 프론트 · AI 중 하나다 — 쓰는 쪽은 자기 대상만 보면 된다. 표 형식:
 
 ```markdown
-| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
-|---|---|:---:|:---:|---|
-| [[hexagonal-architecture]] | HEX | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
 ```
 
 | 영역 | 설계 |
@@ -47,9 +49,9 @@ _(아직 없음 — `glossary.md`)_
 
 ### structure
 
-| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
-|---|---|:---:|:---:|---|
-| [[hexagonal-architecture]] | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -76,6 +78,7 @@ _(아직 없음 — `glossary.md`)_
 | [agent-facing-format-options](./docs/research/agent-facing-format-options.md) | 에이전트용 형식 비교 → SKILL.md 150줄 · 규칙 15개, AGENTS.md 선언 목록형 결정 |
 | [pilot-ambiguities-options](./docs/research/pilot-ambiguities-options.md) | 형식 시범 모호점 5건 → 규칙/강제 수단 분리 · 접두사 = 설계 이름 · `aliases` 정본 · status 단일화 · 제목 = 원전 표시 이름 |
 | [pilot-verification](./docs/research/pilot-verification.md) | 첫 블라인드 검증 — 선택 4/4 · 지시 합격 · 미탐 0 · 오탐 1 → 확인 방법 5건 · 판정 원칙 · 정답표 작성법 보정 |
+| [kickoff-dry-run](./docs/research/kickoff-dry-run.md) | 킥오프 시트를 가상 프로젝트로 채워 보기 — 12행을 모두 내려가던 시트를 백엔드 · 프론트 묶음으로 재구성 |
 
 ---
 

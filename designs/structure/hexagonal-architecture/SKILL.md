@@ -1,12 +1,13 @@
 ---
 name: hexagonal-architecture
 description: >-
-  비즈니스 로직(코어)을 코어가 소유한 포트 뒤에 두고, 어댑터에서 코어 쪽으로만 의존하게 하는 서비스 구조 규칙.
+  비즈니스 로직(코어)을 코어가 소유한 포트 뒤에 두고, 어댑터에서 코어 쪽으로만 의존하게 하는 백엔드 서비스 구조 규칙.
   새 서비스 · 모듈의 레이어 구조를 잡을 때, 설계안 · 폴더 구조를 리뷰할 때, DB · 외부 API · 메시징을 코어에서 떼어낼 때 쓴다. 클린 아키텍처 · 어니언 아키텍처로 해 달라는 요청에도 이 설계를 쓴다.
   키워드: hexagonal architecture, Ports and Adapters, 헥사고날 아키텍처, 포트와 어댑터, 육각형 아키텍처, clean architecture, 클린 아키텍처, onion architecture, 어니언 아키텍처, 레이어 구조, 의존 방향
 metadata:
   area: structure
   rule-prefix: HEX
+  target: backend
 ---
 
 # Hexagonal Architecture
@@ -22,6 +23,7 @@ metadata:
 
 **적용하지 않는다**
 
+- 프론트엔드 앱의 화면 · 상태 구조 → `frontend` 영역 설계
 - 로직이 거의 없는 CRUD · 관리 화면 · 짧은 수명의 스크립트 → 프레임워크 기본 구조
 - 요청별 로직이 얇고 서로 독립적인 서비스 → 버티컬 슬라이스 (근거: [decision](references/decision.md) `벗어나도 되는 경우`)
 - 코어가 아주 작은 서비스는 HEX-007 · HEX-008 을 생략해도 된다 — 이유를 프로젝트 ADR 에 남긴다
