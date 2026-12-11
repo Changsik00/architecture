@@ -15,7 +15,6 @@
 
 <!-- sdd:specx:start -->
 없음
-- [ ] spec-x-kickoff-usage — kickoff-usage
 <!-- sdd:specx:end -->
 
 ## 🧊 Icebox
@@ -53,6 +52,7 @@
 - **phase-01** — 규약 재정의 (conventions-reset) — completed 2026-12-10
 - **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — completed 2026-12-11
 - **phase-03** — 구조 · 저장소 (structure-repository) — completed 2026-12-11
+- [x] spec-x-kickoff-usage (완료)
 <!-- sdd:done:end -->
 
 ---
