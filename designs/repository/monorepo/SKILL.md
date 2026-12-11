@@ -2,8 +2,8 @@
 name: monorepo
 description: >-
   저장소를 하나로 둘지 여럿으로 둘지, 앱과 패키지를 어떤 폴더에 어떻게 나눌지 정하는 규칙. 백엔드와 프론트가 API 타입을 함께 쓰는 방법도 정한다.
-  새 프로젝트의 저장소를 만들 때, 프론트나 새 앱을 더할 때, 공통 코드를 패키지로 빼려 할 때, 저장소를 나누거나 합치려 할 때 쓴다.
-  키워드: monorepo, 모노레포, polyrepo, 폴리레포, multirepo, 멀티레포, 저장소 구조, 저장소 분리, 패키지 구조, 공통 코드, 공유 패키지, 워크스페이스, workspace, apps, packages, API 타입 공유
+  새 프로젝트의 저장소를 만들 때, 프론트나 새 앱을 더할 때, 공통 코드를 패키지로 빼려 할 때, 저장소를 나누거나 합치려 할 때, 모노레포 도구를 고를 때 쓴다.
+  키워드: monorepo, 모노레포, polyrepo, 폴리레포, multirepo, 멀티레포, 저장소 구조, 저장소 분리, 패키지 구조, 공통 코드, 공유 패키지, 워크스페이스, workspace, apps, packages, API 타입 공유, 모노레포 도구, pnpm workspace, Turborepo, Nx
 metadata:
   area: repository
   rule-prefix: MONOREPO
@@ -46,6 +46,17 @@ metadata:
 | 신호 3 | 함께 바뀌는 일이 거의 없다 — 사실은 다른 제품이다 |
 
 나눈 뒤에도 API 계약의 정본은 하나다. API 를 제공하는 쪽이 OpenAPI 를 버전과 함께 내놓고, 쓰는 쪽은 그 버전으로 생성한다.
+
+## 도구
+
+전용 도구 없이 시작하고, 필요해질 때 하나씩 더한다. 규칙이 아니라 기본값이다 — 프로젝트가 이미 쓰는 도구가 있으면 그것을 쓴다.
+
+| 상황 | 도구 |
+|---|---|
+| 앱이 하나 | 없음. 그 언어의 패키지 매니저(pnpm · uv)만 쓴다 |
+| TypeScript 앱이 둘 이상 | pnpm workspace |
+| Python + TypeScript | TypeScript 는 pnpm workspace, Python 은 uv. 둘을 한꺼번에 돌리는 명령은 루트의 `justfile` 에 모은다. pnpm workspace 목록에는 TypeScript 앱만 적는다 |
+| PR 검사가 10분을 넘는다 | 먼저 바뀐 패키지만 검사한다(pnpm 의 `--filter`). 그래도 넘으면 Turborepo 를 더해 결과를 캐시한다 |
 
 ## 규칙
 

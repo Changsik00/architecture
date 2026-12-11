@@ -72,6 +72,19 @@ flowchart TB
 
 함께 쓰는 것은 주고받는 모양까지다. 서버의 `Reservation` 엔티티를 화면이 가져다 쓰면, 서버 안쪽을 고칠 때마다 화면이 깨진다.
 
+### 도구는 나중에 고른다
+
+모노레포라고 하면 Turborepo 나 Nx 부터 떠올리지만, 없어도 된다. 패키지 매니저의 workspace 기능만으로 앱과 패키지를 잇고, 바뀐 것만 골라 검사할 수 있다.
+
+| 도구 | 하는 일 | 언제 |
+|---|---|---|
+| pnpm workspace | 저장소 안의 패키지를 서로 잇는다 | TypeScript 앱이 둘 이상일 때 |
+| just | 여러 언어의 명령을 한 파일에 모은다 | Python 과 TypeScript 가 함께 있을 때 |
+| Turborepo | 한 번 한 빌드와 검사를 캐시한다 | 검사를 오래 기다리게 됐을 때 |
+| Nx | 캐시에 경계 규칙, 코드 생성, 여러 언어까지 | 우리는 아직 쓰지 않는다 |
+
+Turborepo 는 나중에 더해도 폴더 구조가 바뀌지 않는다. 그래서 미뤄도 잃는 것이 없다.
+
 ### 저장소를 합쳐도 배포는 한순간이 아니다
 
 PR 이 하나여도 서버와 화면은 따로 배포된다. 그 사이 몇 분 동안은 새 서버에 옛 화면이 붙는다. 그래서 응답 모양을 바꿀 때는 서버가 옛 모양을 잠시 함께 내보내고, 화면까지 배포된 뒤에 지운다. 모노레포가 막아 주는 것은 **한쪽을 고치고 다른 쪽을 잊는 것**이다.
@@ -138,6 +151,7 @@ PR 이 하나여도 서버와 화면은 따로 배포된다. 그 사이 몇 분 
 - [Francisco Plaza, Monorepo vs. multi-repo (2023)](https://www.thoughtworks.com/insights/blog/agile-engineering-practices/monorepo-vs-multirepo) — 양쪽을 함께 본다
 - [Turborepo, Structuring a repository](https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository) — `apps` 와 `packages` 로 나누는 법
 - [Sandi Metz, The Wrong Abstraction (2016)](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction) — 공통 코드를 서둘러 빼지 말라는 글
+- [pnpm, Filtering](https://pnpm.io/filtering) — 바뀐 패키지만 골라 돌리는 법
 - [FastAPI, Generating SDKs](https://fastapi.tiangolo.com/advanced/generate-clients/) — OpenAPI 로 화면 쪽 코드를 생성하는 예
 
 ## 내 질문

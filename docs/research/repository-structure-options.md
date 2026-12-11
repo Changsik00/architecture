@@ -84,6 +84,15 @@ tags: [architecture, research, repository, monorepo]
 2. 다른 팀이 다른 일정으로 배포한다
 3. 함께 바뀌는 일이 거의 없다 (다른 제품이다)
 
+### ⑦ 도구 — 권장: **패키지 매니저의 workspace 로 시작, 느려지면 Turborepo** (PR 리뷰에서 추가)
+
+| 도구 | 확인한 것 |
+|---|---|
+| pnpm workspace | 패키지를 잇고, [의존 순서대로 돌리고](https://pnpm.io/cli/recursive), [바뀐 패키지만 고른다](https://pnpm.io/filtering). 캐시는 문서에 없다 |
+| Turborepo | 캐시가 중심이다. [나중에 더할 수 있다](https://turborepo.dev/docs/getting-started/add-to-existing-repository). [Python 지원](https://turborepo.dev/docs/guides/tools/python)은 실험 단계이고, 그 밖의 언어는 [`package.json` 스크립트로 감싼다](https://turborepo.dev/docs/guides/multi-language) |
+| Nx | [JS/TS 빌드 시스템 + 다른 언어용 플러그인](https://nx.dev/docs/getting-started/intro), 모듈 경계 규칙. Turborepo 와의 비교는 Nx 쪽 글([이전 안내](https://nx.dev/concepts/turbo-and-nx))만 읽었다 |
+| just | [명령을 모아 두는 도구](https://just.systems/man/en/). 빌드 시스템이 아니다 |
+
 ## 4. 결정
 
 2026-12-11, 사용자 선택 — 권장안 그대로.
@@ -94,6 +103,6 @@ tags: [architecture, research, repository, monorepo]
 | ③ 패키지로 떼어 내는 때 | 두 번째 앱이 실제로 쓸 때 |
 | ④ API 타입 | 언어가 같으면 계약 패키지, 다르면 OpenAPI 로 생성 |
 
-② · ⑤ · ⑥ 은 따로 묻지 않고 권장안을 쓴다.
+② · ⑤ · ⑥ 은 따로 묻지 않고 권장안을 쓴다. ⑦ 은 PR 리뷰에서 사용자가 묻고 권장안대로 추가했다.
 
 **반영**: [monorepo](../../designs/repository/monorepo/SKILL.md) (MONOREPO-001 ~ 011). ⑤ 의 예로 든 `apps/worker` 는 별도로 빌드할 때만 앱이다 — 같은 코드를 워커로 띄우는 것은 앱으로 세지 않는다(`modular-monolith` 와 같게).

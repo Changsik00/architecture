@@ -33,6 +33,14 @@ tags: [architecture, decision, repository]
 | 패키지로 떼어 내는 때 | 두 번째 앱이 실제로 쓸 때 | 처음부터(쓰는 곳이 하나뿐인 패키지가 쌓인다) · 세 번째부터(한동안 두 벌이다) |
 | API 타입 | 언어가 같으면 계약 패키지, 다르면 OpenAPI 로 생성 | 항상 생성(같은 언어에는 군더더기) · 손으로 적기(어긋나도 모른다) |
 | 언어가 다른 앱 | `apps/` 아래에 나란히 | 언어별 최상위 폴더(service-foundry 가 계획했던 `python/`) — 앱을 찾을 때 언어부터 알아야 한다 |
+| 도구 | 패키지 매니저의 workspace 로 시작, 느려지면 Turborepo | 처음부터 Turborepo(주된 이점인 캐시는 앱이 두세 개일 때 작다) · Nx(아래) |
+
+도구를 고른 근거:
+
+- 바뀐 패키지만 고르기와 의존 순서대로 돌리기는 [pnpm](https://pnpm.io/filtering) 만으로도 된다. 여기에 Turborepo 가 더하는 것은 **결과 캐시**다.
+- Turborepo 는 [이미 있는 저장소에 나중에 더할 수 있다](https://turborepo.dev/docs/getting-started/add-to-existing-repository). 그래서 미룬다.
+- Python 은 Turborepo 로 묶지 않는다. [Python 지원](https://turborepo.dev/docs/guides/tools/python)이 아직 실험 단계다. [just](https://just.systems/man/en/) 는 명령을 모아 둘 뿐 빌드 시스템이 아니므로 캐시는 되지 않는다.
+- [Nx](https://nx.dev/docs/getting-started/intro) 는 모듈 경계 규칙과 여러 언어용 플러그인까지 갖췄지만 그만큼 익힐 것이 많다. 우리는 이미 써 본 Turborepo 를 먼저 쓴다.
 
 ## 결과
 
@@ -52,3 +60,5 @@ tags: [architecture, decision, repository]
 - 앱 하나를 고쳤는데 CI 가 전부를 돌아 기다리는 시간이 길다 — 바뀐 앱만 시험하는 도구를 들인다.
 - 패키지가 앱보다 훨씬 많다 — 너무 잘게 나눴다.
 - 앱끼리 라이브러리 버전이 부딪쳐 함께 올리지 못한다.
+- Turborepo 의 Python 지원이 실험 단계를 벗어난다 — `justfile` 대신 하나로 묶을지 다시 본다.
+- 백엔드 언어가 셋 이상이 되어 앱 사이의 의존을 손으로 따라가기 어렵다 — Nx 를 다시 본다.
