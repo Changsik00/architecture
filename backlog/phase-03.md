@@ -44,6 +44,7 @@ phase-02 에서 설계 하나(`hexagonal-architecture`)를 끝까지 써 보고 
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
 | `spec-03-01` | modular-monolith | P? | Merged | `specs/spec-03-01-modular-monolith/` |
+| `spec-03-02` | monorepo | P? | Active | `specs/spec-03-02-monorepo/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
