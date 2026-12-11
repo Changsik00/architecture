@@ -11,6 +11,11 @@ tags: [architecture, index, meta]
 
 ---
 
+- **2026-12-11 [DESIGN]** 킥오프 결정 시트(`kickoff/`) · 용어집(`glossary.md`) 신설 — 결정 12개를 공통 · 백엔드 · 프론트 · AI 묶음으로 나누고, 에이전트가 시작할 때 꼭 정할 것만 묻는다. 설계마다 대상(`target`)을 표시한다 (spec-02-03)
+- **2026-12-11 [DECISION]** 프로젝트 `AGENTS.md` 에 쓰지 않기로 한 설계(`미채택`)와 아직 정하지 않은 결정(`미정`)도 적는다 — 에이전트가 설계를 잘못 꺼내거나 추측하지 않게 (spec-02-03)
+- **2026-12-11 [DECISION]** 설계안 판정 원칙 — 판정은 규칙 본문 기준, 설계안에 없으면 없는 것. 새 설계는 정답표를 먼저 커밋하고 맥락 없는 에이전트로 시험한다. 근거 → [pilot-verification](./docs/research/pilot-verification.md) (spec-02-02)
+- **2026-12-10 [DECISION]** 규약 모호점 5건 결정 — 의존 규칙은 `structure` · 강제 수단은 `repository` · 접두사는 설계 이름에서 · `aliases` 정본은 `explainer.md` · `status` 는 `decision.md` 만 · 제목은 원전 이름. 근거 → [pilot-ambiguities-options](./docs/research/pilot-ambiguities-options.md) (spec-02-01)
+- **2026-12-10 [DESIGN]** 첫 설계 `hexagonal-architecture` ✅ — 헥사고날 + 코어 2층, 규칙 HEX-001~011, 변경 시나리오 3개 (spec-02-01)
 - **2026-12-10 [DECISION]** 규약 세 결정을 ADR 로 기록 — [ADR-001](./docs/decisions/ADR-001-design-unit.md) 설계 단위 · [ADR-002](./docs/decisions/ADR-002-md-verification.md) md 검증 · [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) 에이전트용 형식. harness-kit constitution §6.3(오래 유지될 결정 → `docs/decisions/`) 정합. 비교 문서는 근거로 유지.
 - **2026-12-10 [MAINT]** harness-kit 설치 파일(`.harness-kit/` · `.claude/commands` · `settings.json` · `CLAUDE.md`) 추적 시작 — 다른 기기에서 clone 만으로 동작. 작업 · 커밋 방식은 harness-kit 규칙을 따르고 CONVENTIONS `운영` 절에 적용 방법만 둔다 (phase-01 phase-FF).
 - **2026-12-10 [DECISION]** 에이전트용 형식 — `SKILL.md` 는 우리 선택 · 규칙 · 흔한 실수만, **150줄 · 규칙 15개 이하**(넘으면 설계 분리), `description` = 무엇 + 언제 + 키워드. 프로젝트 `AGENTS.md` 는 **선언 목록형**(채택 설계 + 벗어난 규칙 ID · ADR, 규칙 복사 금지). 설치 방식은 Phase 10 으로 이관. 근거 → [agent-facing-format-options](./docs/research/agent-facing-format-options.md) (spec-01-03)

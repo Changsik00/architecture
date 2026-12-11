@@ -1,0 +1,40 @@
+---
+type: glossary
+tags: [architecture, glossary]
+---
+
+# 용어집
+
+이 저장소에서 쓰는 용어의 **단일 정본**. 다른 문서의 정의가 여기와 다르면 여기를 따른다. 실제로 쓴 용어만 넣는다.
+
+> 순서: 한글 가나다 → 영문 알파벳. 원전이 없는 우리 말은 `우리 용어` 라고 적는다.
+
+| 용어 | 뜻 (한 줄) | 원전 | 설계 |
+|---|---|---|---|
+| 강도 | 규칙을 얼마나 꼭 지켜야 하는지 — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY` | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (1997) | [규약](./CONVENTIONS.md) |
+| 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 버티컬 슬라이스 (Vertical Slice) | 층으로 나누지 않고 요청 하나의 앞단부터 뒷단까지를 한 덩어리로 묶는 구조 | [Bogard 2018](https://www.jimmybogard.com/vertical-slice-architecture/) | [[hexagonal-architecture]] (대안) |
+| 변경 시나리오 | 요구나 환경이 바뀌는 상황을 던져, 설계가 의도한 만큼만 바뀌는지 보는 검증 | [ATAM](https://en.wikipedia.org/wiki/Architecture_tradeoff_analysis_method) 을 줄인 것 | [규약](./CONVENTIONS.md) |
+| 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| 애플리케이션 층 | 코어에서 유스케이스를 조율하고 포트를 가진 층. 도메인을 부르지만 바깥 기술은 모른다 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] |
+| 어니언 아키텍처 (Onion Architecture) | 도메인 모델을 중심에 두고 바깥 층이 안쪽 층에만 의존하는 구조. 헥사고날과 같은 계열 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] (같은 계열) |
+| 어댑터 (Adapter) | 포트를 특정 바깥 기술의 신호로 바꾸는 구현 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 의존성 역전 (Dependency Inversion) | 상위 정책이 하위 구현에 의존하지 않고, 둘 다 추상(포트)에 의존하게 하는 것 | Robert C. Martin 1996 | [[hexagonal-architecture]] |
+| 정본 | 같은 사실이 여러 곳에 보일 때 맞는 것으로 치는 한 곳 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 조립 (Composition Root) | 어댑터를 만들어 포트에 꽂는, 코어 바깥의 한 곳 | [Seemann 2011](https://blog.ploeh.dk/2011/07/28/CompositionRoot/) | [[hexagonal-architecture]] |
+| 주도 / 피주도 (Driving / Driven) | 대화를 시작하는 쪽이 바깥이면 주도, 코어면 피주도 (원전의 primary / secondary) | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 코어 (Core) | 바깥 기술을 모르는 안쪽 — 도메인 + 애플리케이션 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) 의 "안쪽" | [[hexagonal-architecture]] |
+| 클린 아키텍처 (Clean Architecture) | 소스 의존은 안쪽으로만 향한다는 규칙으로 헥사고날 · 어니언을 묶은 구조. 원 4개는 예시일 뿐이다 | [Martin 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | [[hexagonal-architecture]] (같은 계열) |
+| 킥오프 시트 | 새 프로젝트에서 반복되는 결정을 순서대로 정해 `AGENTS.md` 를 만드는 문서 | 우리 용어 | [시트](./kickoff/sheet.md) |
+| 패턴 언어 (Pattern Language) | 해법을 상황 → 문제 → 고려할 힘 → 해법 → 결과 순서로 쓰고 서로 잇는 글쓰기 형식 | Christopher Alexander 1977 · [microservices.io](https://microservices.io/patterns/) | [규약](./CONVENTIONS.md) |
+| 포트 (Port) | 코어가 정의하는, 목적이 있는 대화 하나의 인터페이스 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 헥사고날 아키텍처 (Hexagonal Architecture) | 코어를 포트 뒤에 두고 어댑터에서 코어 쪽으로만 의존하게 하는 구조. 포트와 어댑터(Ports and Adapters)라고도 한다 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 확인 방법 | 규칙을 지켰는지 예 / 아니오로 답하는 질문. 규칙과 같은 행에 둔다 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| ADR (Architecture Decision Record) | 결정 하나와 그 배경 · 결과를 남기는 짧은 문서 | [Nygard 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | [ADR 목록](./index.md) |
+| Agent Skills | 에이전트가 필요할 때 꺼내 읽는 지식 폴더의 공개 형식. `SKILL.md` 가 입구다 | [agentskills.io](https://agentskills.io/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
+| `AGENTS.md` | 에이전트가 프로젝트에서 항상 읽는 지침 파일의 공개 형식 | [agents.md](https://agents.md/) | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| Diátaxis | 문서를 쓰임새에 따라 나눠 섞지 않는 문서 작성 방식. 설계 하나를 파일 3개로 나눈 근거다 | [diataxis.fr](https://diataxis.fr/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
+| Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
+| Unit of Work | 업무 트랜잭션 하나에서 바뀐 것을 모아 한 번에 저장하거나 되돌리는 패턴 | [Fowler 2003](https://martinfowler.com/eaaCatalog/unitOfWork.html) | [[hexagonal-architecture]] |

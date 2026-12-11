@@ -121,6 +121,8 @@ AX 환경에서 개발할 때 바로 꺼내 쓸 수 있도록, 개발 전반(프
 | [README](./README.md) | 이 저장소의 목적 (지금 이 문서) |
 | [CONVENTIONS](./CONVENTIONS.md) | 작성 규약 |
 | [index](./index.md) | 설계 카탈로그 |
+| [kickoff/](./kickoff/sheet.md) | 새 프로젝트를 시작할 때 따라가는 결정 시트 |
+| [glossary](./glossary.md) | 용어집 |
 | [CHANGELOG](./CHANGELOG.md) | 변경 · 결정 이력 |
 | [docs/research/](./docs/research/) | 조사 · 평가 기록 |
 | [backlog/](./backlog/queue.md) | 작업 계획 (Phase · 대기 목록) |
