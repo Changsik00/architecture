@@ -46,10 +46,10 @@
 
 ## Task 5: 맥락 없는 에이전트로 채워 보기
 
-- [ ] 새 서브에이전트에 프로젝트 설명 · `kickoff/sheet.md` · 설계 폴더만 제공
-- [ ] 출력 원문 + 기대 결과 대조를 기록, 어긋난 곳은 시트를 고침
-- [ ] `kickoff/example.md` 작성
-- [ ] Commit: `docs(spec-02-03): run kickoff dry run and add example`
+- [x] 새 서브에이전트에 프로젝트 설명 · `kickoff/sheet.md` · 설계 폴더만 제공
+- [x] 출력 원문 + 기대 결과 대조를 기록, 어긋난 곳은 시트를 고침
+- [x] `kickoff/example.md` 작성
+- [x] Commit: `docs(spec-02-03): run kickoff dry run and add example`
 
 ---
 
