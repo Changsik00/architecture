@@ -67,13 +67,13 @@
 ## Task 7: Ship (필수)
 
 ### 🚦 Pre-Push Quality Gate
-- [ ] spec.md 검증 계획 전체 실행 → 모두 PASS
+- [x] spec.md 검증 계획 전체 실행 → 모두 PASS
 
 ### 📝 산출물 작성
-- [ ] **walkthrough.md 작성**
-- [ ] **pr_description.md 작성**
-- [ ] Commit: `docs(spec-05-01): ship walkthrough and pr description`
+- [x] **walkthrough.md 작성**
+- [x] **pr_description.md 작성**
+- [x] Commit: `docs(spec-05-01): ship walkthrough and pr description`
 
 ### 🚀 Push & PR
-- [ ] `git push -u origin spec-05-01-data-persistence`
-- [ ] PR 생성 (`/hk-ship` → base: `phase-05-data-runtime`)
+- [x] `git push -u origin spec-05-01-data-persistence`
+- [x] PR 생성 (`/hk-ship` → base: `phase-05-data-runtime`)

@@ -88,7 +88,7 @@ decision.md status = accepted · 시트의 ❓ = 8
 
 ## ✅ Definition of Done
 
-- [ ] 문서 대조 · 블라인드 검증 통과
-- [ ] 사용자가 기본값 선택
-- [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
-- [ ] `spec-05-01-data-persistence` 브랜치 push 완료
+- [x] 문서 대조 · 블라인드 검증 통과
+- [x] 사용자가 기본값 선택
+- [x] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
+- [x] `spec-05-01-data-persistence` 브랜치 push 완료
