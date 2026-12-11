@@ -22,9 +22,9 @@
 
 ## Task 2: 선택지 비교
 
-- [ ] 원전 조사
-- [ ] `docs/research/service-boundary-options.md` — 선택지 비교 + 정해야 할 것 6개의 권장안
-- [ ] Commit: `docs(spec-03-01): compare service boundary options`
+- [x] 원전 조사
+- [x] `docs/research/service-boundary-options.md` — 선택지 비교 + 정해야 할 것 6개의 권장안
+- [x] Commit: `docs(spec-03-01): compare service boundary options`
 
 ### 🛑 결정 게이트
 - [ ] 실행을 멈추고 권장안 제시 → 사용자 선택
