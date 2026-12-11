@@ -16,8 +16,8 @@
 - [x] Commit: `docs(spec-x-kickoff-usage): explain how to start a project`
 
 ## Task 4: 시험 + 보정
-- [ ] 빈 프로젝트에서 에이전트 1개로 시험
-- [ ] Commit: `docs(spec-x-kickoff-usage): fix wording found by trial`
+- [x] 빈 프로젝트에서 에이전트 1개로 시험
+- [x] Commit: `docs(spec-x-kickoff-usage): fix wording found by trial`
 
 ## Task 5: Ship (필수)
 - [ ] walkthrough.md · pr_description.md 작성
