@@ -1,13 +1,17 @@
 ---
 type: research
 date: 2026-12-11
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, data, data-persistence]
 ---
 
 # 무엇을 어디에 어떻게 저장할까 — 선택지 비교
 
 > spec-05-01. 킥오프 시트 8번(데이터 저장소 · 식별자 · 트랜잭션 경계)에 채울 기본값을 고르기 위한 비교다.
+
+## 0. 결정 (2026-12-11)
+
+사용자가 고른 것: **관계형 DB 하나 · UUIDv7 하나 · 유스케이스마다 트랜잭션 · 진짜로 지우기**. 나머지(④ ⑤ ⑦ · 설계 이름)는 권장안대로. 설계 → [data-persistence](../../designs/data/data-persistence/SKILL.md)
 
 ## 1. 원전이 말하는 것
 
