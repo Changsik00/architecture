@@ -91,6 +91,7 @@ tags: [architecture, index]
 | [modular-monolith-verification](./docs/research/modular-monolith-verification.md) | 모듈러 모놀리스 블라인드 검증 — 놓친 위반 0, 헥사고날과 부딪치는 규칙 0 |
 | [repository-structure-options](./docs/research/repository-structure-options.md) | 저장소와 패키지를 어떻게 나눌까 → 제품마다 저장소 하나 결정 |
 | [dependency-enforcement-options](./docs/research/dependency-enforcement-options.md) | 의존 방향을 어떻게 막을까 → 첫 커밋부터 CI 에서 막기 결정 |
+| [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
 ---

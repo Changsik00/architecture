@@ -55,6 +55,8 @@ tags: [architecture, research, repository, architecture-tests]
 | **CI + 작업을 끝낼 때** | 에이전트가 올리기 전에 스스로 고친다 | `AGENTS.md` 에 명령 한 줄을 적어야 한다 |
 | CI + 커밋할 때마다 | 가장 빨리 안다 | 커밋이 느려진다. 건너뛰기 쉬워 CI 를 대신하지 못한다 |
 
+> **검증하며 찾은 것**: GitHub 무료 요금제의 비공개 저장소에는 [브랜치 보호가 없어](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) CI 가 실패해도 머지할 수 있다.
+
 ### ③ 이미 어긴 코드가 있으면 — 권장: **지금 것만 목록으로 얼리고, 목록은 줄기만 한다**
 
 새로 어기는 것은 바로 막는다. 세 도구가 모두 할 수 있다 — import-linter 의 [`ignore_imports`](https://import-linter.readthedocs.io/en/stable/get_started/configure/), dependency-cruiser 의 [`--baseline`](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md)(줄기만 하는 `shrink-only` 가 있다), ArchUnit 의 [`FreezingArchRule`](https://www.archunit.org/userguide/html/000_Index.html). Shopify 의 실패를 피하려면 **목록을 늘리지 못하게** 하는 것이 핵심이다.

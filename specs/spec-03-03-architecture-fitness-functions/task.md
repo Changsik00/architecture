@@ -58,9 +58,9 @@
 
 ## Task 6: 블라인드 검증 + 보정
 
-- [ ] 고르기 · 지시하기 · 지키기 실행 → 기록 · 대조
-- [ ] 어긋난 곳 보정 (규칙의 뜻이 바뀌면 멈추고 사용자에게 확인)
-- [ ] Commit: `docs(spec-03-03): run blind verification and apply fixes`
+- [x] 고르기 · 지시하기 · 지키기 실행 → 기록 · 대조
+- [x] 어긋난 곳 보정 (규칙의 뜻이 바뀌면 멈추고 사용자에게 확인)
+- [x] Commit: `docs(spec-03-03): run blind verification and apply fixes`
 
 ---
 
