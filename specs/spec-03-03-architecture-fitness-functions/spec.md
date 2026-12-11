@@ -117,7 +117,7 @@ git log --oneline --reverse -- docs/research/architecture-tests-verification.md 
 
 ## ✅ Definition of Done
 
-- [ ] 검증 계획 · 수동 시나리오 모두 PASS
-- [ ] 사용자가 기본값을 명시적으로 선택
-- [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
-- [ ] `spec-03-03-architecture-fitness-functions` 브랜치 push 완료
+- [x] 검증 계획 · 수동 시나리오 모두 PASS
+- [x] 사용자가 기본값을 명시적으로 선택
+- [x] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
+- [x] `spec-03-03-architecture-fitness-functions` 브랜치 push 완료
