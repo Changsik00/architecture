@@ -30,7 +30,7 @@ tags: [architecture, kickoff, example]
 
 > 나중에.
 
-저장소와 레이어 구조는 묻지 않는다. 개발자 2명이 함께 만들므로 저장소는 기본값(제품마다 하나)을 채택한다. 업무 규칙이 있고 3년 이상 쓰므로 레이어도 기본값(헥사고날)을 채택한다. 모듈로 나누는 것은 업무가 예약 하나뿐이라 쓰지 않는다. 테스트 · 에러 처리처럼 나중에 정해도 되는 것도 묻지 않는다.
+저장소와 레이어 구조, 데이터를 저장하는 방법은 묻지 않는다. 관계형 DB(PostgreSQL) 하나를 쓴다고 했으니 저장도 기본값을 채택한다. 개발자 2명이 함께 만들므로 저장소는 기본값(제품마다 하나)을 채택한다. 업무 규칙이 있고 3년 이상 쓰므로 레이어도 기본값(헥사고날)을 채택한다. 모듈로 나누는 것은 업무가 예약 하나뿐이라 쓰지 않는다. 테스트 · 에러 처리처럼 나중에 정해도 되는 것도 묻지 않는다.
 
 ## 3. `AGENTS.md` 가 나온다
 
@@ -48,6 +48,7 @@ tags: [architecture, kickoff, example]
 | hexagonal-architecture | 관리자용 회의실 목록 화면 적용 제외 — 넣고 고치는 것뿐인 관리 화면 · HEX-011 (SHOULD) 미적용 — 겹침 금지가 DB 제약에 달려 있음, docs/adr/0004 |
 | monorepo | 없음 |
 | architecture-tests | 없음 |
+| data-persistence | 없음 |
 | modular-monolith | 미채택 — 다루는 업무가 예약 하나뿐이라 모듈을 나누지 않는다 |
 
 ### 설계가 없어 프로젝트가 정하는 것
@@ -60,7 +61,6 @@ tags: [architecture, kickoff, example]
 | 에러 처리 · 입력 검증 | 미정 — 캘린더 API 가 멈춰도 예약은 돼야 한다 |
 | 테스트 모양 | docs/adr/0004 |
 | 관측성 (로그 · 트레이스 · 메트릭) | 미정 |
-| 데이터 저장소 · 식별자 · 트랜잭션 경계 | docs/adr/0002 · 식별자와 트랜잭션 경계는 미정 |
 | 동기 · 비동기, 이벤트, 중복 처리 | 미정 — 예약되면 캘린더 등록과 이메일 발송, 캘린더가 멈춰도 예약은 돼야 한다 |
 | 프론트엔드 구조 | 미정 |
 ```
@@ -69,11 +69,12 @@ tags: [architecture, kickoff, example]
 
 ## 4. 설계를 넣는다
 
-사람이 `AGENTS.md` 를 확인하면, 에이전트가 채택한 설계 3개를 복사한다. 미채택인 `modular-monolith` 는 넣지 않는다.
+사람이 `AGENTS.md` 를 확인하면, 에이전트가 채택한 설계 4개를 복사한다. 미채택인 `modular-monolith` 는 넣지 않는다.
 
 ```text
 .claude/skills/
   hexagonal-architecture/
   monorepo/
   architecture-tests/
+  data-persistence/
 ```

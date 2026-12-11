@@ -42,10 +42,10 @@
 
 ## Task 4: 설계 작성 — 알기 · 연결
 
-- [ ] `explainer.md`, `glossary.md`
-- [ ] `kickoff/sheet.md` 8번, `kickoff/example.md`, 앞 설계의 연결
-- [ ] 가이드 점검표 10항목
-- [ ] Commit: `docs(spec-05-01): add data persistence explainer and kickoff default`
+- [x] `explainer.md`, `glossary.md`
+- [x] `kickoff/sheet.md` 8번, `kickoff/example.md`, 앞 설계의 연결
+- [x] 가이드 점검표 10항목
+- [x] Commit: `docs(spec-05-01): add data persistence explainer and kickoff default`
 
 ---
 

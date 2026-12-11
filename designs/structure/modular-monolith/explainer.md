@@ -148,4 +148,5 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 - [[hexagonal-architecture]] — 모듈 안의 구조
 - [[monorepo]] — 저장소와 패키지
 - [[architecture-tests]] — 모듈 경계를 도구로 막을 때
+- [[data-persistence]] — 테이블을 담는 DB 와 트랜잭션
 - [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)

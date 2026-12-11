@@ -16,7 +16,7 @@ tags: [architecture, index]
 
 새 프로젝트를 시작할 때 → [결정 시트](./kickoff/sheet.md) · [채운 예](./kickoff/example.md)
 
-백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 3개(저장소 구조와 의존 강제 · 서비스 나누기 · 레이어 구조)다.
+백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 4개(저장소 구조와 의존 강제 · 서비스 나누기 · 레이어 구조 · 데이터 저장)다.
 
 ## 📖 용어집
 
@@ -99,6 +99,7 @@ tags: [architecture, index]
 | [dependency-enforcement-options](./docs/research/dependency-enforcement-options.md) | 의존 방향을 어떻게 막을까 → 첫 커밋부터 CI 에서 막기 결정 |
 | [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
+| [data-persistence-options](./docs/research/data-persistence-options.md) | 무엇을 어디에 저장할까 → 관계형 DB 하나 · UUIDv7 결정 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
 ---
