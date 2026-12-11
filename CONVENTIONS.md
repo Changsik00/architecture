@@ -36,7 +36,8 @@ designs/<영역>/<설계-이름>/       ← 설계 하나 (위 3파일)
   references/decision.md
   references/scenarios.md         ← (선택) 변경 시나리오
   explainer.md
-kickoff/                          ← 킥오프 결정 시트 (결정 순서대로 한 줄씩, 설계로 링크)
+kickoff/sheet.md                  ← 킥오프 결정 시트 (결정 순서대로 한 줄씩, 설계로 링크)
+kickoff/example.md                ← 시트를 채운 예
 glossary.md                       ← 용어집 (단일 정본)
 index.md                          ← 카탈로그 (단일 정본)
 CHANGELOG.md                      ← 변경 · 결정 이력 (append-only)
@@ -232,7 +233,8 @@ tags: [architecture, explainer, <영역>, <개념 태그>]
 ```
 
 - 한 줄로 결정이 끝나야 한다. 근거 · 비교는 쓰지 않고 설계로 링크한다 (정본은 `decision.md`).
-- 기본값이 아직 없으면 `❓` 로 둔다.
+- 기본값이 아직 없으면 `❓` 로 두고 `상세` 에 예정 Phase 를 적는다. 설계를 추가하면 그 행을 함께 고친다.
+- 시트 앞의 점검 질문은 **답이 어느 결정(#)을 바꾸는지** 적을 수 있는 것만 둔다.
 
 ### glossary.md — 용어집
 
@@ -418,9 +420,11 @@ description: >-
 
 ### 프로젝트 AGENTS.md — 선언 목록형
 
-설계를 적용한 프로젝트는 `AGENTS.md` 에 **채택한 설계 목록과 벗어난 것만** 적는다. 규칙은 복사하지 않는다 — 정본은 스킬 한 곳이다. (규칙을 프로젝트마다 복사한 두 프로젝트가 서로 달라진 사례: [past-projects](./docs/research/past-projects.md) §2)
+설계를 적용한 프로젝트는 `AGENTS.md` 에 **어느 설계를 쓰는지 · 무엇을 벗어났는지 · 무엇을 아직 안 정했는지**만 적는다. 규칙은 복사하지 않는다 — 정본은 스킬 한 곳이다. (규칙을 프로젝트마다 복사한 두 프로젝트가 서로 달라진 사례: [past-projects](./docs/research/past-projects.md) §2)
 
 - `AGENTS.md` 는 에이전트가 **항상** 읽으므로, 목록에 있는 설계는 `description` 매칭에 기대지 않고 확실히 꺼내진다.
+- **쓰지 않기로 한 설계도 `미채택` 으로 적는다.** 적지 않으면 에이전트가 `description` 만 보고 꺼내 쓸 수 있다.
+- **설계가 없어 프로젝트가 정하는 결정**은 ADR 경로나 `미정` 만 적는다. 미정을 드러내야 에이전트가 추측하지 않고 묻는다.
 - 벗어난 것은 **규칙 ID 단위**로, 이유는 프로젝트 ADR 로 남긴다 (`MUST` 를 벗어나려면 ADR 필수 — [규칙 ID](#-규칙-id) 절).
 - `AGENTS.md` 를 직접 읽지 않는 에이전트(예: Claude Code)는 자기 지침 파일에서 한 줄로 가리킨다 — `CLAUDE.md` 에 `@AGENTS.md`. 정본은 `AGENTS.md` 하나로 유지한다.
 - 스킬 폴더를 프로젝트에 넣는 방식(설치 · 복사 · 링크)은 Phase 10 에서 정한다.
@@ -438,9 +442,18 @@ description: >-
 | hexagonal-architecture | 없음 |
 | api-problem-details | 없음 |
 | transactional-outbox | OUTBOX-004 (SHOULD) 미적용 — 이벤트 순서 보장 불필요, docs/adr/0003 |
+
+### 설계가 없어 프로젝트가 정하는 것
+
+미정인 것은 구현하기 전에 사람에게 묻는다.
+
+| 결정 | 상태 |
+|---|---|
+| 인증 · 인가 | docs/adr/0002 |
+| 관측성 | 미정 |
 ```
 
-> 이 표가 킥오프 결정 시트(Phase 2)의 산출물이다 — 시트의 "기본값 / 벗어나는 신호" 줄을 따라 내려가며 채택 · 벗어남을 정하면 그대로 이 표가 된다.
+> 이 절은 [킥오프 결정 시트](./kickoff/sheet.md)의 산출물이다. 빈 양식과 칸마다 무엇을 적는지의 정본은 시트의 `3. AGENTS.md 로 옮기기` 절에 있다.
 
 ---
 

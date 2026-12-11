@@ -30,9 +30,9 @@
 
 ## Task 3: 킥오프 결정 시트
 
-- [ ] `kickoff/sheet.md` — 점검 질문 · 결정 표 · `AGENTS.md` 로 옮기기
-- [ ] `CONVENTIONS.md` — `kickoff/` 파일 구성, `AGENTS.md` 선언 형식(미채택 · 프로젝트가 정한 것)
-- [ ] Commit: `docs(spec-02-03): add kickoff decision sheet`
+- [x] `kickoff/sheet.md` — 점검 질문 · 결정 표 · `AGENTS.md` 로 옮기기
+- [x] `CONVENTIONS.md` — `kickoff/` 파일 구성, `AGENTS.md` 선언 형식(미채택 · 프로젝트가 정한 것)
+- [x] Commit: `docs(spec-02-03): add kickoff decision sheet`
 
 ---
 
