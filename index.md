@@ -16,7 +16,7 @@ tags: [architecture, index]
 
 새 프로젝트를 시작할 때 → [결정 시트](./kickoff/sheet.md) · [채운 예](./kickoff/example.md)
 
-백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 1개(레이어 구조)다.
+백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 2개(레이어 구조 · 서비스 나누기)다.
 
 ## 📖 용어집
 
@@ -36,7 +36,7 @@ tags: [architecture, index]
 
 | 영역 | 설계 |
 |---|---|
-| `structure` | 1 — [아래 표](#structure) |
+| `structure` | 2 — [아래 표](#structure) |
 | `repository` | _(아직 없음)_ |
 | `runtime` | _(아직 없음)_ |
 | `frontend` | _(아직 없음)_ |
@@ -52,6 +52,7 @@ tags: [architecture, index]
 | 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
 |---|---|---|:---:|:---:|---|
 | [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
+| [[modular-monolith]] | 백엔드 | MODMONO | 🟡 | 🟡 | 배포는 하나로 두고 안을 업무별 모듈로 나눈다. 모듈은 서로의 공개 진입점만 부르고 테이블은 나눠 갖는다 |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -79,6 +80,8 @@ tags: [architecture, index]
 | [pilot-ambiguities-options](./docs/research/pilot-ambiguities-options.md) | 형식 시범 모호점 5건 → 규칙/강제 수단 분리 · 접두사 = 설계 이름 · `aliases` 정본 · status 단일화 · 제목 = 원전 표시 이름 |
 | [pilot-verification](./docs/research/pilot-verification.md) | 첫 블라인드 검증 — 선택 4/4 · 지시 합격 · 미탐 0 · 오탐 1 → 확인 방법 5건 · 판정 원칙 · 정답표 작성법 보정 |
 | [kickoff-dry-run](./docs/research/kickoff-dry-run.md) | 킥오프 시트를 가상 프로젝트로 채워 보기 — 12행을 모두 내려가던 시트를 백엔드 · 프론트 묶음으로 재구성 |
+| [service-boundary-options](./docs/research/service-boundary-options.md) | 서비스를 하나로 둘까 나눌까 → 모듈러 모놀리스 결정 |
+| [modular-monolith-verification](./docs/research/modular-monolith-verification.md) | 모듈러 모놀리스 블라인드 검증 — 놓친 위반 0, 헥사고날과 부딪치는 규칙 0 |
 
 ---
 
@@ -89,5 +92,6 @@ tags: [architecture, index]
 | 접두사 | 설계 | 상태 |
 |---|---|---|
 | `HEX` | [[hexagonal-architecture]] | 사용 중 — HEX-001~011 |
+| `MODMONO` | [[modular-monolith]] | 사용 중 — MODMONO-001~010 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

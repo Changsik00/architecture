@@ -43,7 +43,7 @@ phase-02 에서 설계 하나(`hexagonal-architecture`)를 끝까지 써 보고 
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
-| `spec-03-01` | modular-monolith | P? | Active | `specs/spec-03-01-modular-monolith/` |
+| `spec-03-01` | modular-monolith | P? | Merged | `specs/spec-03-01-modular-monolith/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
@@ -72,7 +72,7 @@ phase-02 에서 설계 하나(`hexagonal-architecture`)를 끝까지 써 보고 
 
 | 항목 | 요점 | 예상 commit |
 |---|---|:---:|
-| 헥사고날 보정 3건 | HEX-008 확인 방법 · SCN-HEX-01 판정 방향 · 백그라운드 프로세스 분류 (phase-02 이월) | 1 |
+| 헥사고날 보정 4건 | HEX-008 확인 방법 · SCN-HEX-01 판정 방향 · 백그라운드 프로세스 분류 (phase-02 이월) · SCN-HEX-02 입력 타입이 안 적혀 있을 때의 판정 (spec-03-01 검증) | 1 |
 | CHANGELOG | phase 결과 기록 | 1 |
 
 ## 📌 결정 기록 (Review)
@@ -80,6 +80,7 @@ phase-02 에서 설계 하나(`hexagonal-architecture`)를 끝까지 써 보고 
 | 이슈 | 선택지 | 결정 | 이유 |
 |---|---|---|---|
 | 다음 phase | 구조 · 저장소 / 프론트엔드 먼저 / 멈추기 | 구조 · 저장소 | 나중에 바꾸기 가장 비싼 결정. 저장소 구조와 의존 강제는 프론트도 함께 쓴다 (사용자 선택) |
+| 서비스를 나눌지 (spec-03-01) | 경계 없는 모놀리스 / 모듈러 모놀리스 / 마이크로서비스 | **모듈러 모놀리스** — 공개 진입점만 직접 호출, 남의 테이블은 읽지도 쓰지도 않음 | "하나로 시작하라"(Fowler)와 "하나로 시작하면 못 쪼갠다"(Tilkov)를 함께 받는다 (사용자 선택) |
 | 검증을 두는 곳 | 별도 spec (phase-02 방식) / spec 마다 | spec 마다 | 검증에서 나온 보정을 그 설계의 PR 안에서 끝낸다 |
 
 ## 🧪 통합 테스트 시나리오 (간결)

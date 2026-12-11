@@ -139,6 +139,6 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 
 ## 연결된 설계
 
-- [[modular-monolith]] — 최상위를 기능 모듈로 나눌 때 (예정)
+- [[modular-monolith]] — 최상위를 업무 모듈로 나눌 때
 - 의존 방향 강제 수단 — `repository` 영역 (예정)
 - [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)
