@@ -51,8 +51,8 @@
 
 ## Task 5: 위반 설계안 + 정답표 (에이전트 실행 전)
 
-- [ ] `docs/research/modular-monolith-verification.md` — 위반 설계안 · 정답표 · 지시문
-- [ ] Commit: `docs(spec-03-01): add violating proposal and answer key`
+- [x] `docs/research/modular-monolith-verification.md` — 위반 설계안 · 정답표 · 지시문
+- [x] Commit: `docs(spec-03-01): add violating proposal and answer key`
 
 ---
 
