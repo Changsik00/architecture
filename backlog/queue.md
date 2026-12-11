@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — 2 spec — 다음: (spec 없음)
+- **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — 3 spec — 다음: spec-02-03-kickoff-skeleton
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기

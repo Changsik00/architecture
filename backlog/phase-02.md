@@ -50,6 +50,7 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 |---|---|:---:|---|---|
 | `spec-02-01` | hexagonal-architecture | P? | Merged | `specs/spec-02-01-hexagonal-architecture/` |
 | `spec-02-02` | pilot-verification | P? | Merged | `specs/spec-02-02-pilot-verification/` |
+| `spec-02-03` | kickoff-skeleton | P? | Active | `specs/spec-02-03-kickoff-skeleton/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
@@ -73,10 +74,10 @@ README 목표 4(킥오프 간소화)의 입구인 **킥오프 결정 시트**와
 
 ### spec-02-03 — 킥오프 결정 시트 · 용어집 골격 (`kickoff-skeleton`)
 
-- **요점**: `kickoff.md`(새 프로젝트에서 설계를 고르는 순서 + 점검 질문 → `AGENTS.md` 선언 표) 와 `glossary.md` 골격을 만들고, 가상 프로젝트 1개로 한 번 채워 본다.
+- **요점**: `kickoff/`(새 프로젝트에서 설계를 고르는 순서 + 점검 질문 → `AGENTS.md` 선언 표) 와 `glossary.md` 골격을 만들고, 가상 프로젝트 1개로 한 번 채워 본다.
 - **방향성**: ADR-003 의 선언 목록형 `AGENTS.md` 를 출력물로 두고 거꾸로 설계. Well-Architected 식 점검 질문은 여기로(ADR-002 에서 이관). 설계가 1개뿐이므로 나머지 영역은 "아직 없음" 행으로 두고 형식만 확정.
 - **참조**: `docs/decisions/ADR-003-agent-facing-format.md` · `docs/research/md-verification-options.md` (점검 질문 이관)
-- **연관 문서**: `kickoff.md` · `glossary.md` · `index.md`
+- **연관 문서**: `kickoff/` · `glossary.md` · `index.md`
 
 ### phase-FF 예정 항목 (spec 미생성)
 
