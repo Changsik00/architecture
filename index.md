@@ -26,12 +26,12 @@ tags: [architecture, index]
 
 ## 🗂️ 설계 — 영역별
 
-설계 하나 = `designs/<영역>/<설계-이름>/` 폴더 (`SKILL.md` · `references/decision.md` · `explainer.md`). 표 형식:
+설계 하나 = `designs/<영역>/<설계-이름>/` 폴더 (`SKILL.md` · `references/decision.md` · `explainer.md`). **대상**은 공통 · 백엔드 · 프론트 · AI 중 하나다 — 쓰는 쪽은 자기 대상만 보면 된다. 표 형식:
 
 ```markdown
-| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
-|---|---|:---:|:---:|---|
-| [[hexagonal-architecture]] | HEX | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | 🔴 | 도메인을 포트 뒤에 두고 의존을 안쪽으로만 |
 ```
 
 | 영역 | 설계 |
@@ -49,9 +49,9 @@ tags: [architecture, index]
 
 ### structure
 
-| 설계 | 접두사 | 난이도 | 성숙도 | 한 줄 |
-|---|---|:---:|:---:|---|
-| [[hexagonal-architecture]] | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
