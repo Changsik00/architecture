@@ -23,8 +23,8 @@
 
 ## Task 2: 가상 프로젝트 + 기대 결과 (시트를 쓰기 전)
 
-- [ ] `docs/research/kickoff-dry-run.md` — 가상 프로젝트 설명, 결정 12행의 기대 답, 기대하는 `AGENTS.md`
-- [ ] Commit: `docs(spec-02-03): add dry run project and expected result`
+- [x] `docs/research/kickoff-dry-run.md` — 가상 프로젝트 설명, 결정 12행의 기대 답, 기대하는 `AGENTS.md`
+- [x] Commit: `docs(spec-02-03): add dry run project and expected result`
 
 ---
 
