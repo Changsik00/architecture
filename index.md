@@ -16,7 +16,7 @@ tags: [architecture, index]
 
 새 프로젝트를 시작할 때 → [결정 시트](./kickoff/sheet.md) · [채운 예](./kickoff/example.md)
 
-백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 3개(저장소 구조 · 서비스 나누기 · 레이어 구조)다.
+백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 3개(저장소 구조와 의존 강제 · 서비스 나누기 · 레이어 구조)다.
 
 ## 📖 용어집
 
@@ -37,7 +37,7 @@ tags: [architecture, index]
 | 영역 | 설계 |
 |---|---|
 | `structure` | 2 — [아래 표](#structure) |
-| `repository` | 1 — [아래 표](#repository) |
+| `repository` | 2 — [아래 표](#repository) |
 | `runtime` | _(아직 없음)_ |
 | `frontend` | _(아직 없음)_ |
 | `data` | _(아직 없음)_ |
@@ -59,6 +59,7 @@ tags: [architecture, index]
 | 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
 |---|---|---|:---:|:---:|---|
 | [[monorepo]] | 공통 | MONOREPO | 🟢 | 🟡 | 한 제품의 앱은 저장소 하나에 둔다. 공통 코드는 두 번째 앱이 쓸 때 패키지로 떼고, API 계약은 정본을 하나만 둔다 |
+| [[architecture-tests]] | 공통 | ARCHTEST | 🟡 | 🟡 | 구조 규칙을 어긴 import 를 첫 커밋부터 CI 에서 막는다. 도구가 못 보는 규칙은 목록으로 남겨 대조한다 |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -89,6 +90,8 @@ tags: [architecture, index]
 | [service-boundary-options](./docs/research/service-boundary-options.md) | 서비스를 하나로 둘까 나눌까 → 모듈러 모놀리스 결정 |
 | [modular-monolith-verification](./docs/research/modular-monolith-verification.md) | 모듈러 모놀리스 블라인드 검증 — 놓친 위반 0, 헥사고날과 부딪치는 규칙 0 |
 | [repository-structure-options](./docs/research/repository-structure-options.md) | 저장소와 패키지를 어떻게 나눌까 → 제품마다 저장소 하나 결정 |
+| [dependency-enforcement-options](./docs/research/dependency-enforcement-options.md) | 의존 방향을 어떻게 막을까 → 첫 커밋부터 CI 에서 막기 결정 |
+| [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
 ---
@@ -102,5 +105,6 @@ tags: [architecture, index]
 | `HEX` | [[hexagonal-architecture]] | 사용 중 — HEX-001~011 |
 | `MODMONO` | [[modular-monolith]] | 사용 중 — MODMONO-001~010 |
 | `MONOREPO` | [[monorepo]] | 사용 중 — MONOREPO-001~011 |
+| `ARCHTEST` | [[architecture-tests]] | 사용 중 — ARCHTEST-001~011 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

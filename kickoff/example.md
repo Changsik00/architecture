@@ -44,6 +44,7 @@ tags: [architecture, kickoff, example]
 |---|---|
 | hexagonal-architecture | 관리자용 회의실 목록 화면 적용 제외 — 넣고 고치는 것뿐인 관리 화면 · HEX-011 (SHOULD) 미적용 — 겹침 금지가 DB 제약에 달려 있음, docs/adr/0004 |
 | monorepo | 없음 |
+| architecture-tests | 없음 |
 | modular-monolith | 미채택 — 다루는 업무가 예약 하나뿐이라 모듈을 나누지 않는다 |
 
 ### 설계가 없어 프로젝트가 정하는 것
@@ -53,7 +54,6 @@ tags: [architecture, kickoff, example]
 | 결정 | 상태 |
 |---|---|
 | 인증 · 인가 · 비밀 관리 | docs/adr/0003 · 비밀 관리는 미정 |
-| 의존 방향을 강제하는 수단 | 미정 |
 | 에러 처리 · 입력 검증 | 미정 — 캘린더 API 가 멈춰도 예약은 돼야 한다 |
 | 테스트 모양 | docs/adr/0004 |
 | 관측성 (로그 · 트레이스 · 메트릭) | 미정 |
