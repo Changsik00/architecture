@@ -31,7 +31,7 @@ metadata:
 
 | `자동화:` 칸의 말 | 뜻 | 도구 |
 |---|---|---|
-| 의존 검사 | 어느 파일이 어느 파일을 불러오는지 본다. 바깥 라이브러리 금지(HEX-003)는 다른 파일을 거쳐 불러오는 것까지, 나머지는 직접 불러오는 것을 본다 | Python [import-linter](https://import-linter.readthedocs.io/en/stable/) · TypeScript [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) · JVM [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) |
+| 의존 검사 | 어느 파일이 어느 파일을 불러오는지 본다. 바깥 라이브러리 금지(HEX-003)는 다른 파일을 거쳐 불러오는 것까지 본다. 순환 금지(MODMONO-004 · MONOREPO-005)는 파일이 아니라 모듈 · 패키지 단위로, 여럿을 돌아서 오는 길까지 본다. 나머지는 직접 불러오는 것을 본다 | Python [import-linter](https://import-linter.readthedocs.io/en/stable/) · TypeScript [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) · JVM [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) |
 | 다시 생성해 비교 | CI 에서 코드를 다시 생성해, 저장된 것과 다르면 실패한다 | 프로젝트가 쓰는 생성 도구 |
 
 조립과 테스트는 무엇이든 불러와도 된다. 다만 **불러오는 쪽일 때만** 뺀다 — 다른 코드가 조립을 불러오는 것은 막아야 샛길이 생기지 않는다.

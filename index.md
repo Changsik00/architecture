@@ -92,6 +92,7 @@ tags: [architecture, index]
 | [repository-structure-options](./docs/research/repository-structure-options.md) | 저장소와 패키지를 어떻게 나눌까 → 제품마다 저장소 하나 결정 |
 | [dependency-enforcement-options](./docs/research/dependency-enforcement-options.md) | 의존 방향을 어떻게 막을까 → 첫 커밋부터 CI 에서 막기 결정 |
 | [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
+| [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
 ---
