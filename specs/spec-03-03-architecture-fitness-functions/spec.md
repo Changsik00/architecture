@@ -27,7 +27,7 @@
 
 ### 해결 방안
 
-원전과 도구 문서를 조사해 선택지를 비교하고, **기본값은 사용자가 고른다**. 결과를 `designs/repository/architecture-fitness-functions/` 로 쓰고 맥락 없는 에이전트로 검증한 뒤 시트 2번의 나머지를 채운다.
+원전과 도구 문서를 조사해 선택지를 비교하고, **기본값은 사용자가 고른다**. 결과를 `designs/repository/architecture-tests/` 로 쓰고 맥락 없는 에이전트로 검증한 뒤 시트 2번의 나머지를 채운다.
 
 ## 요구사항
 
@@ -57,11 +57,11 @@
 ## 🛑 사용자 검토 필요
 
 > [!IMPORTANT]
-> - [ ] **기본값 결정**: Task 2 뒤에 멈춘다. 비교 문서의 권장안을 보고 사용자가 고른다.
+> - [x] **기본값 결정**: Task 2 뒤에 멈춘다. 비교 문서의 권장안을 보고 사용자가 고른다.
 
 > [!WARNING]
 > - [ ] 맥락 없는 서브에이전트를 4개 쓴다 (요구사항 6).
-> - [ ] 설계 이름 `architecture-fitness-functions` 는 가칭이다. 길고 낯설어 `architecture-tests` 같은 이름도 함께 비교한다.
+> - [x] 설계 이름 → 사용자가 `architecture-tests` 로 정했다. spec 이름과 브랜치는 그대로 둔다.
 
 ## 핵심 전략
 
@@ -73,13 +73,13 @@
 
 ## Proposed Changes
 
-#### [NEW] `designs/repository/architecture-fitness-functions/`
+#### [NEW] `designs/repository/architecture-tests/`
 `SKILL.md` · `references/decision.md` · `references/scenarios.md` · `explainer.md`
 
 #### [NEW] `docs/research/dependency-enforcement-options.md`
 선택지 비교와 결정.
 
-#### [NEW] `docs/research/architecture-fitness-functions-verification.md`
+#### [NEW] `docs/research/architecture-tests-verification.md`
 위반 설계안 · 정답표 · 실행 결과 · 보정.
 
 #### [MODIFY] `designs/{structure,repository}/*/SKILL.md`
@@ -94,11 +94,11 @@
 ## 검증 계획
 
 ```bash
-D=designs/repository/architecture-fitness-functions
+D=designs/repository/architecture-tests
 wc -l $D/SKILL.md                                   # 150줄 이하
 grep -cE '^\| [A-Z]+-[0-9]{3} \|' $D/SKILL.md       # 15개 이하
 grep -cE '^\| [0-9]+ \|.*❓' kickoff/sheet.md        # 9
-git log --oneline --reverse -- docs/research/architecture-fitness-functions-verification.md   # 정답표가 실행보다 먼저
+git log --oneline --reverse -- docs/research/architecture-tests-verification.md   # 정답표가 실행보다 먼저
 ```
 
 수동 검증 시나리오:

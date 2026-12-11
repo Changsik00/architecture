@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-11
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, repository, architecture-tests]
 ---
 
@@ -84,4 +84,14 @@ tags: [architecture, research, repository, architecture-tests]
 
 ## 4. 결정
 
-_대기 중_
+2026-12-11, 사용자 선택 — 권장안 그대로.
+
+| # | 결정 |
+|---|---|
+| ① 언제부터 | 첫 커밋부터 막는다 |
+| ② 어디서 | CI + 에이전트가 작업을 끝낼 때 |
+| ⑦ 이름 | `architecture-tests` |
+
+③ · ④ · ⑤ · ⑥ 은 따로 묻지 않고 권장안을 쓴다.
+
+**반영**: [architecture-tests](../../designs/repository/architecture-tests/SKILL.md) (ARCHTEST-001 ~ 011)
