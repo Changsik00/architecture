@@ -55,9 +55,9 @@
 
 ## Task 6: 연결 정리
 
-- [ ] `index.md` 킥오프 · 용어집 절, 조사 기록 등재
-- [ ] `backlog/phase-02.md` 결정 기록
-- [ ] Commit: `docs(spec-02-03): link kickoff and glossary from index`
+- [x] `index.md` 킥오프 · 용어집 절, 조사 기록 등재
+- [x] `backlog/phase-02.md` 결정 기록
+- [x] Commit: `docs(spec-02-03): link kickoff and glossary from index`
 
 ---
 
