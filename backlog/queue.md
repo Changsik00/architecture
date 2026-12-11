@@ -8,13 +8,14 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-03** — 구조 · 저장소 (structure-repository) — 3 spec — 다음: (spec 없음)
+(active phase 없음. `bin/sdd phase new <slug>` 로 시작)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
 
 <!-- sdd:specx:start -->
 없음
+- [ ] spec-x-kickoff-usage — kickoff-usage
 <!-- sdd:specx:end -->
 
 ## 🧊 Icebox
@@ -51,6 +52,7 @@
 <!-- sdd:done:start -->
 - **phase-01** — 규약 재정의 (conventions-reset) — completed 2026-12-10
 - **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — completed 2026-12-11
+- **phase-03** — 구조 · 저장소 (structure-repository) — completed 2026-12-11
 <!-- sdd:done:end -->
 
 ---
