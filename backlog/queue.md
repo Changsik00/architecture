@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — 3 spec — 다음: (spec 없음)
+- **phase-03** — 구조 · 저장소 (structure-repository) — 1 spec — 다음: spec-03-01-modular-monolith
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
@@ -50,6 +50,7 @@
 
 <!-- sdd:done:start -->
 - **phase-01** — 규약 재정의 (conventions-reset) — completed 2026-12-10
+- **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — completed 2026-12-11
 <!-- sdd:done:end -->
 
 ---
