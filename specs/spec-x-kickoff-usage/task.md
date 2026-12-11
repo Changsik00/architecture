@@ -8,8 +8,8 @@
 - [x] Commit: `docs(spec-x-kickoff-usage): add spec plan`
 
 ## Task 2: 설계 넣기 단계
-- [ ] `kickoff/sheet.md` `4. 설계 넣기` · `CONVENTIONS.md` · `backlog/queue.md`
-- [ ] Commit: `docs(spec-x-kickoff-usage): add design install step to kickoff`
+- [x] `kickoff/sheet.md` `4. 설계 넣기` · `CONVENTIONS.md` · `backlog/queue.md`
+- [x] Commit: `docs(spec-x-kickoff-usage): add design install step to kickoff`
 
 ## Task 3: 쓰는 법
 - [ ] `README.md` `이렇게 쓴다` · `CHANGELOG.md`

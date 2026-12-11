@@ -9,7 +9,7 @@ tags: [architecture, kickoff, example]
 
 ## 1. 사람이 말한다
 
-> 백엔드와 프론트 둘 다 만들 거야. `architecture` 의 킥오프 시트대로 시작하자.
+> 백엔드와 프론트 둘 다 만들 거야. `~/architecture/kickoff/sheet.md` 대로 시작하자.
 >
 > 사내 직원 200명이 회의실을 예약하는 웹 서비스를 새로 만든다. 개발자는 2명이고 Python 을 쓴다. 3년 이상 운영할 예정이며, 배포는 하나로 한다(ADR 작성 완료: docs/adr/0001).
 >
@@ -39,6 +39,7 @@ tags: [architecture, kickoff, example]
 
 이 프로젝트는 아래 설계를 따른다. 단, `미채택` 인 설계는 쓰지 않는다. 규칙은 각 설계 스킬에 있다 — 여기에 복사하지 않는다.
 구조를 만들거나 바꿀 때는 해당 스킬의 규칙 표로 스스로 대조하고, 어긋나면 규칙 ID 와 함께 보고한다.
+설계는 `architecture` c95202c 에서 복사했다. 복사한 것은 고치지 않는다.
 
 | 설계 | 벗어난 것 |
 |---|---|
@@ -63,3 +64,14 @@ tags: [architecture, kickoff, example]
 ```
 
 읽는 법: 에이전트는 예약 기능을 만들 때 `hexagonal-architecture` 를 꺼내 쓰고, 회의실 목록 화면에는 쓰지 않는다. 캘린더 API 를 부르는 코드를 만들게 되면 비동기 처리가 미정이므로 **그때 묻는다**.
+
+## 4. 설계를 넣는다
+
+사람이 `AGENTS.md` 를 확인하면, 에이전트가 채택한 설계 3개를 복사한다. 미채택인 `modular-monolith` 는 넣지 않는다.
+
+```text
+.claude/skills/
+  hexagonal-architecture/
+  monorepo/
+  architecture-tests/
+```
