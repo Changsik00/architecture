@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-11
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, structure, modular-monolith]
 ---
 
@@ -105,4 +105,14 @@ src/
 
 ## 결정
 
-_대기 중_
+2026-12-11, 사용자 선택 — 권장안 그대로.
+
+| # | 결정 |
+|---|---|
+| ① 기본값 | 모듈러 모놀리스 — 하나로 배포 + 업무별 모듈 |
+| ③ 호출 | 공개 진입점 직접 호출, 나중에 알려도 되는 일은 이벤트 |
+| ④ 데이터 | DB 하나, 남의 테이블은 읽지도 쓰지도 않음 (공개한 읽기 전용 뷰는 예외) |
+
+② · ⑤ · ⑥ 은 권장안대로 두기로 했다.
+
+**반영**: [modular-monolith](../../designs/structure/modular-monolith/SKILL.md) (MODMONO-001 ~ 010)
