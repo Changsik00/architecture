@@ -24,7 +24,7 @@ tags: [architecture, decision, structure]
 | **A. 모놀리스, 경계 없음** | 가장 빨리 시작한다 | 서로 얽혀 나중에 떼어 낼 수 없다. Shopify 는 모든 컴포넌트가 나머지의 절반 이상에 의존했다 ([2020](https://shopify.engineering/shopify-monolith)) | 업무가 하나뿐이거나 곧 버릴 것 |
 | **B. 모듈러 모놀리스** ([Grzybek 2019](https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer)) | 배포와 운영은 단순하고, 경계가 있어 나중에 떼어 낼 수 있다 | 경계를 스스로 지켜야 한다 | **기본값** |
 | **C. 처음부터 마이크로서비스** | 팀마다 따로 배포하고, 경계를 넘기 어려워 저절로 지켜진다 ([Tilkov 2015](https://martinfowler.com/articles/dont-start-monolith.html)) | 비용과 위험이 먼저 붙는다 ([Fowler, MicroservicePremium 2015](https://martinfowler.com/bliki/MicroservicePremium.html)) | 팀이 여럿이고 잘 아는 시스템을 다시 만들 때 |
-| **내가 썼던 방식** — 기술 층으로 나눈 패키지 + API · 워커 (service-foundry) | 프레임워크를 바꾸기 쉽다 | 업무 경계가 없어, 업무 하나를 고치면 여러 패키지를 건드린다 | 업무가 적고 프레임워크 교체가 잦을 때 |
+| **내가 썼던 방식** — 기술 층으로 나눈 패키지 + API · 워커 (service-foundry) | 프레임워크를 바꾸기 쉽다 | 업무가 없는 보일러플레이트라 업무 경계는 다루지 않았다 | 여러 프로젝트가 함께 쓸 기반 코드 |
 
 세부 선택 (비교 → [service-boundary-options](../../../../docs/research/service-boundary-options.md)):
 

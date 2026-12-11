@@ -42,10 +42,10 @@
 
 ## Task 4: 설계 작성 — 알기 · 연결
 
-- [ ] `explainer.md`, `glossary.md`
-- [ ] `kickoff/sheet.md` 6번, 헥사고날 문서의 "(예정)" 정리
-- [ ] 가이드 점검표 10항목
-- [ ] Commit: `docs(spec-03-01): add modular monolith explainer and kickoff default`
+- [x] `explainer.md`, `glossary.md`
+- [x] `kickoff/sheet.md` 6번, 헥사고날 문서의 "(예정)" 정리
+- [x] 가이드 점검표 10항목
+- [x] Commit: `docs(spec-03-01): add modular monolith explainer and kickoff default`
 
 ---
 
