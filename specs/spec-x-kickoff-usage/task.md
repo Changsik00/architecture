@@ -12,8 +12,8 @@
 - [x] Commit: `docs(spec-x-kickoff-usage): add design install step to kickoff`
 
 ## Task 3: 쓰는 법
-- [ ] `README.md` `이렇게 쓴다` · `CHANGELOG.md`
-- [ ] Commit: `docs(spec-x-kickoff-usage): explain how to start a project`
+- [x] `README.md` `이렇게 쓴다` · `CHANGELOG.md`
+- [x] Commit: `docs(spec-x-kickoff-usage): explain how to start a project`
 
 ## Task 4: 시험 + 보정
 - [ ] 빈 프로젝트에서 에이전트 1개로 시험
