@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-11
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, repository, monorepo]
 ---
 
@@ -86,4 +86,14 @@ tags: [architecture, research, repository, monorepo]
 
 ## 4. 결정
 
-_대기 중_
+2026-12-11, 사용자 선택 — 권장안 그대로.
+
+| # | 결정 |
+|---|---|
+| ① 저장소 | 제품마다 하나 |
+| ③ 패키지로 떼어 내는 때 | 두 번째 앱이 실제로 쓸 때 |
+| ④ API 타입 | 언어가 같으면 계약 패키지, 다르면 OpenAPI 로 생성 |
+
+② · ⑤ · ⑥ 은 따로 묻지 않고 권장안을 쓴다.
+
+**반영**: [monorepo](../../designs/repository/monorepo/SKILL.md) (MONOREPO-001 ~ 011). ⑤ 의 예로 든 `apps/worker` 는 별도로 빌드할 때만 앱이다 — 같은 코드를 워커로 띄우는 것은 앱으로 세지 않는다(`modular-monolith` 와 같게).

@@ -37,7 +37,7 @@ tags: [architecture, index]
 | 영역 | 설계 |
 |---|---|
 | `structure` | 2 — [아래 표](#structure) |
-| `repository` | _(아직 없음)_ |
+| `repository` | 1 — [아래 표](#repository) |
 | `runtime` | _(아직 없음)_ |
 | `frontend` | _(아직 없음)_ |
 | `data` | _(아직 없음)_ |
@@ -53,6 +53,12 @@ tags: [architecture, index]
 |---|---|---|:---:|:---:|---|
 | [[hexagonal-architecture]] | 백엔드 | HEX | 🟡 | ✅ | 코어를 자기 포트 뒤에 두고, 어댑터 → 코어로만 의존 (코어 안은 도메인 ← 애플리케이션 2층) |
 | [[modular-monolith]] | 백엔드 | MODMONO | 🟡 | 🟡 | 배포는 하나로 두고 안을 업무별 모듈로 나눈다. 모듈은 서로의 공개 진입점만 부르고 테이블은 나눠 갖는다 |
+
+### repository
+
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[monorepo]] | 공통 | MONOREPO | 🟢 | 🟡 | 한 제품의 앱은 저장소 하나에 둔다. 공통 코드는 두 번째 앱이 쓸 때 패키지로 떼고, API 계약은 정본을 하나만 둔다 |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -82,6 +88,7 @@ tags: [architecture, index]
 | [kickoff-dry-run](./docs/research/kickoff-dry-run.md) | 킥오프 시트를 가상 프로젝트로 채워 보기 — 12행을 모두 내려가던 시트를 백엔드 · 프론트 묶음으로 재구성 |
 | [service-boundary-options](./docs/research/service-boundary-options.md) | 서비스를 하나로 둘까 나눌까 → 모듈러 모놀리스 결정 |
 | [modular-monolith-verification](./docs/research/modular-monolith-verification.md) | 모듈러 모놀리스 블라인드 검증 — 놓친 위반 0, 헥사고날과 부딪치는 규칙 0 |
+| [repository-structure-options](./docs/research/repository-structure-options.md) | 저장소와 패키지를 어떻게 나눌까 → 제품마다 저장소 하나 결정 |
 
 ---
 
@@ -93,5 +100,6 @@ tags: [architecture, index]
 |---|---|---|
 | `HEX` | [[hexagonal-architecture]] | 사용 중 — HEX-001~011 |
 | `MODMONO` | [[modular-monolith]] | 사용 중 — MODMONO-001~010 |
+| `MONOREPO` | [[monorepo]] | 사용 중 — MONOREPO-001~011 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |
