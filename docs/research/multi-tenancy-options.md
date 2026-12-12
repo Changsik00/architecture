@@ -1,13 +1,17 @@
 ---
 type: research
 date: 2026-12-13
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, data, multi-tenancy]
 ---
 
 # 여러 회사의 데이터를 어떻게 나눌까 — 선택지 비교
 
 > spec-05-02. 킥오프 시트 9번(멀티테넌시)에 채울 기본값을 고르기 위한 비교다. 저장은 이미 정했다 — 관계형 DB 하나, 식별자는 UUIDv7 ([data-persistence](../../designs/data/data-persistence/SKILL.md)).
+
+## 0. 결정 (2026-12-13)
+
+사용자가 고른 것: **같은 테이블에 고객사 칸 · 코드 + DB 두 겹 · 둘째를 받을 계획이 있으면 처음부터 · 운영자 조회는 따로 떼어 둔 곳에서만**. 나머지(② ⑤ ⑥ · 설계 이름)는 권장안대로. 설계 → [multi-tenancy](../../designs/data/multi-tenancy/SKILL.md)
 
 ## 1. 원전이 말하는 것
 

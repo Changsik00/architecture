@@ -40,7 +40,7 @@ tags: [architecture, index]
 | `repository` | 2 — [아래 표](#repository) |
 | `runtime` | _(아직 없음)_ |
 | `frontend` | _(아직 없음)_ |
-| `data` | 1 — [아래 표](#data) |
+| `data` | 2 — [아래 표](#data) |
 | `security` | _(아직 없음)_ |
 | `crosscutting` | _(아직 없음)_ |
 | `testing` | _(아직 없음)_ |
@@ -66,6 +66,7 @@ tags: [architecture, index]
 | 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
 |---|---|---|:---:|:---:|---|
 | [[data-persistence]] | 백엔드 | PERSIST | 🟡 | 🟡 | 관계형 DB 하나에 저장하고, 식별자는 UUIDv7, 유스케이스 하나가 트랜잭션 하나다 |
+| [[multi-tenancy]] | 백엔드 | TENANT | 🟡 | 🟡 | 고객사의 데이터는 같은 테이블에 고객사 칸을 두고, 코드와 DB 가 두 겹으로 거른다 |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -100,6 +101,7 @@ tags: [architecture, index]
 | [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
 | [data-persistence-options](./docs/research/data-persistence-options.md) | 무엇을 어디에 저장할까 → 관계형 DB 하나 · UUIDv7 결정 |
+| [multi-tenancy-options](./docs/research/multi-tenancy-options.md) | 여러 회사의 데이터를 어떻게 나눌까 → 같은 테이블에 고객사 칸 · 두 겹 결정 |
 | [data-persistence-verification](./docs/research/data-persistence-verification.md) | 데이터 저장 블라인드 검증 — 놓친 위반 0, 다섯 설계가 부딪치는 규칙 0 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
@@ -116,5 +118,6 @@ tags: [architecture, index]
 | `MONOREPO` | [[monorepo]] | 사용 중 — MONOREPO-001~011 |
 | `ARCHTEST` | [[architecture-tests]] | 사용 중 — ARCHTEST-001~011 |
 | `PERSIST` | [[data-persistence]] | 사용 중 — PERSIST-001~014 |
+| `TENANT` | [[multi-tenancy]] | 사용 중 — TENANT-001~014 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |
