@@ -12,6 +12,7 @@ tags: [architecture, glossary]
 | 용어 | 뜻 (한 줄) | 원전 | 설계 |
 |---|---|---|---|
 | 강도 | 규칙을 얼마나 꼭 지켜야 하는지 — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY` | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (1997) | [규약](./CONVENTIONS.md) |
+| 고객사 (Tenant) | 서비스를 함께 쓰는 회사 하나. 테넌트라고도 한다 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models) | [[multi-tenancy]] |
 | 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 그리고 내보내는 이벤트 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 기준선 (Baseline) | 검사를 켜는 날 이미 어기고 있던 곳의 목록 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md) 의 baseline | [[architecture-tests]] |
@@ -19,6 +20,7 @@ tags: [architecture, glossary]
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 마이그레이션 (Migration) | DB 의 테이블 모양을 바꾸는 순서를 파일로 남긴 것 | 우리 용어 | [[data-persistence]] |
 | 마이크로서비스 (Microservices) | 업무마다 따로 배포하고 데이터도 따로 갖는 서비스 여러 개로 나눈 구조 | [Fowler 2015](https://martinfowler.com/bliki/MicroservicePremium.html) | [[modular-monolith]] (대안) |
+| 멀티테넌시 (Multi-Tenancy) | 서비스 하나를 여러 고객사가 함께 쓰되 데이터는 서로 보이지 않게 하는 방식 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models) | [[multi-tenancy]] |
 | 모노레포 (Monorepo) | 관계가 정해진 여러 앱과 패키지를 담은 저장소 하나 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] |
 | 모놀리스 (Monolith) | 전체를 하나로 배포하는 서비스. 안이 나뉘어 있는지와는 상관없다 | [Fowler 2015](https://martinfowler.com/bliki/MonolithFirst.html) | [[modular-monolith]] |
 | 모듈 (Module) | 업무 하나를 맡은 최상위 폴더 | [Grzybek 2019](https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer) | [[modular-monolith]] |
@@ -29,6 +31,7 @@ tags: [architecture, glossary]
 | 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 비관적 잠금 (Pessimistic Lock) | 고치기 전에 먼저 잠가 남이 기다리게 하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/pessimisticOfflineLock.html) | [[data-persistence]] |
 | 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| 시끄러운 이웃 (Noisy Neighbor) | 자원을 함께 쓰는 고객사 하나가 다른 고객사를 느리게 하는 문제 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor) | [[multi-tenancy]] |
 | 아키텍처 테스트 (Architecture Test) | 구조 규칙을 어긴 코드를 테스트처럼 자동으로 찾아내는 검사 | [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) | [[architecture-tests]] |
 | 애플리케이션 층 | 코어에서 유스케이스를 조율하고 포트를 가진 층. 도메인을 부르지만 바깥 기술은 모른다 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] |
 | 앱 (Application) | 따로 빌드되어 실행되는 것 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Application Package | [[monorepo]] |
@@ -47,6 +50,7 @@ tags: [architecture, glossary]
 | 패턴 언어 (Pattern Language) | 해법을 상황 → 문제 → 고려할 힘 → 해법 → 결과 순서로 쓰고 서로 잇는 글쓰기 형식 | Christopher Alexander 1977 · [microservices.io](https://microservices.io/patterns/) | [규약](./CONVENTIONS.md) |
 | 포트 (Port) | 코어가 정의하는, 목적이 있는 대화 하나의 인터페이스 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 폴리레포 (Polyrepo) | 앱마다 저장소를 따로 두는 방식. 멀티레포라고도 한다 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] (대안) |
+| 행 수준 보안 (Row Level Security) | DB 가 정해 둔 조건에 맞는 행만 보이고 고칠 수 있게 하는 기능 | [PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | [[multi-tenancy]] |
 | 헥사고날 아키텍처 (Hexagonal Architecture) | 코어를 포트 뒤에 두고 어댑터에서 코어 쪽으로만 의존하게 하는 구조. 포트와 어댑터(Ports and Adapters)라고도 한다 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 확인 방법 | 규칙을 지켰는지 예 / 아니오로 답하는 질문. 규칙과 같은 행에 둔다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | `AGENTS.md` | 에이전트가 프로젝트에서 항상 읽는 지침 파일의 공개 형식 | [agents.md](https://agents.md/) | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
