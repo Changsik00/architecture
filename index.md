@@ -102,6 +102,7 @@ tags: [architecture, index]
 | [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
 | [data-persistence-options](./docs/research/data-persistence-options.md) | 무엇을 어디에 저장할까 → 관계형 DB 하나 · UUIDv7 결정 |
 | [multi-tenancy-options](./docs/research/multi-tenancy-options.md) | 여러 회사의 데이터를 어떻게 나눌까 → 같은 테이블에 고객사 칸 · 두 겹 결정 |
+| [multi-tenancy-verification](./docs/research/multi-tenancy-verification.md) | 고객사 격리 블라인드 검증 — 놓친 위반 0, 여섯 설계가 부딪치는 규칙 0 |
 | [data-persistence-verification](./docs/research/data-persistence-verification.md) | 데이터 저장 블라인드 검증 — 놓친 위반 0, 다섯 설계가 부딪치는 규칙 0 |
 | [monorepo-verification](./docs/research/monorepo-verification.md) | 모노레포 블라인드 검증 — 놓친 위반 0, 세 설계가 부딪치는 규칙 0 |
 
