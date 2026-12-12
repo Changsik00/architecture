@@ -47,6 +47,7 @@ phase-03 에서 넘어온 문제도 여기에 모여 있다 — 모듈을 부르
 |---|---|:---:|---|---|
 | `spec-05-01` | data-persistence | P? | Merged | `specs/spec-05-01-data-persistence/` |
 | `spec-05-02` | multi-tenancy | P? | Merged | `specs/spec-05-02-multi-tenancy/` |
+| `spec-05-03` | transactional-outbox | P? | Active | `specs/spec-05-03-transactional-outbox/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
