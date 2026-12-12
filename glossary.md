@@ -15,7 +15,9 @@ tags: [architecture, glossary]
 | 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 그리고 내보내는 이벤트 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 기준선 (Baseline) | 검사를 켜는 날 이미 어기고 있던 곳의 목록 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md) 의 baseline | [[architecture-tests]] |
+| 낙관적 잠금 (Optimistic Lock) | 잠그지 않고 고치되, 저장할 때 그새 남이 바꿨으면 거절하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html) | [[data-persistence]] |
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 마이그레이션 (Migration) | DB 의 테이블 모양을 바꾸는 순서를 파일로 남긴 것 | 우리 용어 | [[data-persistence]] |
 | 마이크로서비스 (Microservices) | 업무마다 따로 배포하고 데이터도 따로 갖는 서비스 여러 개로 나눈 구조 | [Fowler 2015](https://martinfowler.com/bliki/MicroservicePremium.html) | [[modular-monolith]] (대안) |
 | 모노레포 (Monorepo) | 관계가 정해진 여러 앱과 패키지를 담은 저장소 하나 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] |
 | 모놀리스 (Monolith) | 전체를 하나로 배포하는 서비스. 안이 나뉘어 있는지와는 상관없다 | [Fowler 2015](https://martinfowler.com/bliki/MonolithFirst.html) | [[modular-monolith]] |
@@ -25,6 +27,7 @@ tags: [architecture, glossary]
 | 버티컬 슬라이스 (Vertical Slice) | 층으로 나누지 않고 요청 하나의 앞단부터 뒷단까지를 한 덩어리로 묶는 구조 | [Bogard 2018](https://www.jimmybogard.com/vertical-slice-architecture/) | [[hexagonal-architecture]] (대안) |
 | 변경 시나리오 | 요구나 환경이 바뀌는 상황을 던져, 설계가 의도한 만큼만 바뀌는지 보는 검증 | [ATAM](https://en.wikipedia.org/wiki/Architecture_tradeoff_analysis_method) 을 줄인 것 | [규약](./CONVENTIONS.md) |
 | 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 비관적 잠금 (Pessimistic Lock) | 고치기 전에 먼저 잠가 남이 기다리게 하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/pessimisticOfflineLock.html) | [[data-persistence]] |
 | 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
 | 아키텍처 테스트 (Architecture Test) | 구조 규칙을 어긴 코드를 테스트처럼 자동으로 찾아내는 검사 | [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) | [[architecture-tests]] |
 | 애플리케이션 층 | 코어에서 유스케이스를 조율하고 포트를 가진 층. 도메인을 부르지만 바깥 기술은 모른다 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] |
@@ -33,11 +36,13 @@ tags: [architecture, glossary]
 | 어댑터 (Adapter) | 포트를 특정 바깥 기술의 신호로 바꾸는 구현 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 의존성 역전 (Dependency Inversion) | 상위 정책이 하위 구현에 의존하지 않고, 둘 다 추상(포트)에 의존하게 하는 것 | Robert C. Martin 1996 | [[hexagonal-architecture]] |
 | 정본 | 같은 사실이 여러 곳에 보일 때 맞는 것으로 치는 한 곳 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 조건부 갱신 (Conditional Update) | 조건을 만족할 때만 바꾸는 저장. "남아 있을 때만 하나 줄인다" | 우리 용어 | [[data-persistence]] |
 | 조립 (Composition Root) | 어댑터를 만들어 포트에 꽂는, 코어 바깥의 한 곳 | [Seemann 2011](https://blog.ploeh.dk/2011/07/28/CompositionRoot/) | [[hexagonal-architecture]] |
 | 주도 / 피주도 (Driving / Driven) | 대화를 시작하는 쪽이 바깥이면 주도, 코어면 피주도 (원전의 primary / secondary) | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 코어 (Core) | 바깥 기술을 모르는 안쪽 — 도메인 + 애플리케이션 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) 의 "안쪽" | [[hexagonal-architecture]] |
 | 클린 아키텍처 (Clean Architecture) | 소스 의존은 안쪽으로만 향한다는 규칙으로 헥사고날 · 어니언을 묶은 구조. 원 4개는 예시일 뿐이다 | [Martin 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | [[hexagonal-architecture]] (같은 계열) |
 | 킥오프 시트 | 새 프로젝트에서 반복되는 결정을 순서대로 정해 `AGENTS.md` 를 만드는 문서 | 우리 용어 | [시트](./kickoff/sheet.md) |
+| 트랜잭션 (Transaction) | 여러 저장을 하나로 묶어, 다 되거나 다 안 되게 하는 단위 | [PostgreSQL](https://www.postgresql.org/docs/current/tutorial-transactions.html) | [[data-persistence]] |
 | 패키지 (Package) | 앱들이 함께 쓰는 코드. 혼자 실행되지 않는다 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Library Package | [[monorepo]] |
 | 패턴 언어 (Pattern Language) | 해법을 상황 → 문제 → 고려할 힘 → 해법 → 결과 순서로 쓰고 서로 잇는 글쓰기 형식 | Christopher Alexander 1977 · [microservices.io](https://microservices.io/patterns/) | [규약](./CONVENTIONS.md) |
 | 포트 (Port) | 코어가 정의하는, 목적이 있는 대화 하나의 인터페이스 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
@@ -51,3 +56,4 @@ tags: [architecture, glossary]
 | Diátaxis | 문서를 쓰임새에 따라 나눠 섞지 않는 문서 작성 방식. 설계 하나를 파일 3개로 나눈 근거다 | [diataxis.fr](https://diataxis.fr/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
 | Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [[architecture-tests]] · [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
 | Unit of Work | 업무 트랜잭션 하나에서 바뀐 것을 모아 한 번에 저장하거나 되돌리는 패턴 | [Fowler 2003](https://martinfowler.com/eaaCatalog/unitOfWork.html) | [[hexagonal-architecture]] |
+| UUIDv7 | 앞부분이 만든 시각, 뒷부분이 무작위 값인 표준 식별자. 시간순으로 늘어선다 | [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html) (2024) | [[data-persistence]] |

@@ -141,4 +141,5 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 
 - [[modular-monolith]] — 최상위를 업무 모듈로 나눌 때
 - [[architecture-tests]] — 의존 방향을 도구로 막을 때
+- [[data-persistence]] — 포트 뒤에 둘 저장소와 트랜잭션
 - [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)
