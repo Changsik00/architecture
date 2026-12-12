@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-05** — 데이터 · 런타임 (data-runtime) — 1 spec — 다음: (spec 없음)
+- **phase-05** — 데이터 · 런타임 (data-runtime) — 2 spec — 다음: spec-05-02-multi-tenancy
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
