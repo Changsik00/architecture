@@ -51,8 +51,8 @@
 
 ## Task 5: 위반 설계안 + 정답표 (에이전트 실행 전)
 
-- [ ] `docs/research/<설계>-verification.md` — 위반 설계안 · 정답표 · 지시문
-- [ ] Commit: `docs(spec-05-03): add violating proposal and answer key`
+- [x] `docs/research/transactional-outbox-verification.md` — 위반 설계안 · 정답표 · 지시문
+- [x] Commit: `docs(spec-05-03): add violating proposal and answer key`
 
 ---
 
