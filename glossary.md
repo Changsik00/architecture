@@ -13,7 +13,7 @@ tags: [architecture, glossary]
 |---|---|---|---|
 | 강도 | 규칙을 얼마나 꼭 지켜야 하는지 — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY` | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (1997) | [규약](./CONVENTIONS.md) |
 | 고객사 (Tenant) | 서비스를 함께 쓰는 회사 하나. 테넌트라고도 한다 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models) | [[multi-tenancy]] |
-| 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 그리고 내보내는 이벤트 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
+| 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 내보내는 이벤트, 그리고 받아 주는 나중에 할 일 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 기준선 (Baseline) | 검사를 켜는 날 이미 어기고 있던 곳의 목록 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md) 의 baseline | [[architecture-tests]] |
 | 나중에 할 일 | 응답한 뒤 처리해도 되는 일을 받는 곳 하나에 맡기는 메시지 | 우리 용어 | [[transactional-outbox]] |
