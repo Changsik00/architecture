@@ -62,7 +62,7 @@
 ## 🛑 사용자 검토 필요
 
 > [!IMPORTANT]
-> - [ ] **기본값 결정**: Task 2 뒤에 멈춘다. 비교 문서의 권장안을 보고 사용자가 고른다. 설계를 하나로 할지 둘로 할지도 함께.
+> - [x] **기본값 결정**: Task 2 뒤에 멈춘다. 비교 문서의 권장안을 보고 사용자가 고른다. 설계를 하나로 할지 둘로 할지도 함께.
 
 ## Proposed Changes
 
@@ -94,7 +94,7 @@ decision.md status = accepted · 시트의 ❓ = 6
 
 ## ✅ Definition of Done
 
-- [ ] 문서 대조 · 블라인드 검증 통과
-- [ ] 사용자가 기본값 선택
-- [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
-- [ ] `spec-05-03-transactional-outbox` 브랜치 push 완료
+- [x] 문서 대조 · 블라인드 검증 통과
+- [x] 사용자가 기본값 선택
+- [x] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
+- [x] `spec-05-03-transactional-outbox` 브랜치 push 완료
