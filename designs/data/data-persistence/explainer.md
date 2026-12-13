@@ -109,7 +109,7 @@ UUIDv7 은 앞부분이 시각이고 뒷부분이 무작위 값인 긴 식별자
 
 **새로 생기는 결정**
 - 여러 고객사의 데이터를 어떻게 나눌지 (→ `multi-tenancy`)
-- "대기"로 남은 일을 누가 마무리할지, 저장과 알림을 어떻게 함께 보장할지 (→ `transactional-outbox`, 예정)
+- "대기"로 남은 일을 누가 마무리할지 (→ [[idempotency]]), 저장과 알림을 어떻게 함께 보장할지 (→ [[transactional-outbox]])
 
 ## 대안과 비교
 
@@ -159,4 +159,5 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 - [[hexagonal-architecture]] — 트랜잭션을 여는 곳과 포트
 - [[modular-monolith]] — 테이블의 주인과 모듈 경계
 - [[multi-tenancy]] — 여러 고객사의 데이터를 나눌 때
-- [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)
+- [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때
+- [[idempotency]] — 바깥 호출 뒤 남은 대기를 마무리할 때

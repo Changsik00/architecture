@@ -98,7 +98,7 @@ flowchart LR
 
 **새로 생기는 결정**
 - 경계를 무엇으로 막을지 (→ `architecture-tests`)
-- 저장과 이벤트를 어떻게 함께 보장할지 (→ `transactional-outbox`, 예정)
+- 저장과 이벤트를 어떻게 함께 보장할지 (→ [[transactional-outbox]])
 
 ## 대안과 비교
 
@@ -149,4 +149,4 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 - [[monorepo]] — 저장소와 패키지
 - [[architecture-tests]] — 모듈 경계를 도구로 막을 때
 - [[data-persistence]] — 테이블을 담는 DB 와 트랜잭션
-- [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때 (예정)
+- [[transactional-outbox]] — 저장과 이벤트 발행을 함께 보장할 때
