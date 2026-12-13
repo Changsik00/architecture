@@ -1,13 +1,17 @@
 ---
 type: research
 date: 2026-12-13
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, runtime, events, idempotency]
 ---
 
 # 저장과 알림, 두 번 처리 — 선택지 비교
 
 > spec-05-03. 킥오프 시트 10번(동기 · 비동기, 이벤트, 중복 처리)에 채울 기본값을 고르기 위한 비교다. 앞에서 정한 것: 관계형 DB 하나 · 유스케이스마다 트랜잭션 하나 · 트랜잭션 안에서 바깥 시스템을 부르지 않는다 ([data-persistence](../../designs/data/data-persistence/SKILL.md)), 나중에 알려도 되는 일은 이벤트로 ([modular-monolith](../../designs/structure/modular-monolith/SKILL.md) MODMONO-007), 메시지에 고객사를 넣는다 ([multi-tenancy](../../designs/data/multi-tenancy/SKILL.md) TENANT-011).
+
+## 0. 결정 (2026-12-13)
+
+사용자가 고른 것: **아웃박스 + 주기적으로 읽기 · 잃으면 안 되는 것은 모듈끼리도 아웃박스, 브로커 없이 · 돈과 되돌릴 수 없는 일만 멱등 키 · 설계 둘**. 나머지(③ ⑤ ⑥ ⑦ · 이름)는 권장안대로. 설계 → [transactional-outbox](../../designs/runtime/transactional-outbox/SKILL.md) · [idempotency](../../designs/runtime/idempotency/SKILL.md)
 
 ## 1. 원전이 말하는 것
 

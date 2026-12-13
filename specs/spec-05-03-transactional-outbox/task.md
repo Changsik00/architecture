@@ -27,16 +27,16 @@
 - [x] Commit: `docs(spec-05-03): compare event delivery options`
 
 ### 🛑 결정 게이트
-- [ ] 실행을 멈추고 권장안 제시 → 사용자 선택
+- [x] 실행을 멈추고 권장안 제시 → 사용자 선택
 
 ---
 
 ## Task 3: 설계 작성 — 정하기 · 지시하기
 
-- [ ] 비교 문서에 결정 반영, `references/decision.md`
-- [ ] `SKILL.md` · `references/scenarios.md`
-- [ ] `index.md` 표 · 접두사 등록 (설계가 둘이면 둘 다)
-- [ ] Commit: `docs(spec-05-03): add event delivery decision and rules`
+- [x] 비교 문서에 결정 반영, `references/decision.md`
+- [x] `SKILL.md` · `references/scenarios.md`
+- [x] `index.md` 표 · 접두사 등록 (설계가 둘이면 둘 다)
+- [x] Commit: `docs(spec-05-03): add event delivery decision and rules`
 
 ---
 

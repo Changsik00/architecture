@@ -38,7 +38,7 @@ tags: [architecture, index]
 |---|---|
 | `structure` | 2 — [아래 표](#structure) |
 | `repository` | 2 — [아래 표](#repository) |
-| `runtime` | _(아직 없음)_ |
+| `runtime` | 2 — [아래 표](#runtime) |
 | `frontend` | _(아직 없음)_ |
 | `data` | 2 — [아래 표](#data) |
 | `security` | _(아직 없음)_ |
@@ -60,6 +60,13 @@ tags: [architecture, index]
 |---|---|---|:---:|:---:|---|
 | [[monorepo]] | 공통 | MONOREPO | 🟢 | 🟡 | 한 제품의 앱은 저장소 하나에 둔다. 공통 코드는 두 번째 앱이 쓸 때 패키지로 떼고, API 계약은 정본을 하나만 둔다 |
 | [[architecture-tests]] | 공통 | ARCHTEST | 🟡 | 🟡 | 구조 규칙을 어긴 import 를 첫 커밋부터 CI 에서 막는다. 도구가 못 보는 규칙은 목록으로 남겨 대조한다 |
+
+### runtime
+
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[transactional-outbox]] | 백엔드 | OUTBOX | 🟡 | 🟡 | 잃으면 안 되는 이벤트는 업무 데이터와 같은 트랜잭션에 아웃박스로 적고, 따로 도는 전달기가 보낸다 |
+| [[idempotency]] | 백엔드 | IDEM | 🟡 | 🟡 | 같은 일이 두 번 와도 한 번처럼 — 받는 쪽은 처리 기록, 돈이 움직이는 요청은 멱등 키, 멈춘 대기는 마무리 작업 |
 
 ### data
 
@@ -101,6 +108,7 @@ tags: [architecture, index]
 | [architecture-tests-verification](./docs/research/architecture-tests-verification.md) | 아키텍처 테스트 블라인드 검증 — 놓친 위반 0, 네 설계가 부딪치는 규칙 0 |
 | [phase-03-integration](./docs/research/phase-03-integration.md) | Phase 3 통합 테스트 — 설계 4개와 킥오프 시트를 함께 시험 |
 | [data-persistence-options](./docs/research/data-persistence-options.md) | 무엇을 어디에 저장할까 → 관계형 DB 하나 · UUIDv7 결정 |
+| [transactional-outbox-options](./docs/research/transactional-outbox-options.md) | 저장과 알림, 두 번 처리 → 아웃박스 · 멱등 키, 설계 둘 결정 |
 | [multi-tenancy-options](./docs/research/multi-tenancy-options.md) | 여러 회사의 데이터를 어떻게 나눌까 → 같은 테이블에 고객사 칸 · 두 겹 결정 |
 | [multi-tenancy-verification](./docs/research/multi-tenancy-verification.md) | 고객사 격리 블라인드 검증 — 놓친 위반 0, 여섯 설계가 부딪치는 규칙 0 |
 | [data-persistence-verification](./docs/research/data-persistence-verification.md) | 데이터 저장 블라인드 검증 — 놓친 위반 0, 다섯 설계가 부딪치는 규칙 0 |
@@ -120,5 +128,7 @@ tags: [architecture, index]
 | `ARCHTEST` | [[architecture-tests]] | 사용 중 — ARCHTEST-001~011 |
 | `PERSIST` | [[data-persistence]] | 사용 중 — PERSIST-001~014 |
 | `TENANT` | [[multi-tenancy]] | 사용 중 — TENANT-001~014 |
+| `OUTBOX` | [[transactional-outbox]] | 사용 중 — OUTBOX-001~013 |
+| `IDEM` | [[idempotency]] | 사용 중 — IDEM-001~012 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |
