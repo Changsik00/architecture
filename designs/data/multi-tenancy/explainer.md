@@ -90,7 +90,7 @@ DB 가 거르는 기능이 없으면, 두 고객사로 번갈아 요청해 남�
 
 **새로 생기는 결정**
 - 같은 학원 안에서 누가 무엇을 할 수 있는지 (→ 권한, Phase 6)
-- 이벤트에 고객사를 어떻게 싣는지 (→ `transactional-outbox`, 예정)
+- 이벤트에 고객사를 어떻게 싣는지 (→ [[transactional-outbox]] OUTBOX-007)
 
 ## 대안과 비교
 
@@ -137,4 +137,4 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 
 - [[data-persistence]] — 저장소와 식별자
 - [[hexagonal-architecture]] — 고객사를 정하는 주도 어댑터, 조건을 붙이는 저장소 구현
-- [[transactional-outbox]] — 이벤트에 고객사를 실을 때 (예정)
+- [[transactional-outbox]] — 이벤트에 고객사를 실을 때
