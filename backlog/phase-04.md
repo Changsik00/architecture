@@ -8,7 +8,7 @@
 | 항목 | 값 |
 |---|---|
 | **Phase ID** | `phase-04` |
-| **상태** | In Progress |
+| **상태** | Done 대기 |
 | **시작일** | 2026-12-19 |
 | **목표 종료일** | 미정 (spec 2개 기준) |
 | **소유자** | changsik |
@@ -125,4 +125,11 @@ Phase 5 에서 넘어온 것도 있다:
 
 ## 📊 검증 결과 (phase 완료 시 작성)
 
-<!-- 문서 대조 결과, 성공 기준 측정값 기록 -->
+| 성공 기준 | 결과 | 근거 |
+|---|:---:|---|
+| 1. 점검표 10항목 · `accepted` | PASS | error-handling · input-validation 모두 10/10, `accepted` |
+| 2. 블라인드 검증 놓친 것 0 · 판정 불가 0 | PASS | [error-handling](../docs/research/error-handling-verification.md) · [input-validation](../docs/research/input-validation-verification.md) |
+| 3. 시트 `❓` ≤ 5 | PASS | 5개 |
+| 4. 부딪치는 규칙 0 | PASS | 통합 시나리오 2 — 0쌍 |
+
+통합 테스트: 시나리오 1 · 2 PASS → [phase-04-integration](../docs/research/phase-04-integration.md). phase-FF: Phase 5 넘어온 것 · CHANGELOG 완료.
