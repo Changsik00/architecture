@@ -52,6 +52,7 @@ tags: [architecture, kickoff, example]
 | transactional-outbox | 없음 |
 | idempotency | 없음 |
 | error-handling | 없음 |
+| input-validation | 없음 |
 | modular-monolith | 미채택 — 다루는 업무가 예약 하나뿐이라 모듈을 나누지 않는다 |
 
 ### 설계가 없어 프로젝트가 정하는 것
@@ -61,13 +62,12 @@ tags: [architecture, kickoff, example]
 | 결정 | 상태 |
 |---|---|
 | 인증 · 인가 · 비밀 관리 | docs/adr/0003 · 비밀 관리는 미정 |
-| 입력 검증 | 미정 |
 | 테스트 모양 | docs/adr/0004 |
 | 관측성 (로그 · 트레이스 · 메트릭) | 미정 |
 | 프론트엔드 구조 | 미정 |
 ```
 
-읽는 법: 에이전트는 예약 기능을 만들 때 `hexagonal-architecture` 를 꺼내 쓰고, 회의실 목록 화면에는 쓰지 않는다. 캘린더 등록과 이메일은 응답한 뒤에 처리할 일이라고 설명에 있으니, 묻지 않고 `transactional-outbox` · `idempotency` 를 채택했다. 캘린더가 멈춰도 예약은 되도록, `error-handling` 의 의존 표에서 캘린더를 "없어도 됨"으로 적는다. 입력 검증은 설계가 없으므로 **그때 묻는다**.
+읽는 법: 에이전트는 예약 기능을 만들 때 `hexagonal-architecture` 를 꺼내 쓰고, 회의실 목록 화면에는 쓰지 않는다. 캘린더 등록과 이메일은 응답한 뒤에 처리할 일이라고 설명에 있으니, 묻지 않고 `transactional-outbox` · `idempotency` 를 채택했다. 캘린더가 멈춰도 예약은 되도록, `error-handling` 의 의존 표에서 캘린더를 "없어도 됨"으로 적는다. 입력 검증은 시트의 기본값대로 `input-validation` 을 채택해, 예약 요청의 모양은 경계가, 겹침 금지는 도메인과 DB 제약이 막는다.
 
 ## 4. 설계를 넣는다
 

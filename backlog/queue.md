@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-04** — 횡단 정책 — 에러 처리 · 입력 검증 (cross-cutting) — 1 spec — 다음: (spec 없음)
+- **phase-04** — 횡단 정책 — 에러 처리 · 입력 검증 (cross-cutting) — 2 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기

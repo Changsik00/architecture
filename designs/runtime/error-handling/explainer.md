@@ -97,7 +97,7 @@ flowchart LR
 - 에러 코드를 계약으로 관리해야 한다.
 
 **새로 생기는 결정**
-- 입력을 어디서 막나 (→ `input-validation`)
+- 입력을 어디서 막나 (→ [[input-validation]])
 - 인증 · 권한 실패의 판단 (→ Phase 6)
 - 추적 ID 를 만드는 법과 로그 도구 (→ Phase 7)
 
@@ -151,3 +151,4 @@ _아직 없음 — 직접 읽으며 채운다. 이 절이 채워지기 전까지
 - [[transactional-outbox]] — 없어도 되는 의존은 나중에, 끝내 실패한 메시지
 - [[multi-tenancy]] — 남의 것은 없는 것과 같은 답
 - [[modular-monolith]] — 에러 코드의 주인, 공용 폴더에 모으지 않기
+- [[input-validation]] — 입력을 어느 겹에서 막나
