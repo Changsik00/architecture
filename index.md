@@ -16,7 +16,7 @@ tags: [architecture, index]
 
 새 프로젝트를 시작할 때 → [결정 시트](./kickoff/sheet.md) · [채운 예](./kickoff/example.md)
 
-백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 7개(저장소 구조와 의존 강제 · 에러 처리 · 서비스 나누기 · 레이어 구조 · 데이터 저장 · 고객사별 격리 · 비동기와 중복 처리)다.
+백엔드만 · 프론트만 만들 때도 쓸 수 있다. 결정 12개 중 설계가 있는 것은 7개(저장소 구조와 의존 강제 · 에러 처리와 입력 검증 · 서비스 나누기 · 레이어 구조 · 데이터 저장 · 고객사별 격리 · 비동기와 중복 처리)다.
 
 ## 📖 용어집
 
@@ -38,7 +38,7 @@ tags: [architecture, index]
 |---|---|
 | `structure` | 2 — [아래 표](#structure) |
 | `repository` | 2 — [아래 표](#repository) |
-| `runtime` | 3 — [아래 표](#runtime) |
+| `runtime` | 4 — [아래 표](#runtime) |
 | `frontend` | _(아직 없음)_ |
 | `data` | 2 — [아래 표](#data) |
 | `security` | _(아직 없음)_ |
@@ -68,6 +68,7 @@ tags: [architecture, index]
 | [[transactional-outbox]] | 백엔드 | OUTBOX | 🟡 | 🟡 | 잃으면 안 되는 이벤트는 업무 데이터와 같은 트랜잭션에 아웃박스로 적고, 따로 도는 전달기가 보낸다 |
 | [[idempotency]] | 백엔드 | IDEM | 🟡 | 🟡 | 같은 일이 두 번 와도 한 번처럼 — 받는 쪽은 처리 기록, 돈이 움직이는 요청은 멱등 키, 멈춘 대기는 마무리 작업 |
 | [[error-handling]] | 백엔드 | ERR | 🟢 | 🟡 | 실패는 클라이언트가 할 일로 나누고, 한 곳에서 RFC 9457 한 모양으로. 안쪽 사정은 숨기고, 없어도 되는 의존은 끊고 계속 |
+| [[input-validation]] | 백엔드 | INPUT | 🟢 | 🟡 | 경계는 모양, 도메인은 업무 불변식, DB 는 마지막. 검사한 값은 코어 타입으로, 계약을 먼저, 모르는 칸은 거절 |
 
 ### data
 
@@ -132,5 +133,6 @@ tags: [architecture, index]
 | `OUTBOX` | [[transactional-outbox]] | 사용 중 — OUTBOX-001~013 |
 | `IDEM` | [[idempotency]] | 사용 중 — IDEM-001~012 |
 | `ERR` | [[error-handling]] | 사용 중 — ERR-001~013 |
+| `INPUT` | [[input-validation]] | 사용 중 — INPUT-001~011 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

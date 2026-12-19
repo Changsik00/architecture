@@ -1,13 +1,17 @@
 ---
 type: research
 date: 2026-12-19
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, runtime, validation]
 ---
 
 # 들어오는 것을 어디서 막나 — 선택지 비교
 
 > spec-04-02. 킥오프 시트 3번(에러 처리 · 입력 검증)의 입력 검증 쪽에 채울 기본값을 고르기 위한 비교다. 앞에서 정한 것: HTTP 스키마는 주도 어댑터에, 엔티티와 따로 ([hexagonal-architecture](../../designs/structure/hexagonal-architecture/SKILL.md) HEX-010), 주도 어댑터는 피주도 포트를 부르지 않는다(HEX-006), 업무 규칙은 DB 제약이 마지막에 막는다 ([data-persistence](../../designs/data/data-persistence/SKILL.md) PERSIST-007), API 계약의 정본은 한 곳 ([monorepo](../../designs/repository/monorepo/SKILL.md) MONOREPO-008), 입력 잘못은 칸마다 목록으로 한 번에 · 업무 규칙 거절은 따로 ([error-handling](../../designs/runtime/error-handling/SKILL.md) ERR-001 · 005), 메시지 형식은 정본이 있고 버전이 있다 ([transactional-outbox](../../designs/runtime/transactional-outbox/SKILL.md) OUTBOX-009).
+
+## 0. 결정 (2026-12-19)
+
+사용자가 고른 것: **세 겹(경계 · 도메인 · DB) · 코어 타입으로 바꿔 넘기기 · 계약 먼저 · 받는 요청은 모르는 칸 거절, 읽는 쪽은 무시**. 나머지(크기 상한 · ⑤ · ⑥ · 이름)는 권장안대로. 설계 → [input-validation](../../designs/runtime/input-validation/SKILL.md)
 
 ## 1. 원전이 말하는 것
 
