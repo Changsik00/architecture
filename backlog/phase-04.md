@@ -47,6 +47,7 @@ Phase 5 에서 넘어온 것도 있다:
 > sdd 가 아래 마커 사이를 자동 갱신하므로 마커는 그대로 두세요.
 
 <!-- sdd:specs:start -->
+| `spec-04-01` | error-handling | P? | Active | `specs/spec-04-01-error-handling/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
