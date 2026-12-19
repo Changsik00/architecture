@@ -11,13 +11,16 @@ tags: [architecture, glossary]
 
 | 용어 | 뜻 (한 줄) | 원전 | 설계 |
 |---|---|---|---|
+| 값 객체 (Value Object) | 금액 · 이메일 · 기간처럼 값으로 같은지 가리고, 만들 때 스스로 지키는 작은 타입 | [Fowler 2016](https://martinfowler.com/bliki/ValueObject.html) | [[input-validation]] |
 | 강도 | 규칙을 얼마나 꼭 지켜야 하는지 — `MUST` · `MUST NOT` · `SHOULD` · `SHOULD NOT` · `MAY` | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (1997) | [규약](./CONVENTIONS.md) |
 | 결과 모름 | 바깥 시스템을 불렀는데 답이 없어 됐는지 모르는 상태. 실패가 아니다 | [Stripe](https://docs.stripe.com/error-handling) | [[idempotency]] · [[error-handling]] |
+| 계약 먼저 (Design-first) | API 계약을 구현보다 먼저 써서 정본으로 두고, 구현이 그것을 따르게 하는 방식 | [OpenAPI Initiative](https://learn.openapis.org/best-practices.html) | [[input-validation]] |
 | 고객사 (Tenant) | 서비스를 함께 쓰는 회사 하나. 테넌트라고도 한다 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models) | [[multi-tenancy]] |
 | 고장 | 예상 밖의 실패. DB 끊김 · 프로그램 버그처럼 다시 해도 소용없을 수 있다 | [Wlaschin](https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/) 의 panic | [[error-handling]] |
 | 공개 진입점 | 다른 모듈이 불러도 되는 함수와 그 입출력 타입, 내보내는 이벤트, 그리고 받아 주는 나중에 할 일 | [Spring Modulith](https://docs.spring.io/spring-modulith/reference/fundamentals.html) 의 API | [[modular-monolith]] |
 | 규칙 ID | 규칙 하나를 가리키는 바뀌지 않는 이름 (`HEX-001`). 순서나 중요도를 뜻하지 않는다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 기준선 (Baseline) | 검사를 켜는 날 이미 어기고 있던 곳의 목록 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser/blob/main/doc/cli.md) 의 baseline | [[architecture-tests]] |
+| 끼워 넣기 (Mass Assignment) | 요청을 객체에 바로 묶을 때, 클라이언트가 바꾸면 안 되는 칸을 함께 보내 바꾸는 일 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) | [[input-validation]] |
 | 나중에 할 일 | 응답한 뒤 처리해도 되는 일을 받는 곳 하나에 맡기는 메시지 | 우리 용어 | [[transactional-outbox]] |
 | 낙관적 잠금 (Optimistic Lock) | 잠그지 않고 고치되, 저장할 때 그새 남이 바꿨으면 거절하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html) | [[data-persistence]] |
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
@@ -46,6 +49,7 @@ tags: [architecture, glossary]
 | 앱 (Application) | 따로 빌드되어 실행되는 것 | [Turborepo](https://turborepo.dev/docs/core-concepts/package-types) 의 Application Package | [[monorepo]] |
 | 어니언 아키텍처 (Onion Architecture) | 도메인 모델을 중심에 두고 바깥 층이 안쪽 층에만 의존하는 구조. 헥사고날과 같은 계열 | [Palermo 2008](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) | [[hexagonal-architecture]] (같은 계열) |
 | 어댑터 (Adapter) | 포트를 특정 바깥 기술의 신호로 바꾸는 구현 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 업무 불변식 | 다른 값이나 지금 상태를 봐야 아는, 늘 지켜야 하는 업무 규칙. 시작 < 끝 · 정원 | 우리 용어 | [[input-validation]] |
 | 업무 실패 | 업무 규칙이 거절한 실패. 잔액 부족 · 시간 겹침처럼 예상한 일이다 | [Wlaschin](https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/) 의 domain error | [[error-handling]] |
 | 에러 코드 (Error Code) | 에러 응답에 싣는, 기계가 가르는 구체 사유. 사람이 읽는 문장과 따로 둔다 | [Google AIP-193](https://google.aip.dev/193) 의 reason | [[error-handling]] |
 | 의존성 역전 (Dependency Inversion) | 상위 정책이 하위 구현에 의존하지 않고, 둘 다 추상(포트)에 의존하게 하는 것 | Robert C. Martin 1996 | [[hexagonal-architecture]] |
@@ -65,6 +69,7 @@ tags: [architecture, glossary]
 | 폴리레포 (Polyrepo) | 앱마다 저장소를 따로 두는 방식. 멀티레포라고도 한다 | [monorepo.tools](https://monorepo.tools/) | [[monorepo]] (대안) |
 | 한 번 이상 전달 (At-least-once Delivery) | 메시지를 잃지 않는 대신 같은 메시지가 두 번 이상 갈 수 있는 전달 방식 | [microservices.io](https://microservices.io/patterns/communication-style/idempotent-consumer.html) | [[transactional-outbox]] |
 | 행 수준 보안 (Row Level Security) | DB 가 정해 둔 조건에 맞는 행만 보이고 고칠 수 있게 하는 기능 | [PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | [[multi-tenancy]] |
+| 허용 목록 (Allowlist) | 받아도 되는 것만 적고 나머지는 모두 거절하는 방식. 막을 것을 적는 차단 목록의 반대 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) | [[input-validation]] |
 | 헥사고날 아키텍처 (Hexagonal Architecture) | 코어를 포트 뒤에 두고 어댑터에서 코어 쪽으로만 의존하게 하는 구조. 포트와 어댑터(Ports and Adapters)라고도 한다 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
 | 확인 방법 | 규칙을 지켰는지 예 / 아니오로 답하는 질문. 규칙과 같은 행에 둔다 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 회로 차단기 (Circuit Breaker) | 바깥 호출의 실패가 쌓이면 잠시 부르지 않고 바로 실패시키는 장치 | [Fowler 2014](https://martinfowler.com/bliki/CircuitBreaker.html) | [[error-handling]] |
