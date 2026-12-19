@@ -48,7 +48,7 @@ Phase 5 에서 넘어온 것도 있다:
 
 <!-- sdd:specs:start -->
 | `spec-04-01` | error-handling | P? | Merged | `specs/spec-04-01-error-handling/` |
-| `spec-04-02` | input-validation | P? | Active | `specs/spec-04-02-input-validation/` |
+| `spec-04-02` | input-validation | P? | Merged | `specs/spec-04-02-input-validation/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
