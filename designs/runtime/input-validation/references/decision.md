@@ -15,7 +15,7 @@ tags: [architecture, decision, runtime]
 
 ## 결정
 
-입력은 **세 겹**에서 막는다 — 경계는 계약에 적을 수 있는 모양을, 도메인은 업무 불변식을, DB 제약은 마지막을. 경계는 검사한 결과를 **코어의 타입으로 바꿔** 넘긴다. API **계약을 먼저** 써서 정본으로 두고 서버의 모양 검사는 계약에서 나온다. 받는 요청의 **모르는 칸은 거절**하고, 읽는 쪽은 아는 칸만 읽는다.
+입력은 **세 겹**에서 막는다 — 경계는 계약에 적을 수 있는 모양을, 도메인은 업무 불변식을, DB 제약은 마지막을. 경계는 검사한 결과를 **코어의 타입으로 바꿔** 넘긴다. API **계약을 먼저** 써서 정본으로 두고 서버의 모양 검사는 계약에서 나온다. 우리가 계약을 정한 요청의 **모르는 칸은 거절**하고, 보낸 쪽이 형식을 정한 것(응답 · 메시지 · 웹훅)은 아는 칸만 읽는다.
 
 ## 선택지 비교
 
@@ -31,7 +31,8 @@ tags: [architecture, decision, runtime]
 |---|---|---|
 | 넘기는 법 | 코어 타입으로 바꿔 넘기기 ([King](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/)) | 검사만 하고 원시 값 |
 | 계약 | 계약 먼저 — 계약 파일이 정본, 검사는 계약에서 ([OpenAPI Initiative](https://learn.openapis.org/best-practices.html)) | 코드에서 계약 생성 · 따로 쓰기 |
-| 모르는 칸 | 받는 요청은 거절, 읽는 쪽은 무시 ([Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) · [Tolerant Reader](https://martinfowler.com/bliki/TolerantReader.html)) | 요청도 무시 |
+| 모르는 칸 | 우리가 계약을 정한 요청은 거절, 보낸 쪽이 정한 것(응답 · 메시지 · 웹훅)은 무시 — 웹훅은 검증 뒤 사용자 결정 ([Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) · [Tolerant Reader](https://martinfowler.com/bliki/TolerantReader.html)) | 요청도 무시 |
+| 바깥 응답이 어긋남 | 고장, 바깥에서 일이 일어났을 수 있으면 결과 모름 (ERR-012) — 검증 뒤 사용자 결정 | 늘 고장 |
 | 크기 | 상한을 계약에, 본문은 파싱 전에 ([OWASP API4](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)) | 상한 없음 |
 
 내가 겪은 것 — rag-ingestion 에서 입력 검증을 응답 형식 · 에러 코드와 함께 뒤늦게(053 → 058) 고쳤다. 컨트롤러와 서비스에 같은 검사가 흩어져 있었다.

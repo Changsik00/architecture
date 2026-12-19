@@ -11,7 +11,7 @@ tags: [architecture, research, runtime, validation]
 
 ## 0. 결정 (2026-12-19)
 
-사용자가 고른 것: **세 겹(경계 · 도메인 · DB) · 코어 타입으로 바꿔 넘기기 · 계약 먼저 · 받는 요청은 모르는 칸 거절, 읽는 쪽은 무시**. 나머지(크기 상한 · ⑤ · ⑥ · 이름)는 권장안대로. 설계 → [input-validation](../../designs/runtime/input-validation/SKILL.md)
+사용자가 고른 것: **세 겹(경계 · 도메인 · DB) · 코어 타입으로 바꿔 넘기기 · 계약 먼저 · 받는 요청은 모르는 칸 거절, 읽는 쪽은 무시**. 나머지(크기 상한 · ⑤ · ⑥ · 이름)는 권장안대로. 검증 뒤 사용자 결정 둘: 웹훅은 보낸 쪽이 형식을 정하니 읽는 쪽처럼 모르는 칸을 무시한다 · 바깥 응답이 어긋나도 바깥에서 일이 일어났을 수 있으면 결과 모름(ERR-012). 설계 → [input-validation](../../designs/runtime/input-validation/SKILL.md)
 
 ## 1. 원전이 말하는 것
 
