@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-05** — 데이터 · 런타임 (data-runtime) — 3 spec — 다음: (spec 없음)
+- **phase-04** — 횡단 정책 — 에러 처리 · 입력 검증 (cross-cutting) — 2 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
@@ -53,6 +53,7 @@
 - **phase-02** — 형식 시범 + 킥오프 골격 (format-pilot) — completed 2026-12-11
 - **phase-03** — 구조 · 저장소 (structure-repository) — completed 2026-12-11
 - [x] spec-x-kickoff-usage (완료)
+- **phase-05** — 데이터 · 런타임 (data-runtime) — completed 2026-12-13
 <!-- sdd:done:end -->
 
 ---
