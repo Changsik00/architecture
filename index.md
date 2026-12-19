@@ -38,7 +38,7 @@ tags: [architecture, index]
 |---|---|
 | `structure` | 2 — [아래 표](#structure) |
 | `repository` | 2 — [아래 표](#repository) |
-| `runtime` | 2 — [아래 표](#runtime) |
+| `runtime` | 3 — [아래 표](#runtime) |
 | `frontend` | _(아직 없음)_ |
 | `data` | 2 — [아래 표](#data) |
 | `security` | _(아직 없음)_ |
@@ -67,6 +67,7 @@ tags: [architecture, index]
 |---|---|---|:---:|:---:|---|
 | [[transactional-outbox]] | 백엔드 | OUTBOX | 🟡 | 🟡 | 잃으면 안 되는 이벤트는 업무 데이터와 같은 트랜잭션에 아웃박스로 적고, 따로 도는 전달기가 보낸다 |
 | [[idempotency]] | 백엔드 | IDEM | 🟡 | 🟡 | 같은 일이 두 번 와도 한 번처럼 — 받는 쪽은 처리 기록, 돈이 움직이는 요청은 멱등 키, 멈춘 대기는 마무리 작업 |
+| [[error-handling]] | 백엔드 | ERR | 🟢 | 🟡 | 실패는 클라이언트가 할 일로 나누고, 한 곳에서 RFC 9457 한 모양으로. 안쪽 사정은 숨기고, 없어도 되는 의존은 끊고 계속 |
 
 ### data
 
@@ -130,5 +131,6 @@ tags: [architecture, index]
 | `TENANT` | [[multi-tenancy]] | 사용 중 — TENANT-001~014 |
 | `OUTBOX` | [[transactional-outbox]] | 사용 중 — OUTBOX-001~013 |
 | `IDEM` | [[idempotency]] | 사용 중 — IDEM-001~012 |
+| `ERR` | [[error-handling]] | 사용 중 — ERR-001~013 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

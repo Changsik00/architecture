@@ -1,13 +1,17 @@
 ---
 type: research
 date: 2026-12-19
-status: 결정 대기
+status: 결정됨
 tags: [architecture, research, runtime, errors]
 ---
 
 # 실패를 어떻게 나누고 알리나 — 선택지 비교
 
 > spec-04-01. 킥오프 시트 3번(에러 처리 · 입력 검증)의 에러 쪽에 채울 기본값을 고르기 위한 비교다. 앞에서 정한 것: 주도 어댑터가 바깥 형식으로 바꾼다 ([hexagonal-architecture](../../designs/structure/hexagonal-architecture/SKILL.md) HEX-010), 남의 데이터는 없는 것과 같은 답 ([multi-tenancy](../../designs/data/multi-tenancy/SKILL.md) TENANT-012), 시간 초과는 결과 모름 · 처리 중이면 처리 중이라고 답한다 ([idempotency](../../designs/runtime/idempotency/SKILL.md) IDEM-004 · 007), 끝내 실패한 메시지는 실패함과 알림 ([transactional-outbox](../../designs/runtime/transactional-outbox/SKILL.md) OUTBOX-011).
+
+## 0. 결정 (2026-12-19)
+
+사용자가 고른 것: **클라이언트가 할 일로 나누기 · 업무 실패만 이름 붙이고 고장은 위로 · RFC 9457 + `code` 칸 · 의존 표 + 없어도 되는 것은 끊고 계속**. 나머지(④ ⑤ ⑦ · 이름)는 권장안대로. 설계 → [error-handling](../../designs/runtime/error-handling/SKILL.md)
 
 ## 1. 원전이 말하는 것
 
