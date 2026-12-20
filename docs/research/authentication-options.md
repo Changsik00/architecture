@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-20
-status: 비교 중
+status: 결정됨
 tags: [architecture, research, security, authentication]
 ---
 
@@ -9,9 +9,9 @@ tags: [architecture, research, security, authentication]
 
 > spec-06-01. 킥오프 시트 1번(인증 · 인가 · 비밀 관리)의 인증 쪽에 채울 기본값을 고르기 위한 비교다. 앞에서 정한 것: 요청을 받는 것은 주도 어댑터, 코어는 기술을 모른다 ([hexagonal-architecture](../../designs/structure/hexagonal-architecture/SKILL.md) HEX-003 · 006), 고객사는 서버가 확인한 로그인 정보에서 · 웹훅은 서명을 확인한 뒤 가리키는 데이터에서 ([multi-tenancy](../../designs/data/multi-tenancy/SKILL.md) TENANT-002), 아는 것만으로 권한이 되는 값은 식별자와 따로 ([data-persistence](../../designs/data/data-persistence/SKILL.md) PERSIST-004), 인증 실패 · 너무 많음은 실패 종류이고 판단은 인증 설계가 한다 ([error-handling](../../designs/runtime/error-handling/SKILL.md)), "누구"는 요청 본문이 아니라 인증에서 온다 ([input-validation](../../designs/runtime/input-validation/SKILL.md)), 웹훅의 같은 이벤트는 받는 쪽이 거른다 ([idempotency](../../designs/runtime/idempotency/SKILL.md) IDEM-001).
 
-## 0. 결정
+## 0. 결정 (2026-12-20)
 
-(사용자 선택 뒤 기록)
+사용자가 고른 것: **바깥 로그인 서비스(OIDC) · 우리 서버 세션 · 기계는 보낸 쪽마다 정한 방법 · 다중 요소는 권한이 큰 사람만 필수**. 나머지(③ 두는 곳 · ④ 끊기 · ⑥ 시도 제한 · ⑦ 확인 자리 · ⑧ 이름)는 권장안대로. 설계 → [authentication](../../designs/security/authentication/SKILL.md)
 
 ## 1. 원전이 말하는 것
 
