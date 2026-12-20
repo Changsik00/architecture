@@ -85,6 +85,6 @@ SKILL 템플릿 · 가이드 점검표(10 → 11항목).
 
 ## ✅ Definition of Done
 
-- [ ] 검증 1~4 통과
+- [x] 검증 1~4 통과
 - [ ] `walkthrough.md` 와 `pr_description.md` 작성 및 ship commit
 - [ ] `spec-x-testing-method` 브랜치 push · PR (base `main`)

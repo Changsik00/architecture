@@ -29,6 +29,6 @@
 - [x] Commit: `docs(spec-x-testing-method): verify and fix testing method`
 
 ## Task 7: Ship (필수)
-- [ ] walkthrough.md · pr_description.md 작성
-- [ ] Commit: `docs(spec-x-testing-method): ship walkthrough and pr description`
+- [x] walkthrough.md · pr_description.md 작성
+- [x] Commit: `docs(spec-x-testing-method): ship walkthrough and pr description`
 - [ ] push · PR 생성 (base `main`)
