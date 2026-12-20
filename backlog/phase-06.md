@@ -50,6 +50,7 @@ Phase 4 에서 넘어온 것: 웹훅 서명, 인가, "이미 있는 칸에 새 �
 <!-- sdd:specs:start -->
 | ID | 슬러그 | 우선순위 | 상태 | 디렉토리 |
 |---|---|:---:|---|---|
+| `spec-06-01` | authentication | P? | Active | `specs/spec-06-01-authentication/` |
 <!-- sdd:specs:end -->
 
 > 상태 허용값: `Backlog` / `In Progress` / `Merged`
