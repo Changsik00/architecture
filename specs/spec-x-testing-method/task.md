@@ -24,9 +24,9 @@
 - [x] Commit: `docs(spec-x-testing-method): add testing method to data and runtime designs`
 
 ## Task 6: 검증 + 보정
-- [ ] 따르기(C) · 판정(J) · 부딪힘 · 점검표
-- [ ] 결과 · 보정을 검증 문서에 기록, `CHANGELOG.md`
-- [ ] Commit: `docs(spec-x-testing-method): verify and fix testing method`
+- [x] 따르기(C) · 판정(J) · 부딪힘 · 점검표
+- [x] 결과 · 보정을 검증 문서에 기록, `CHANGELOG.md`
+- [x] Commit: `docs(spec-x-testing-method): verify and fix testing method`
 
 ## Task 7: Ship (필수)
 - [ ] walkthrough.md · pr_description.md 작성
