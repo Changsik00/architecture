@@ -16,8 +16,8 @@
 - [x] Commit: `docs(spec-x-testing-method): add testing section to conventions`
 
 ## Task 4: 구조 · 저장소 설계
-- [ ] `hexagonal-architecture` · `modular-monolith` · `architecture-tests` · `monorepo`
-- [ ] Commit: `docs(spec-x-testing-method): add testing method to structure and repository designs`
+- [x] `hexagonal-architecture` · `modular-monolith` · `architecture-tests` · `monorepo`
+- [x] Commit: `docs(spec-x-testing-method): add testing method to structure and repository designs`
 
 ## Task 5: 데이터 · 런타임 설계
 - [ ] `data-persistence` · `multi-tenancy` · `transactional-outbox` · `idempotency` · `error-handling`
