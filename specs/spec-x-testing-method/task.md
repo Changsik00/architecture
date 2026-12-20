@@ -12,8 +12,8 @@
 - [x] Commit: `docs(spec-x-testing-method): add verification answer key`
 
 ## Task 3: 규약
-- [ ] `CONVENTIONS.md` SKILL 템플릿 · 가이드 점검표 11항목
-- [ ] Commit: `docs(spec-x-testing-method): add testing section to conventions`
+- [x] `CONVENTIONS.md` SKILL 템플릿 · 가이드 점검표 11항목
+- [x] Commit: `docs(spec-x-testing-method): add testing section to conventions`
 
 ## Task 4: 구조 · 저장소 설계
 - [ ] `hexagonal-architecture` · `modular-monolith` · `architecture-tests` · `monorepo`
