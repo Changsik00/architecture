@@ -8,8 +8,8 @@
 - [x] Commit: `docs(spec-x-testing-method): add spec plan`
 
 ## Task 2: 정답지
-- [ ] `docs/research/testing-method-verification.md` — 시나리오 S1~S3 · 정답 항목 (이후 고치지 않음)
-- [ ] Commit: `docs(spec-x-testing-method): add verification answer key`
+- [x] `docs/research/testing-method-verification.md` — 시나리오 S1~S3 · 정답 항목 (이후 고치지 않음)
+- [x] Commit: `docs(spec-x-testing-method): add verification answer key`
 
 ## Task 3: 규약
 - [ ] `CONVENTIONS.md` SKILL 템플릿 · 가이드 점검표 11항목
