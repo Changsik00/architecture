@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-06** — 보안 — 인증 · 인가 · 비밀 관리 (security) — 1 spec — 다음: spec-06-01-authentication
+- **phase-06** — 보안 — 인증 · 인가 · 비밀 관리 (security) — 1 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
