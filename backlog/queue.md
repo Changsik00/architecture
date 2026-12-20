@@ -8,14 +8,13 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-(active phase 없음. `bin/sdd phase new <slug>` 로 시작)
+- **phase-06** — security — 0/0 spec — (다음: 첫 spec 생성 대기)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
 
 <!-- sdd:specx:start -->
 없음
-- [ ] spec-x-testing-method — testing-method
 <!-- sdd:specx:end -->
 
 ## 🧊 Icebox
@@ -56,6 +55,7 @@
 - [x] spec-x-kickoff-usage (완료)
 - **phase-05** — 데이터 · 런타임 (data-runtime) — completed 2026-12-13
 - **phase-04** — 횡단 정책 — 에러 처리 · 입력 검증 (cross-cutting) — completed 2026-12-19
+- [x] spec-x-testing-method (완료)
 <!-- sdd:done:end -->
 
 ---
