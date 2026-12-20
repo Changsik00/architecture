@@ -98,7 +98,7 @@ flowchart LR
 
 **새로 생기는 결정**
 - 입력을 어디서 막나 (→ [[input-validation]])
-- 인증 · 권한 실패의 판단 (→ Phase 6)
+- 인증 · 권한 실패의 판단 (→ `authentication` · 인가는 Phase 6)
 - 추적 ID 를 만드는 법과 로그 도구 (→ Phase 7)
 
 ## 대안과 비교

@@ -23,7 +23,9 @@ tags: [architecture, glossary]
 | 끼워 넣기 (Mass Assignment) | 요청을 객체에 바로 묶을 때, 클라이언트가 바꾸면 안 되는 칸을 함께 보내 바꾸는 일 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) | [[input-validation]] |
 | 나중에 할 일 | 응답한 뒤 처리해도 되는 일을 받는 곳 하나에 맡기는 메시지 | 우리 용어 | [[transactional-outbox]] |
 | 낙관적 잠금 (Optimistic Lock) | 잠그지 않고 고치되, 저장할 때 그새 남이 바꿨으면 거절하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html) | [[data-persistence]] |
+| 다중 요소 인증 (MFA) | 비밀번호 같은 아는 것에 더해 기기 · 생체처럼 다른 종류의 증명을 함께 요구하는 로그인 | [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) | [[authentication]] |
 | 대조 | 설계안을 규칙 표와 시나리오에 하나씩 맞춰 보고 예 / 아니오로 판정하는 일 | 우리 용어 | [규약](./CONVENTIONS.md) |
+| 로그인 서비스 (Identity Provider) | OIDC 같은 표준으로 사람의 로그인을 맡아 주는 바깥 서비스 | [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) 의 OpenID Provider | [[authentication]] |
 | 마무리 작업 | 기한이 지난 대기를 찾아 결과를 확인하고 확정하거나 되돌리는 정해진 작업 | 우리 용어 | [[idempotency]] |
 | 마이그레이션 (Migration) | DB 의 테이블 모양을 바꾸는 순서를 파일로 남긴 것 | 우리 용어 | [[data-persistence]] |
 | 마이크로서비스 (Microservices) | 업무마다 따로 배포하고 데이터도 따로 갖는 서비스 여러 개로 나눈 구조 | [Fowler 2015](https://martinfowler.com/bliki/MicroservicePremium.html) | [[modular-monolith]] (대안) |
@@ -41,6 +43,7 @@ tags: [architecture, glossary]
 | 블라인드 검증 | 정답표를 먼저 커밋하고, 그것을 모르는 에이전트에게 설계를 써 보게 하는 검증 | 우리 용어 | [규약](./CONVENTIONS.md) |
 | 비관적 잠금 (Pessimistic Lock) | 고치기 전에 먼저 잠가 남이 기다리게 하는 방법 | [Fowler 2003](https://martinfowler.com/eaaCatalog/pessimisticOfflineLock.html) | [[data-persistence]] |
 | 선언 목록형 | 프로젝트 `AGENTS.md` 에 규칙을 복사하지 않고 어느 설계를 쓰는지만 적는 방식 | 우리 용어 | [ADR-003](./docs/decisions/ADR-003-agent-facing-format.md) |
+| 세션 (Session) | 로그인한 뒤 서버가 들고 있는 상태. 클라이언트는 그것을 가리키는 뜻 없는 ID 만 갖는다 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) | [[authentication]] |
 | 시끄러운 이웃 (Noisy Neighbor) | 자원을 함께 쓰는 고객사 하나가 다른 고객사를 느리게 하는 문제 | [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor) | [[multi-tenancy]] |
 | 실패함 (Dead Letter Queue) | 정한 만큼 실패한 메시지를 버리지 않고 모아 두는 곳 | 우리 용어 | [[transactional-outbox]] |
 | 아웃박스 (Transactional Outbox) | 보낼 이벤트와 나중에 할 일을 업무 데이터와 같은 트랜잭션에 적어 두는 표. 따로 도는 전달기가 읽어 보낸다 | [microservices.io](https://microservices.io/patterns/data/transactional-outbox.html) | [[transactional-outbox]] |
@@ -58,6 +61,7 @@ tags: [architecture, glossary]
 | 조건부 갱신 (Conditional Update) | 조건을 만족할 때만 바꾸는 저장. "남아 있을 때만 하나 줄인다" | 우리 용어 | [[data-persistence]] |
 | 조립 (Composition Root) | 어댑터를 만들어 포트에 꽂는, 코어 바깥의 한 곳 | [Seemann 2011](https://blog.ploeh.dk/2011/07/28/CompositionRoot/) | [[hexagonal-architecture]] |
 | 주도 / 피주도 (Driving / Driven) | 대화를 시작하는 쪽이 바깥이면 주도, 코어면 피주도 (원전의 primary / secondary) | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) | [[hexagonal-architecture]] |
+| 주체 (Principal) | 인증으로 확인된 "누구" — 사용자나 기계의 ID · 고객사 · 역할 · 로그인 수단 | [Spring Security](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html) 의 principal | [[authentication]] |
 | 추적 ID (Trace ID) | 요청 하나에 붙여 응답과 로그를 잇는 값 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) | [[error-handling]] |
 | 코어 (Core) | 바깥 기술을 모르는 안쪽 — 도메인 + 애플리케이션 | [Cockburn 2005](https://alistair.cockburn.us/hexagonal-architecture/) 의 "안쪽" | [[hexagonal-architecture]] |
 | 클린 아키텍처 (Clean Architecture) | 소스 의존은 안쪽으로만 향한다는 규칙으로 헥사고날 · 어니언을 묶은 구조. 원 4개는 예시일 뿐이다 | [Martin 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | [[hexagonal-architecture]] (같은 계열) |
@@ -77,6 +81,7 @@ tags: [architecture, glossary]
 | ADR (Architecture Decision Record) | 결정 하나와 그 배경 · 결과를 남기는 짧은 문서 | [Nygard 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | [ADR 목록](./index.md) |
 | Agent Skills | 에이전트가 필요할 때 꺼내 읽는 지식 폴더의 공개 형식. `SKILL.md` 가 입구다 | [agentskills.io](https://agentskills.io/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
 | API 계약 | 앱끼리 주고받는 요청과 응답의 모양 | `우리 용어` | [[monorepo]] |
+| BFF (Backend for Frontend) | 화면 앱 대신 서버가 로그인 서비스의 토큰을 쥐고, 브라우저에는 세션 쿠키만 주는 방식 | [OAuth 브라우저 앱 BCP](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps) | [[authentication]] |
 | Diátaxis | 문서를 쓰임새에 따라 나눠 섞지 않는 문서 작성 방식. 설계 하나를 파일 3개로 나눈 근거다 | [diataxis.fr](https://diataxis.fr/) | [ADR-001](./docs/decisions/ADR-001-design-unit.md) |
 | Fitness Function (적합도 함수) | 아키텍처 규칙이 계속 지켜지는지 자동으로 확인하는 검사. 규칙 표의 `자동화:` 가 가리킨다 | Building Evolutionary Architectures · [Thoughtworks](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | [[architecture-tests]] · [ADR-002](./docs/decisions/ADR-002-md-verification.md) |
 | Problem Details | HTTP API 의 에러 본문 표준 모양 — `type` · `title` · `status` · `detail` · `instance` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) (2023) | [[error-handling]] |
