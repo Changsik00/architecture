@@ -20,8 +20,8 @@
 - [x] Commit: `docs(spec-x-testing-method): add testing method to structure and repository designs`
 
 ## Task 5: 데이터 · 런타임 설계
-- [ ] `data-persistence` · `multi-tenancy` · `transactional-outbox` · `idempotency` · `error-handling`
-- [ ] Commit: `docs(spec-x-testing-method): add testing method to data and runtime designs`
+- [x] `data-persistence` · `multi-tenancy` · `transactional-outbox` · `idempotency` · `error-handling`
+- [x] Commit: `docs(spec-x-testing-method): add testing method to data and runtime designs`
 
 ## Task 6: 검증 + 보정
 - [ ] 따르기(C) · 판정(J) · 부딪힘 · 점검표
