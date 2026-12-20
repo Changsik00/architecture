@@ -41,7 +41,7 @@ tags: [architecture, index]
 | `runtime` | 4 — [아래 표](#runtime) |
 | `frontend` | _(아직 없음)_ |
 | `data` | 2 — [아래 표](#data) |
-| `security` | _(아직 없음)_ |
+| `security` | 1 — [아래 표](#security) |
 | `crosscutting` | _(아직 없음)_ |
 | `testing` | _(아직 없음)_ |
 | `ai` | _(아직 없음)_ |
@@ -76,6 +76,12 @@ tags: [architecture, index]
 |---|---|---|:---:|:---:|---|
 | [[data-persistence]] | 백엔드 | PERSIST | 🟡 | 🟡 | 관계형 DB 하나에 저장하고, 식별자는 UUIDv7, 유스케이스 하나가 트랜잭션 하나다 |
 | [[multi-tenancy]] | 백엔드 | TENANT | 🟡 | 🟡 | 고객사의 데이터는 같은 테이블에 고객사 칸을 두고, 코드와 DB 가 두 겹으로 거른다 |
+
+### security
+
+| 설계 | 대상 | 접두사 | 난이도 | 성숙도 | 한 줄 |
+|---|---|---|:---:|:---:|---|
+| [[authentication]] | 공통 | AUTHN | 🟡 | 🟡 | 로그인은 바깥 로그인 서비스(OIDC)에, 로그인한 뒤는 우리 서버 세션으로. 확인은 들어오는 쪽 한 곳에서 기본 거절, 기계는 보낸 쪽마다 정한 방법으로 |
 
 > 다룰 설계 후보와 순서는 [backlog/queue.md](./backlog/queue.md) `📋 대기 Phase` 에 있다. 설계가 생기면 영역별 표로 옮긴다.
 
@@ -134,5 +140,6 @@ tags: [architecture, index]
 | `IDEM` | [[idempotency]] | 사용 중 — IDEM-001~012 |
 | `ERR` | [[error-handling]] | 사용 중 — ERR-001~013 |
 | `INPUT` | [[input-validation]] | 사용 중 — INPUT-001~011 |
+| `AUTHN` | [[authentication]] | 사용 중 — AUTHN-001~015 |
 | `EX` | (예약 — `CONVENTIONS.md` 예시 전용) | 예약, 실제 설계에 쓰지 않음 |
 | `APIERR` | (폐기된 `api-error-model` 초안) | 폐기 — 규칙 APIERR-001~015 사용 후 폐기, **재사용 금지** |

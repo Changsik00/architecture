@@ -8,7 +8,7 @@
 ## 📦 진행 중 Phase
 
 <!-- sdd:active:start -->
-- **phase-06** — security — 0/0 spec — (다음: 첫 spec 생성 대기)
+- **phase-06** — 보안 — 인증 · 인가 · 비밀 관리 (security) — 1 spec — 다음: (spec 없음)
 <!-- sdd:active:end -->
 
 ## 📥 spec-x 대기
